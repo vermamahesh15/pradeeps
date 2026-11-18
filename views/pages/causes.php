@@ -30,6 +30,9 @@ if (!function_exists('ps_canonical_campaign_key')) {
         if (str_contains($s, 'language') || str_contains($s, 'liturtare') || str_contains($s, 'literature') || str_contains($s, 'awadhi') || str_contains($s, 'भाषा') || str_contains($s, 'साहित्य') || str_contains($s, 'अवधी')) {
             return 'culture';
         }
+        if (str_contains($s, 'vinoba') || str_contains($s, 'विनोबा') || str_contains($s, 'भावे') || str_contains($s, 'bhoodan') || str_contains($s, 'भूदान') || str_contains($s, 'sarvodaya') || str_contains($s, 'सर्वोदय')) {
+            return 'vinoba';
+        }
         return !empty($slug) ? $slug : 'campaign-' . md5($title);
     }
 }
@@ -68,7 +71,7 @@ $defaultCatalog = [
     ],
     'bird' => [
         'id' => 4,
-        'title' => ps_text('गौरैया बचाओ अभियान — "छत पर और आँगन में आओ सहेजें गौरैया"', 'Save Sparrows Campaign — Protect Sparrows in Courtyards & Rooftops'),
+        'title' => ps_text('गौरैया बचाओ अभियान (परिंदा संरक्षण)', 'Save Sparrows Campaign (Bird Conservation)'),
         'slug' => 'gauraiya-bachao-abhiyan',
         'category' => 'bird',
         'is_primary' => 0,
@@ -95,6 +98,16 @@ $defaultCatalog = [
         'excerpt' => ps_text('युवाओं का मार्गदर्शन, निःस्वार्थ सामाजिक सेवा हेतु प्रेरणा, संगोष्ठी, सेमिनार, प्रेरक कक्षाएं (Motivational Classes) एवं स्वावलंबन मार्गदर्शन।', 'Youth guidance, seminars, motivational classes, leadership workshops, and personality development drives across schools and colleges.'),
         'image' => 'uploads/campaigns/6abfe214be75d_chatgpt-image-oct-2-2026-10-23-35-pm-4.webp',
         'highlights' => [ps_text('युवा मार्गदर्शन सेमिनार', 'Youth Guidance Seminars'), ps_text('प्रेरक व्याख्यान माला', 'Motivational Talks'), ps_text('नेतृत्व व स्वावलंबन', 'Leadership & Self-reliance')]
+    ],
+    'vinoba' => [
+        'id' => 7,
+        'title' => ps_text('संत विनोबा भावे अभियान (भूदान, सर्वोदय व ग्राम-स्वराज)', 'Sant Vinoba Bhave Movement (Bhoodan, Sarvodaya & Gram-Swaraj Drive)'),
+        'slug' => 'sant-vinoba-bhave',
+        'category' => 'sarvodaya',
+        'is_primary' => 0,
+        'excerpt' => ps_text('भारत रत्न संत विनोबा भावे के भूदान, ग्रामदान, सर्वोदय एवं "जय जगत" के मानवतावादी विचारों को जन-जन तक पहुँचाने का अभियान। भूमिहीनों, किसानों के स्वावलंबन, नैतिक पुनरुत्थान तथा अहिंसक सामाजिक क्रांति की पावन चेतना।', 'Inspiring rural empowerment, non-violent social revolution, Bhoodan, Gramdan, and Sarvodaya ideals of Bharat Ratna Sant Vinoba Bhave across communities.'),
+        'image' => 'assets/images/sant_vinoba_bhave.webp',
+        'highlights' => [ps_text('भूदान व सर्वोदय विचार', 'Bhoodan & Sarvodaya'), ps_text('"जय जगत" विश्वबंधुत्व', 'Jai Jagat Philosophy'), ps_text('ग्राम-स्वराज व किसान स्वावलंबन', 'Gram Swaraj & Rural Self-reliance')]
     ]
 ];
 
@@ -139,6 +152,8 @@ foreach ($rawDbItems as $item) {
         $category = 'eco';
     } elseif ($canKey === 'patel') {
         $category = 'unity';
+    } elseif ($canKey === 'vinoba') {
+        $category = 'sarvodaya';
     }
 
     $isPrimary = isset($item['is_primary']) && (int)$item['is_primary'] === 1 ? 1 : ($catDefaults['is_primary'] ?? 0);
@@ -212,7 +227,7 @@ foreach ($allCampaignsList as $cKey => $camp) {
 }
 
 // Enforce clean, balanced presentation order
-$desiredOrder = ['aankhen', 'hariyali', 'bird', 'culture', 'guidance'];
+$desiredOrder = ['aankhen', 'hariyali', 'bird', 'culture', 'guidance', 'vinoba'];
 usort($regularCampaigns, function($a, $b) use ($desiredOrder) {
     $posA = array_search($a['canonical_key'] ?? '', $desiredOrder, true);
     $posB = array_search($b['canonical_key'] ?? '', $desiredOrder, true);
@@ -367,6 +382,9 @@ if ($primaryCampaign === null && !empty($regularCampaigns)) {
           <button type="button" data-filter="guidance" class="campaign-tab-btn px-4 py-2 rounded-xl text-xs sm:text-sm text-[#475467] hover:text-[#14532D] hover:bg-[#F1F7F2] transition-all font-semibold cursor-pointer">
             <?= e(ps_text('युवा अभिप्रेरण व मार्गदर्शन', 'Youth Guidance')) ?>
           </button>
+          <button type="button" data-filter="sarvodaya" class="campaign-tab-btn px-4 py-2 rounded-xl text-xs sm:text-sm text-[#475467] hover:text-[#14532D] hover:bg-[#F1F7F2] transition-all font-semibold cursor-pointer">
+            <?= e(ps_text('सर्वोदय (संत विनोबा भावे)', 'Sarvodaya & Bhoodan')) ?>
+          </button>
         </div>
       </div>
     </div>
@@ -515,6 +533,10 @@ if ($primaryCampaign === null && !empty($regularCampaigns)) {
               $catBadgeColor = 'text-[#14532D] bg-[#F1F7F2] border-[#15803D]/20';
               $catBadgeText = ps_text('राष्ट्रीय चेतना व समरसता', 'National Integration');
               $badgeDotColor = 'bg-[#86EFAC]';
+          } elseif ($c['category'] === 'sarvodaya' || $cKey === 'vinoba') {
+              $catBadgeColor = 'text-[#B45309] bg-[#FFFBEB] border-[#D97706]/20';
+              $catBadgeText = ps_text('भूदान, सर्वोदय व ग्राम-स्वराज', 'Sarvodaya & Bhoodan');
+              $badgeDotColor = 'bg-[#F59E0B]';
           }
 
           $campaignLink = base_url('/campaigns/' . ($c['slug'] ?? ''));
@@ -526,6 +548,8 @@ if ($primaryCampaign === null && !empty($regularCampaigns)) {
               $campaignLink = base_url('/sardar-patel-ekta');
           } elseif ($cKey === 'bird' || str_contains($cSlugLower, 'gauraiya') || str_contains($cSlugLower, 'parinda')) {
               $campaignLink = base_url('/gauraiya-bachao-abhiyan');
+          } elseif ($cKey === 'vinoba' || str_contains($cSlugLower, 'vinoba') || str_contains($cSlugLower, 'bhave')) {
+              $campaignLink = base_url('/campaigns/sant-vinoba-bhave');
           }
         ?>
         <article class="campaign-card lg:col-span-6 bg-white rounded-3xl shadow-sm hover:shadow-xl border border-[#E5E7EB] transition-all duration-300 overflow-hidden flex flex-col justify-between hover:-translate-y-1" data-category="<?= e($c['category']) ?>">
@@ -557,7 +581,12 @@ if ($primaryCampaign === null && !empty($regularCampaigns)) {
             <div class="p-6 sm:p-8">
               <h3 class="text-xl sm:text-2xl font-extrabold text-[#14532D] mb-3 leading-snug">
                 <a href="<?= e($campaignLink) ?>" class="hover:text-[#C05632] transition-colors">
-                  <?= e($c['title']) ?>
+                  <?php if ($cKey === 'bird'): ?>
+                    <span><?= e(ps_text('गौरैया बचाओ अभियान', 'Save Sparrows Campaign')) ?></span>
+                    <span class="block text-sm sm:text-base font-semibold text-[#475467] mt-1"><?= e(ps_text('(परिंदा संरक्षण)', '(Bird Conservation)')) ?></span>
+                  <?php else: ?>
+                    <?= e($c['title']) ?>
+                  <?php endif; ?>
                 </a>
               </h3>
 

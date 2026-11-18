@@ -1,10 +1,10 @@
 <?php
 declare(strict_types=1);
 
-$title = ps_text('गौरैया बचाओ अभियान — "छत पर और आँगन में आओ सहेजें गौरैया"', 'Save Sparrows Campaign — Protect Sparrows in Courtyards & Rooftops');
+$title = ps_text('गौरैया बचाओ अभियान (परिंदा संरक्षण) — "छत पर और आँगन में आओ सहेजें गौरैया"', 'Save Sparrows Campaign (Bird Conservation) — Protect Sparrows in Courtyards & Rooftops');
 $image = ps_resolve_img('uploads/campaigns/gauriya.webp', 'uploads/campaigns/gauriya.webp');
 $pageUrl = base_url('/campaigns/gauraiya-bachao-abhiyan');
-$waShareText = rawurlencode("गौरैया बचाओ अभियान — \"छत पर और आँगन में आओ सहेजें गौरैया\" रखें दाना और पानी।\n\nसमस्या: भीषण गर्मी में पानी और भोजन के अभाव में बेजुबान पक्षियों की असमय मृत्यु एवं विलुप्त होती गौरैया का संकट।\nपहल: प्रदीप सारंग द्वारा हरित स्वयं सेवकों की टीम बनाकर 10,000+ मिट्टी के जल-सकोरों का जनसहयोग से निःशुल्क वितरण एवं घर की छतों पर नियमित दाना-पानी व्यवस्था।\nपरिणाम: हजारों परिंदों को मिला जीवन।\n\nविस्तृत विवरण देखें:\n" . $pageUrl);
+$waShareText = rawurlencode("गौरैया बचाओ अभियान (परिंदा संरक्षण) — \"छत पर और आँगन में आओ सहेजें गौरैया\" रखें दाना और पानी।\n\nसमस्या: भीषण गर्मी में पानी और भोजन के अभाव में बेजुबान पक्षियों की असमय मृत्यु एवं विलुप्त होती गौरैया का संकट।\nपहल: प्रदीप सारंग द्वारा हरित स्वयं सेवकों की टीम बनाकर 10,000+ मिट्टी के जल-सकोरों का जनसहयोग से निःशुल्क वितरण एवं घर की छतों पर नियमित दाना-पानी व्यवस्था।\nपरिणाम: हजारों परिंदों को मिला जीवन।\n\nविस्तृत विवरण देखें:\n" . $pageUrl);
 ?>
 
 <div class="flex flex-col w-full">
@@ -22,7 +22,7 @@ $waShareText = rawurlencode("गौरैया बचाओ अभियान 
         <span><?= e(ps_text('प्रमुख अभियान', 'Campaigns')) ?></span>
       </a>
       <span class="opacity-40">/</span>
-      <span class="text-deep-forest font-semibold"><?= e(ps_text('गौरैया बचाओ अभियान', 'Save Sparrows Campaign')) ?></span>
+      <span class="text-deep-forest font-semibold"><?= e(ps_text('गौरैया बचाओ अभियान (परिंदा संरक्षण)', 'Save Sparrows Campaign (Bird Conservation)')) ?></span>
     </nav>
 
     <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
@@ -34,7 +34,8 @@ $waShareText = rawurlencode("गौरैया बचाओ अभियान 
         </div>
 
         <h1 class="font-display-hero text-headline-lg sm:text-display-hero text-deep-forest mb-4 leading-tight tracking-tight font-bold">
-          <?= e(ps_text('गौरैया बचाओ अभियान', 'Save Sparrows Campaign')) ?>
+          <span><?= e(ps_text('गौरैया बचाओ अभियान', 'Save Sparrows Campaign')) ?></span>
+          <span class="block text-base sm:text-xl font-normal text-text-muted mt-1.5"><?= e(ps_text('(परिंदा संरक्षण)', '(Bird Conservation)')) ?></span>
         </h1>
 
         <!-- Subtitle/Tagline Banner (Attractively Styled Premium Banner) -->

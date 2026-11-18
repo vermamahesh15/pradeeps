@@ -8,8 +8,9 @@ $image = !empty($item['image']) ? base_url($item['image']) : 'https://lh3.google
 $excerpt = ps_excerpt($item, 250);
 $contentHtml = !empty($item['content']) ? $item['content'] : '<p>' . e(ps_text('इस जन-अभियान के अंतर्गत अवध अंचल में निरंतर जन-जागरूकता, पौधरोपण, जल-सकोरे वितरण और सामुदायिक सहभागिता के कार्यक्रम संचालित किए जा रहे हैं।', 'Under this community initiative, awareness, tree planting, water bowl distribution and public participation programs are conducted across Awadh.')) . '</p>';
 
-$isBird = preg_match('/পরিંદા|bird|parinda/iu', ($item['title'] ?? '') . ' ' . ($item['slug'] ?? ''));
+$isBird = preg_match('/परिंदा|bird|parinda|gauraiya/iu', ($item['title'] ?? '') . ' ' . ($item['slug'] ?? ''));
 $isGreen = preg_match('/हरियाली|green|hariyali/iu', ($item['title'] ?? '') . ' ' . ($item['slug'] ?? ''));
+$isVinoba = preg_match('/vinoba|bhave|bhoodan|sarvodaya|विनोबा|भूदान|सर्वोदय/iu', ($item['title'] ?? '') . ' ' . ($item['slug'] ?? ''));
 ?>
 
 <div class="flex flex-col w-full">
@@ -35,7 +36,7 @@ $isGreen = preg_match('/हरियाली|green|hariyali/iu', ($item['title'
       <div class="lg:col-span-7 flex flex-col">
         <div class="inline-flex items-center gap-2 bg-primary-fixed/40 text-deep-forest px-3.5 py-1 rounded-full font-label-sm text-label-sm mb-space-sm border border-border-warm font-semibold w-fit">
           <span class="material-symbols-outlined text-[15px] text-primary-container" style="font-variation-settings: 'FILL' 1;">eco</span>
-          <span><?= e(!empty($item['category_name']) ? ($item['category_name'] . ' • ' . ps_text('प्रदीप सारंग की पहल', 'Pradeep Sarang Initiative')) : ps_text('जन-सरोकार व पर्यावरण संरक्षण • प्रदीप सारंग की पहल', 'Environmental & Social Initiative • Pradeep Sarang')) ?></span>
+          <span><?= e($isVinoba ? ps_text('भूदान, सर्वोदय व ग्राम-स्वराज • संत विनोबा भावे प्रेरणा', 'Bhoodan, Sarvodaya & Gram-Swaraj • Sant Vinoba Bhave') : (!empty($item['category_name']) ? ($item['category_name'] . ' • ' . ps_text('प्रदीप सारंग की पहल', 'Pradeep Sarang Initiative')) : ps_text('जन-सरोकार व पर्यावरण संरक्षण • प्रदीप सारंग की पहल', 'Environmental & Social Initiative • Pradeep Sarang'))) ?></span>
         </div>
         <h1 class="font-display-hero text-headline-lg md:text-display-hero text-deep-forest mb-5 leading-tight tracking-tight font-bold">
           <?= e($title) ?>
@@ -48,32 +49,49 @@ $isGreen = preg_match('/हरियाली|green|hariyali/iu', ($item['title'
         <div class="bg-soft-meadow rounded-xl p-5 sm:p-6 mb-8 relative border border-border-warm shadow-sm">
           <div class="absolute left-0 top-0 bottom-0 w-1.5 bg-secondary rounded-l-xl"></div>
           <p class="font-quote-editorial text-quote-editorial text-deep-forest italic mb-3">
-            <?= ps_text('"जब भीषण गर्मी में नदियां और तालाब सूख जाते हैं, तब हमारे आंगन और छतों पर रखे मिट्टी के सकोरे ही परिंदों के लिए जीवन बन जाते हैं। यह केवल जलदान नहीं, मानवता का संवेदनशील कर्तव्य है।"', '"When rivers and ponds dry up in summer heat, earthen water bowls on our roofs become life for birds. This is a sensitive duty of humanity."') ?>
+            <?php if ($isVinoba): ?>
+              <?= ps_text('"‘सबै भूमि गोपाल की’ — जब तक समाज के अंतिम पंक्ति के व्यक्ति तक भूमि, सम्मान और स्वावलंबन नहीं पहुँचता, तब तक सामाजिक न्याय अधूरा है। भूदान और सर्वोदय केवल भूमि का वितरण नहीं, बल्कि अंतःकरण के परिवर्तन का पावन सत्याग्रह है।"', '"‘All land belongs to the Divine’ — Until land, dignity, and self-reliance reach the last person, social justice remains incomplete. Bhoodan and Sarvodaya are not just land distribution, but a noble transformation of hearts."') ?>
+            <?php else: ?>
+              <?= ps_text('"जब भीषण गर्मी में नदियां और तालाब सूख जाते हैं, तब हमारे आंगन और छतों पर रखे मिट्टी के सकोरे ही परिंदों के लिए जीवन बन जाते हैं। यह केवल जलदान नहीं, मानवता का संवेदनशील कर्तव्य है।"', '"When rivers and ponds dry up in summer heat, earthen water bowls on our roofs become life for birds. This is a sensitive duty of humanity."') ?>
+            <?php endif; ?>
           </p>
           <div class="flex items-center gap-3">
             <div class="w-8 h-8 rounded-full bg-primary-container flex items-center justify-center text-on-primary font-bold">
-              <span class="material-symbols-outlined text-[17px]">eco</span>
+              <span class="material-symbols-outlined text-[17px]"><?= $isVinoba ? 'handshake' : 'eco' ?></span>
             </div>
             <div class="flex flex-col">
               <span class="font-title-md text-title-md font-semibold leading-none" style="color: #ef4444 !important;"><?= e(ps_text('प्रदीप सारंग', 'Pradeep Sarang')) ?></span>
-              <span class="font-label-sm text-label-sm text-text-muted mt-0.5"><?= e(ps_text('संस्थापक, परिंदा व हरियाली अभियान', 'Founder, Parinda & Hariyali Campaign')) ?></span>
+              <span class="font-label-sm text-label-sm text-text-muted mt-0.5">
+                <?= $isVinoba ? e(ps_text('सर्वोदय व भूदान चेतना समर्थक, पर्यावरणविद्', 'Sarvodaya & Bhoodan Advocate, Environmentalist')) : e(ps_text('संस्थापक, परिंदा व हरियाली अभियान', 'Founder, Parinda & Hariyali Campaign')) ?>
+              </span>
             </div>
           </div>
         </div>
 
         <!-- Quick Action Buttons -->
         <div class="flex flex-wrap items-center gap-3.5">
-          <a href="#volunteer-form" class="inline-flex items-center gap-2 bg-primary-container hover:bg-deep-forest text-on-primary px-6 py-3 rounded-xl font-label-md text-label-md transition-all shadow-sm font-bold">
-            <span class="material-symbols-outlined text-[18px]">water_drop</span>
-            <span><?= e(ps_text('सकोरा बैंक से जुड़ें', 'Join Sakora Network')) ?></span>
-          </a>
-          <a href="<?= e(base_url('/contact')) ?>" class="inline-flex items-center gap-2 bg-secondary hover:bg-on-secondary-container text-on-secondary px-6 py-3 rounded-xl font-label-md text-label-md transition-all shadow-sm font-bold">
-            <span class="material-symbols-outlined text-[18px]">favorite</span>
-            <span><?= e(ps_text('दाना-पानी मित्र बनें', 'Become a Bird Friend')) ?></span>
-          </a>
-          <a href="#upcoming-drive" class="inline-flex items-center gap-2 bg-surface-container hover:bg-surface-container-high text-on-surface px-5 py-3 rounded-xl font-label-md text-label-md transition-colors border border-border-warm">
-            <span class="material-symbols-outlined text-[18px]">calendar_month</span>
-            <span><?= e(ps_text('महा-अभियान 2026', 'Drive 2026')) ?></span>
+          <?php if ($isVinoba): ?>
+            <a href="#volunteer-form" class="inline-flex items-center gap-2 bg-[#B45309] hover:bg-[#92400E] text-white px-6 py-3 rounded-xl font-label-md text-label-md transition-all shadow-sm font-bold">
+              <span class="material-symbols-outlined text-[18px]">volunteer_activism</span>
+              <span><?= e(ps_text('सर्वोदय संकल्प से जुड़ें', 'Join Sarvodaya Mission')) ?></span>
+            </a>
+            <a href="<?= e(base_url('/contact')) ?>" class="inline-flex items-center gap-2 bg-[#14532D] hover:bg-[#0F3D21] text-white px-6 py-3 rounded-xl font-label-md text-label-md transition-all shadow-sm font-bold">
+              <span class="material-symbols-outlined text-[18px]">diversity_3</span>
+              <span><?= e(ps_text('ग्राम-स्वराज चौपाल', 'Gram Swaraj Chaupal')) ?></span>
+            </a>
+          <?php else: ?>
+            <a href="#volunteer-form" class="inline-flex items-center gap-2 bg-primary-container hover:bg-deep-forest text-on-primary px-6 py-3 rounded-xl font-label-md text-label-md transition-all shadow-sm font-bold">
+              <span class="material-symbols-outlined text-[18px]">water_drop</span>
+              <span><?= e(ps_text('सकोरा बैंक से जुड़ें', 'Join Sakora Network')) ?></span>
+            </a>
+            <a href="<?= e(base_url('/contact')) ?>" class="inline-flex items-center gap-2 bg-secondary hover:bg-on-secondary-container text-on-secondary px-6 py-3 rounded-xl font-label-md text-label-md transition-all shadow-sm font-bold">
+              <span class="material-symbols-outlined text-[18px]">favorite</span>
+              <span><?= e(ps_text('दाना-पानी मित्र बनें', 'Become a Bird Friend')) ?></span>
+            </a>
+          <?php endif; ?>
+          <a href="<?= e(base_url('/campaigns')) ?>" class="inline-flex items-center gap-2 bg-surface-container hover:bg-surface-container-high text-on-surface px-5 py-3 rounded-xl font-label-md text-label-md transition-colors border border-border-warm">
+            <span class="material-symbols-outlined text-[18px]">arrow_back</span>
+            <span><?= e(ps_text('सभी अभियान देखें', 'All Campaigns')) ?></span>
           </a>
         </div>
       </div>
@@ -83,28 +101,32 @@ $isGreen = preg_match('/हरियाली|green|hariyali/iu', ($item['title'
         <div class="relative rounded-2xl overflow-hidden shadow-md bg-surface-container border border-border-warm">
           <img src="<?= e($image) ?>" alt="<?= e($title) ?>" class="w-full h-80 object-cover">
           <div class="absolute bottom-0 inset-x-0 bg-gradient-to-t from-deep-forest/90 via-deep-forest/40 to-transparent p-4 text-pure-white">
-            <span class="font-label-sm text-label-sm uppercase tracking-wider text-primary-fixed"><?= e(ps_text('सकोरा सेवा • ग्राम सतरिख', 'Sakora Service • Satrikh Village')) ?></span>
-            <p class="font-body-sm text-body-sm font-medium"><?= e(ps_text('ग्रीष्म ऋतु में प्यास से व्याकुल परिंदों को निरंतर अमृत-जल उपलब्ध कराना', 'Providing fresh water to thirsty birds during peak summer')) ?></p>
+            <span class="font-label-sm text-label-sm uppercase tracking-wider text-primary-fixed">
+              <?= $isVinoba ? e(ps_text('भूदान व सर्वोदय चेतना • संत विनोबा भावे', 'Bhoodan & Sarvodaya • Sant Vinoba Bhave')) : e(ps_text('सकोरा सेवा • ग्राम सतरिख', 'Sakora Service • Satrikh Village')) ?>
+            </span>
+            <p class="font-body-sm text-body-sm font-medium">
+              <?= $isVinoba ? e(ps_text('अहिंसक सामाजिक क्रांति, ग्रामीण स्वावलंबन एवं किसानों के उत्थान का संकल्प', 'Commitment to non-violent social revolution, rural self-reliance and farmer upliftment')) : e(ps_text('ग्रीष्म ऋतु में प्यास से व्याकुल परिंदों को निरंतर अमृत-जल उपलब्ध कराना', 'Providing fresh water to thirsty birds during peak summer')) ?>
+            </p>
           </div>
         </div>
         <!-- Supporting Small Documentary Pill -->
         <div class="grid grid-cols-2 gap-3">
           <div class="bg-soft-meadow rounded-xl p-3 border border-border-warm flex items-center gap-3">
             <div class="w-10 h-10 rounded-lg bg-surface-container-highest flex items-center justify-center text-primary shrink-0">
-              <span class="material-symbols-outlined text-[22px]">nest_multi_room</span>
+              <span class="material-symbols-outlined text-[22px]"><?= $isVinoba ? 'handshake' : 'nest_multi_room' ?></span>
             </div>
             <div class="flex flex-col min-w-0">
-              <span class="font-label-md text-label-md text-deep-forest font-semibold truncate"><?= e(ps_text('गौरैया बसेरा', 'Sparrow Shelter')) ?></span>
-              <span class="font-label-sm text-label-sm text-text-muted truncate"><?= e(ps_text('पारंपरिक काष्ठ घोंसले', 'Wooden Nests')) ?></span>
+              <span class="font-label-md text-label-md text-deep-forest font-semibold truncate"><?= $isVinoba ? e(ps_text('भूदान दर्शन', 'Bhoodan Ideals')) : e(ps_text('गौरैया बसेरा', 'Sparrow Shelter')) ?></span>
+              <span class="font-label-sm text-label-sm text-text-muted truncate"><?= $isVinoba ? e(ps_text('भूमिहीनों का हक', 'Land for Landless')) : e(ps_text('पारंपरिक काष्ठ घोंसले', 'Wooden Nests')) ?></span>
             </div>
           </div>
           <div class="bg-soft-meadow rounded-xl p-3 border border-border-warm flex items-center gap-3">
             <div class="w-10 h-10 rounded-lg bg-surface-container-highest flex items-center justify-center text-secondary shrink-0">
-              <span class="material-symbols-outlined text-[22px]">diversity_3</span>
+              <span class="material-symbols-outlined text-[22px]"><?= $isVinoba ? 'public' : 'diversity_3' ?></span>
             </div>
             <div class="flex flex-col min-w-0">
-              <span class="font-label-md text-label-md text-deep-forest font-semibold truncate"><?= e(ps_text('बाल-चेतना टोली', 'Student Squad')) ?></span>
-              <span class="font-label-sm text-label-sm text-text-muted truncate"><?= e(ps_text('स्कूली छात्रों की सेवा', 'School Drive')) ?></span>
+              <span class="font-label-md text-label-md text-deep-forest font-semibold truncate"><?= $isVinoba ? e(ps_text('जय जगत', 'Jai Jagat')) : e(ps_text('बाल-चेतना टोली', 'Student Squad')) ?></span>
+              <span class="font-label-sm text-label-sm text-text-muted truncate"><?= $isVinoba ? e(ps_text('विश्व-बंधुत्व संदेश', 'Universal Brotherhood')) : e(ps_text('स्कूली छात्रों की सेवा', 'School Drive')) ?></span>
             </div>
           </div>
         </div>
@@ -117,6 +139,47 @@ $isGreen = preg_match('/हरियाली|green|hariyali/iu', ($item['title'
 <section class="w-full bg-deep-forest text-pure-white py-space-xl">
   <div class="max-w-container-max mx-auto px-4 sm:px-8">
     <div class="grid grid-cols-2 lg:grid-cols-4 gap-6 lg:gap-8">
+      <?php if ($isVinoba): ?>
+      <div class="flex flex-col p-4 rounded-xl bg-surface-container-low/10 border border-surface-container-high/15">
+        <div class="flex items-center justify-between mb-2">
+          <span class="material-symbols-outlined text-amber-400 text-[28px]">landscape</span>
+          <span class="font-label-sm text-label-sm text-amber-300 uppercase tracking-wider"><?= e(ps_text('भूदान विरासत', 'Bhoodan Legacy')) ?></span>
+        </div>
+        <span class="font-display-hero text-display-hero text-pure-white font-headline-lg leading-none mb-1">40+ लाख</span>
+        <span class="font-title-md text-title-md text-surface-container-high font-semibold"><?= e(ps_text('एकड़ भूमि दान (देशव्यापी)', 'Acres Donated')) ?></span>
+        <p class="font-body-sm text-body-sm text-surface-container-high/80 mt-1"><?= e(ps_text('अहिंसक सत्याग्रह द्वारा भूमिहीन परिवारों का ऐतिहासिक पुनर्वास', 'Historic rehabilitation of landless families through non-violent appeal')) ?></p>
+      </div>
+
+      <div class="flex flex-col p-4 rounded-xl bg-surface-container-low/10 border border-surface-container-high/15">
+        <div class="flex items-center justify-between mb-2">
+          <span class="material-symbols-outlined text-emerald-400 text-[28px]">directions_walk</span>
+          <span class="font-label-sm text-label-sm text-emerald-300 uppercase tracking-wider"><?= e(ps_text('ऐतिहासिक पदयात्रा', 'Historic Walk')) ?></span>
+        </div>
+        <span class="font-display-hero text-display-hero text-pure-white font-headline-lg leading-none mb-1">58,741+</span>
+        <span class="font-title-md text-title-md text-surface-container-high font-semibold"><?= e(ps_text('किमी. पैदल यात्रा', 'Kilometers on Foot')) ?></span>
+        <p class="font-body-sm text-body-sm text-surface-container-high/80 mt-1"><?= e(ps_text('गाँव-गाँव जाकर किसानों व जमींदारों से हृदय-परिवर्तन का संवाद', 'Walking village to village appealing for heart-transformation')) ?></p>
+      </div>
+
+      <div class="flex flex-col p-4 rounded-xl bg-surface-container-low/10 border border-surface-container-high/15">
+        <div class="flex items-center justify-between mb-2">
+          <span class="material-symbols-outlined text-amber-400 text-[28px]">military_tech</span>
+          <span class="font-label-sm text-label-sm text-amber-300 uppercase tracking-wider"><?= e(ps_text('राष्ट्रीय अलंकरण', 'National Honors')) ?></span>
+        </div>
+        <span class="font-display-hero text-display-hero text-pure-white font-headline-lg leading-none mb-1">भारत रत्न</span>
+        <span class="font-title-md text-title-md text-surface-container-high font-semibold"><?= e(ps_text('एवं रमन मैग्सेसे (1958)', 'Ramon Magsaysay 1958')) ?></span>
+        <p class="font-body-sm text-body-sm text-surface-container-high/80 mt-1"><?= e(ps_text('सामुदायिक नेतृत्व व शांति हेतु अंतरराष्ट्रीय स्तर पर समादृत', 'Internationally recognized for community leadership and peace')) ?></p>
+      </div>
+
+      <div class="flex flex-col p-4 rounded-xl bg-surface-container-low/10 border border-surface-container-high/15">
+        <div class="flex items-center justify-between mb-2">
+          <span class="material-symbols-outlined text-emerald-400 text-[28px]">handshake</span>
+          <span class="font-label-sm text-label-sm text-emerald-300 uppercase tracking-wider"><?= e(ps_text('सर्वोदय संकल्प', 'Sarvodaya Pledge')) ?></span>
+        </div>
+        <span class="font-display-hero text-display-hero text-pure-white font-headline-lg leading-none mb-1">जय जगत</span>
+        <span class="font-title-md text-title-md text-surface-container-high font-semibold"><?= e(ps_text('ग्राम-स्वराज व स्वावलंबन', 'Gram Swaraj Values')) ?></span>
+        <p class="font-body-sm text-body-sm text-surface-container-high/80 mt-1"><?= e(ps_text('अवध अंचल में चौपालों व गोष्ठियों द्वारा विचारों का जीवंत संवर्धन', 'Promoting values through village assemblies and dialogues in Awadh')) ?></p>
+      </div>
+      <?php else: ?>
       <div class="flex flex-col p-4 rounded-xl bg-surface-container-low/10 border border-surface-container-high/15">
         <div class="flex items-center justify-between mb-2">
           <span class="material-symbols-outlined text-primary-fixed text-[28px]">potted_plant</span>
@@ -156,6 +219,7 @@ $isGreen = preg_match('/हरियाली|green|hariyali/iu', ($item['title'
         <span class="font-title-md text-title-md text-surface-container-high font-semibold"><?= e(ps_text('जागरूक \'परिंदा मित्र\'', 'Registered Bird Friends')) ?></span>
         <p class="font-body-sm text-body-sm text-surface-container-high/80 mt-1"><?= e(ps_text('जो रोज़ सवेरे अपनी छतों व आँगनों में दाना-पानी भरते हैं', 'Filling water and grain on roofs every morning')) ?></p>
       </div>
+      <?php endif; ?>
     </div>
   </div>
 </section>
@@ -181,17 +245,69 @@ $isGreen = preg_match('/हरियाली|green|hariyali/iu', ($item['title'
   <div class="max-w-container-max mx-auto px-4 sm:px-8">
     <div class="max-w-container-editorial mx-auto text-center mb-space-2xl">
       <span class="inline-block bg-cream-canvas border border-border-warm text-deep-forest px-3 py-1 rounded-md font-label-md text-label-md uppercase mb-2.5 font-semibold">
-        <?= e(ps_text('संकट एवं संवेदनशीलता', 'Crisis & Sensitivity')) ?>
+        <?= e($isVinoba ? ps_text('सर्वोदय दर्शन एवं सामाजिक न्याय', 'Sarvodaya Philosophy & Social Justice') : ps_text('संकट एवं संवेदनशीलता', 'Crisis & Sensitivity')) ?>
       </span>
       <h2 class="font-headline-lg text-headline-lg text-deep-forest mb-4 font-bold">
-        <?= e(ps_text('आखिर क्यों आवश्यक है यह जन-अभियान?', 'Why is this Initiative Crucial?')) ?>
+        <?= e($isVinoba ? ps_text('संत विनोबा भावे का सर्वोदय एवं भूदान विचार आज क्यों प्रासंगिक है?', 'Why is Vinoba Bhave\'s Sarvodaya & Bhoodan Vision Relevant Today?') : ps_text('आखिर क्यों आवश्यक है यह जन-अभियान?', 'Why is this Initiative Crucial?')) ?>
       </h2>
       <p class="font-body-lg text-body-lg text-on-surface-variant">
-        <?= e(ps_text('प्रकृति का संतुलन बनाए रखने वाले हमारे नन्हे जीव, पर्यावरण और ग्रामीण विरासत कंक्रीट के अंधाधुंध विस्तार से संकट में हैं। अवध की माटी से उठती यह एक सामूहिक पुकार है।', 'Nature\'s balance is threatened by urbanization. This is a collective call from the soil of Awadh.')) ?>
+        <?= e($isVinoba ? ps_text('आधुनिक दौर में जब भौतिकवाद और ग्रामीण विषमता बढ़ रही है, तब संत विनोबा का ‘सबै भूमि गोपाल की’ और ग्राम-स्वराज का दर्शन एक समतामूलक, आत्मनिर्भर और अहिंसक समाज की नींव रखता है।', 'In an era of rising inequality and rural distress, Sant Vinoba\'s philosophy of \'All land belongs to God\' and Gram-Swaraj lays the foundation for an equitable, self-reliant and peaceful society.') : ps_text('प्रकृति का संतुलन बनाए रखने वाले हमारे नन्हे जीव, पर्यावरण और ग्रामीण विरासत कंक्रीट के अंधाधुंध विस्तार से संकट में हैं। अवध की माटी से उठती यह एक सामूहिक पुकार है।', 'Nature\'s balance is threatened by urbanization. This is a collective call from the soil of Awadh.')) ?>
       </p>
     </div>
 
     <div class="grid grid-cols-1 md:grid-cols-3 gap-6 lg:gap-8">
+      <?php if ($isVinoba): ?>
+      <!-- Vinoba Pillar 1 -->
+      <div class="bg-pure-white rounded-2xl p-6 sm:p-8 shadow-sm border border-border-warm flex flex-col justify-between">
+        <div>
+          <div class="w-12 h-12 rounded-xl bg-amber-100 text-amber-800 flex items-center justify-center mb-5">
+            <span class="material-symbols-outlined text-[26px]">handshake</span>
+          </div>
+          <h3 class="font-headline-sm text-headline-sm text-deep-forest mb-3 font-bold"><?= e(ps_text('भूमिहीनता और सामाजिक विषमता का समाधान', 'Resolution to Landlessness & Inequality')) ?></h3>
+          <p class="font-body-md text-body-md text-on-surface-variant mb-4">
+            <?= e(ps_text('देश के ग्रामीण अंचलों में भूमिहीन मजदूरों और सीमांत किसानों के सम्मानजनक जीवन व स्वावलंबन हेतु भूदान दर्शन आज भी सबसे शक्तिशाली नैतिक प्रेरणा प्रस्तुत करता है।', 'For landless laborers and smallholder farmers in rural India, Bhoodan remains a powerful moral beacon for dignity and independence.')) ?>
+          </p>
+        </div>
+        <div class="bg-amber-50 rounded-lg p-3 text-amber-900 font-label-sm text-label-sm flex items-center gap-2 border border-amber-200/60">
+          <span class="material-symbols-outlined text-[16px] text-amber-700">check_circle</span>
+          <span><?= e(ps_text('उद्देश्य: नैतिक सहकार व समतामूलक समाज', 'Goal: Moral Cooperation & Social Equality')) ?></span>
+        </div>
+      </div>
+
+      <!-- Vinoba Pillar 2 -->
+      <div class="bg-pure-white rounded-2xl p-6 sm:p-8 shadow-sm border border-border-warm flex flex-col justify-between">
+        <div>
+          <div class="w-12 h-12 rounded-xl bg-emerald-100 text-emerald-800 flex items-center justify-center mb-5">
+            <span class="material-symbols-outlined text-[26px]">cottage</span>
+          </div>
+          <h3 class="font-headline-sm text-headline-sm text-deep-forest mb-3 font-bold"><?= e(ps_text('ग्राम-स्वराज और स्वावलंबी ग्रामीण अर्थव्यवस्था', 'Gram-Swaraj & Self-Reliant Rural Economy')) ?></h3>
+          <p class="font-body-md text-body-md text-on-surface-variant mb-4">
+            <?= e(ps_text('गाँवों को केवल उपभोग का केंद्र नहीं, बल्कि स्वावलंबन, पर्यावरण-सम्मत खेती, स्थानीय शिल्पकला और सामुदायिक सहकार का सशक्त आधार बनाना ही विनोबा जी का संकल्प था।', 'Transforming villages into epicenters of self-reliance, organic cultivation, local arts and community cooperation was Vinoba\'s true dream.')) ?>
+          </p>
+        </div>
+        <div class="bg-emerald-50 rounded-lg p-3 text-emerald-900 font-label-sm text-label-sm flex items-center gap-2 border border-emerald-200/60">
+          <span class="material-symbols-outlined text-[16px] text-emerald-700">check_circle</span>
+          <span><?= e(ps_text('उद्देश्य: कुटीर उद्योग, जैविक खेती व विकेंद्रीकरण', 'Goal: Village Industries & Decentralization')) ?></span>
+        </div>
+      </div>
+
+      <!-- Vinoba Pillar 3 -->
+      <div class="bg-pure-white rounded-2xl p-6 sm:p-8 shadow-sm border border-border-warm flex flex-col justify-between">
+        <div>
+          <div class="w-12 h-12 rounded-xl bg-sky-100 text-sky-800 flex items-center justify-center mb-5">
+            <span class="material-symbols-outlined text-[26px]">public</span>
+          </div>
+          <h3 class="font-headline-sm text-headline-sm text-deep-forest mb-3 font-bold"><?= e(ps_text('‘जय जगत’: विश्व-बंधुत्व एवं पर्यावरण चेतना', '\'Jai Jagat\': Universal Brotherhood & Eco-Consciousness')) ?></h3>
+          <p class="font-body-md text-body-md text-on-surface-variant mb-4">
+            <?= e(ps_text('संत विनोबा ने संकीर्ण सीमाओं से ऊपर उठकर ‘जय जगत’ का मंत्र दिया। मानव और प्रकृति के बीच अहिंसक तादात्म्य स्थापित करते हुए पृथ्वी के संसाधनों का न्यासी (Trustee) बनकर रक्षण करना।', 'Transcending narrow boundaries, Vinoba gave the mantra of \'Jai Jagat\'. Advocating non-violent coexistence with nature as trustees of Earth.')) ?>
+          </p>
+        </div>
+        <div class="bg-sky-50 rounded-lg p-3 text-sky-900 font-label-sm text-label-sm flex items-center gap-2 border border-sky-200/60">
+          <span class="material-symbols-outlined text-[16px] text-sky-700">check_circle</span>
+          <span><?= e(ps_text('उद्देश्य: प्रकृति-सम्मत जीवन एवं शांति-सद्भाव', 'Goal: Nature-aligned Living & Peace')) ?></span>
+        </div>
+      </div>
+      <?php else: ?>
       <!-- Crisis 1 -->
       <div class="bg-pure-white rounded-2xl p-6 sm:p-8 shadow-sm border border-border-warm flex flex-col justify-between">
         <div>
@@ -242,10 +358,12 @@ $isGreen = preg_match('/हरियाली|green|hariyali/iu', ($item['title'
           <span><?= e(ps_text('उपाय: प्राकृतिक ज्वार, बाजरा व सत्तू दाना-पात्र', 'Solution: Natural millets & grain feeders')) ?></span>
         </div>
       </div>
+      <?php endif; ?>
     </div>
   </div>
 </section>
 
+<?php if (!$isVinoba): ?>
 <!-- Upcoming Drive 2026 Announcement Card -->
 <section class="w-full bg-cream-canvas py-space-2xl" id="upcoming-drive">
   <div class="max-w-container-max mx-auto px-4 sm:px-8">
@@ -287,19 +405,20 @@ $isGreen = preg_match('/हरियाली|green|hariyali/iu', ($item['title'
     </div>
   </div>
 </section>
+<?php endif; ?>
 
 <!-- Pledge & Volunteer Form Section -->
 <section class="w-full bg-soft-meadow py-space-3xl border-t border-border-warm" id="volunteer-form">
   <div class="max-w-container-editorial mx-auto px-4 sm:px-8">
     <div class="text-center mb-8">
       <span class="inline-block bg-cream-canvas border border-border-warm text-secondary px-3 py-1 rounded-md font-label-md text-label-md uppercase mb-2 font-semibold">
-        <?= e(ps_text('एक मुट्ठी दाना • एक सकोरा पानी', 'A Grain of Food • A Bowl of Water')) ?>
+        <?= e($isVinoba ? ps_text('सर्वोदय चेतना • ग्राम-स्वराज • अंत्योदय', 'Sarvodaya Consciousness • Gram-Swaraj • Antyodaya') : ps_text('एक मुट्ठी दाना • एक सकोरा पानी', 'A Grain of Food • A Bowl of Water')) ?>
       </span>
       <h2 class="font-headline-lg text-headline-lg text-deep-forest mb-3 font-bold">
-        <?= e(ps_text('अभियान संकल्प एवं सहयोग पत्र', 'Initiative Pledge & Support Form')) ?>
+        <?= e($isVinoba ? ps_text('सर्वोदय संकल्प एवं स्वयंसेवक पंजीकरण', 'Sarvodaya Pledge & Volunteer Registration') : ps_text('अभियान संकल्प एवं सहयोग पत्र', 'Initiative Pledge & Support Form')) ?>
       </h2>
       <p class="font-body-md text-body-md text-on-surface-variant">
-        <?= e(ps_text('अपने घर की छत या बालकनी में एक सकोरा पानी और मुट्ठी भर दाना रखने का पवित्र संकल्प लें।', 'Pledge to place a water bowl and grain on your roof or balcony daily.')) ?>
+        <?= e($isVinoba ? ps_text('संत विनोबा भावे के सर्वोदय, भूदान और स्वावलंबन के अमर विचारों को गाँव-गाँव और जन-जन तक पहुँचाने हेतु संकल्प लें।', 'Pledge to take forward the eternal ideals of Sarvodaya, Bhoodan and rural self-reliance to every village.') : ps_text('अपने घर की छत या बालकनी में एक सकोरा पानी और मुट्ठी भर दाना रखने का पवित्र संकल्प लें।', 'Pledge to place a water bowl and grain on your roof or balcony daily.')) ?>
       </p>
     </div>
 

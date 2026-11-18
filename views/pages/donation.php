@@ -441,7 +441,7 @@ $contactEmail = trim($settings['email'] ?? 'contact@pradeepsarang.in');
                 <span><?= e(ps_text('सहयोग संकल्प प्रपत्र • Donation Registry', 'Pledge Form')) ?></span>
               </div>
               <h3 class="font-headline-sm text-headline-sm text-deep-forest font-bold">
-                <?= e(ps_text('सहयोग विवरण दर्ज करें व रसीद प्राप्त करें', 'Register Contribution & Request Receipt')) ?>
+                <?= e(ps_text('आप का विश्वास हमारा संबल', 'Your Trust is Our Strength')) ?>
               </h3>
               <p class="font-body-sm text-body-sm text-text-muted mt-1">
                 <?= e(ps_text('यदि आपने ऑनलाइन भुगतान कर दिया है, अथवा आप प्रत्यक्ष संकल्प लेना चाहते हैं, तो विवरण भरें।', 'Submit details after online transfer to receive your official digital receipt.')) ?>

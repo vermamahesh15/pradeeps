@@ -126,7 +126,7 @@ $contactEmail = trim($settings['email'] ?? 'contact@pradeepsarang.in');
                 <span><?= e(ps_text('सहयोग प्रपत्र • Contribution Form', 'Donation Form')) ?></span>
               </div>
               <h2 class="font-headline-sm text-headline-sm text-deep-forest font-bold">
-                <?= e(ps_text('सहयोग विवरण दर्ज करें व रसीद प्राप्त करें', 'Submit Donation & Request Receipt')) ?>
+                <?= e(ps_text('आप का विश्वास हमारा संबल', 'Your Trust is Our Strength')) ?>
               </h2>
               <p class="font-body-sm text-body-sm text-text-muted mt-1">
                 <?= e(ps_text('भुगतान के उपरांत अपना विवरण एवं UTR reference यहाँ दर्ज करें। 24 घंटे के भीतर पावती प्रेषित की जाएगी।', 'Enter your details and transaction reference ID to request an official receipt.')) ?>

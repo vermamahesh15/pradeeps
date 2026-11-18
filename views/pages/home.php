@@ -124,6 +124,10 @@ $tulsiSlug = $tulsi['slug'] ?? 'tulsi-abhiyan-16-31-2026';
             <span><?= e(ps_text('ग्रीन गैंग स्टिकर्स', 'Green Gang Stickers')) ?></span>
             <span class="material-symbols-outlined text-[18px]">sticky_note_2</span>
           </a>
+          <a class="w-full sm:w-auto inline-flex items-center justify-center gap-2 bg-[#9A6F1A] hover:bg-[#835D14] text-white font-label-md text-label-md px-6 py-3.5 rounded-lg transition-all shadow-sm font-semibold text-center" href="<?= e(base_url('/uplabdhya')) ?>">
+            <span><?= e(ps_text('उपलब्धियां', 'Achievements')) ?></span>
+            <span class="material-symbols-outlined text-[18px]">military_tech</span>
+          </a>
         </div>
 
         <!-- Republic Day Honor Pill -->
@@ -391,7 +395,7 @@ $tulsiSlug = $tulsi['slug'] ?? 'tulsi-abhiyan-16-31-2026';
     </div>
 
     <!-- Campaign Grid (Key Community Initiatives) -->
-    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
       <!-- Awadhi Abhiyan (Card 1) -->
       <a href="<?= e(base_url('/campaigns/' . $awadhiSlug)) ?>" class="group block bg-pure-white rounded-xl p-6 shadow-sm border border-border-warm flex flex-col justify-between hover:shadow-md transition-shadow">
         <div>
@@ -441,11 +445,31 @@ $tulsiSlug = $tulsi['slug'] ?? 'tulsi-abhiyan-16-31-2026';
             <?= e(ps_text('गौरैया बचाओ अभियान', 'Save Sparrows Campaign')) ?>
           </h3>
           <p class="font-body-sm text-body-sm text-text-muted mt-2 leading-relaxed">
+            <span class="block font-semibold text-deep-forest mb-1"><?= e(ps_text('(परिंदा संरक्षण)', '(Bird Conservation)')) ?></span>
             <?= e(ps_text('गर्मियों में बेजुबान परिंदों के लिए दाना पानी की व्यवस्था व मिट्टी के सकोरों के वितरण हेतु प्रेरक अभियान।', 'An inspiring campaign for providing food and water to birds during summer.')) ?>
           </p>
         </div>
         <div class="mt-6 pt-4 border-t border-surface-container flex items-center justify-between">
           <span class="font-label-sm text-label-sm text-deep-forest font-bold"><?= e(ps_text('जीव-दया व प्रकृति प्रेम', 'Animal Compassion')) ?></span>
+          <span class="text-deep-forest group-hover:translate-x-1 transition-transform opacity-80">↗</span>
+        </div>
+      </a>
+
+      <!-- Youth Motivation & Personality Development (Card 4) -->
+      <a href="<?= e(base_url('/campaigns/guidence')) ?>" class="group block bg-pure-white rounded-xl p-6 shadow-sm border border-border-warm flex flex-col justify-between hover:shadow-md transition-shadow">
+        <div>
+          <div class="w-12 h-12 rounded-xl bg-soft-meadow flex items-center justify-center text-deep-forest mb-4 group-hover:scale-105 transition-transform">
+            <span class="material-symbols-outlined text-2xl">school</span>
+          </div>
+          <h3 class="font-headline-sm text-headline-sm font-semibold text-deep-forest group-hover:text-primary transition-colors">
+            <?= e(ps_text('युवा अभिप्रेरण व व्यक्तित्व विकास अभियान', 'Youth Motivation & Guidance')) ?>
+          </h3>
+          <p class="font-body-sm text-body-sm text-text-muted mt-2 leading-relaxed">
+            <?= e(ps_text('युवाओं का मार्गदर्शन एवं सहयोग, संगोष्ठी, सेमिनार, प्रेरक कक्षाएं (Motivational Classes) व व्यक्तित्व विकास।', 'Youth guidance, seminars, motivational classes and personality development.')) ?>
+          </p>
+        </div>
+        <div class="mt-6 pt-4 border-t border-surface-container flex items-center justify-between">
+          <span class="font-label-sm text-label-sm text-deep-forest font-bold"><?= e(ps_text('युवा प्रेरणा व मार्गदर्शन', 'Youth Inspiration & Guidance')) ?></span>
           <span class="text-deep-forest group-hover:translate-x-1 transition-transform opacity-80">↗</span>
         </div>
       </a>
@@ -997,6 +1021,14 @@ $tulsiSlug = $tulsi['slug'] ?? 'tulsi-abhiyan-16-31-2026';
           <?= e(ps_text('मंच: अवधी साहित्य परिषद', 'Platform: Awadhi Sahitya Parishad')) ?>
         </div>
       </div>
+    </div>
+
+    <!-- View All Awards & Honors Archive Link -->
+    <div class="text-center mt-10">
+      <a href="<?= e(base_url('/uplabdhya')) ?>" class="inline-flex items-center gap-2 px-6 py-3 rounded-xl bg-soft-meadow hover:bg-[#14532D] hover:text-white text-deep-forest font-label-md text-sm font-bold border border-border-warm transition-all shadow-xs group">
+        <span><?= e(ps_text('संपूर्ण 123 ऐतिहासिक सम्मान व प्रामाणिक जीवनांकिक देखें', 'View All 123 Historical Honors & Full Jeevankik')) ?></span>
+        <span class="material-symbols-outlined text-[18px] group-hover:translate-x-1 transition-transform">arrow_forward</span>
+      </a>
     </div>
   </div>
 </section>

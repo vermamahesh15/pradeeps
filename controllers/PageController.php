@@ -104,6 +104,8 @@ class PageController
             '/contact' => ['view' => 'contact', 'title' => ps_text('संपर्क', 'Contact')],
             '/volunteer' => ['view' => 'volunteer', 'title' => ps_text('स्वयंसेवक पंजीकरण', 'Volunteer Registration'), 'states' => $this->content->getStates()],
             '/donation' => ['view' => 'donate-now', 'title' => ps_text('सहयोग करें', 'Donate Now'), 'donation_settings' => $this->content->getDonationSettings()],
+            '/uplabdhya' => ['view' => 'uplabdhya', 'title' => ps_text('जीवनांकिक — उपलब्धियाँ एवं जीवन-वृत्त', 'Jeevankik — Achievements')],
+            '/uplabdhiya' => ['view' => 'uplabdhya', 'title' => ps_text('जीवनांकिक — उपलब्धियाँ एवं जीवन-वृत्त', 'Jeevankik — Achievements')],
         ];
 
         if ($slug === '/about') {
@@ -220,7 +222,7 @@ class PageController
 
         if ($slug === '/gauraiya-bachao-abhiyan' || $slug === '/gauraiya-bachao' || $slug === '/campaigns/gauraiya-bachao-abhiyan' || $slug === '/campaigns/gauraiya-bachao' || $slug === '/sparrow-conservation') {
             $this->render('gauraiya-bachao-abhiyan', [
-                'title' => ps_text('गौरैया बचाओ अभियान — "छत पर और आँगन में आओ सहेजें गौरैया"', 'Save Sparrows Campaign — Protect Sparrows')
+                'title' => ps_text('गौरैया बचाओ अभियान (परिंदा संरक्षण) — "छत पर और आँगन में आओ सहेजें गौरैया"', 'Save Sparrows Campaign (Bird Conservation) — Protect Sparrows')
             ]);
             return;
         }
@@ -228,6 +230,13 @@ class PageController
         if ($slug === '/salahkaar' || $slug === '/counsellor' || $slug === '/counsellor-guidance') {
             $this->render('salahkaar', [
                 'title' => ps_text('सलाहकार', 'Counsellor & Guidance')
+            ]);
+            return;
+        }
+
+        if ($slug === '/uplabdhya' || $slug === '/uplabdhiya' || $slug === '/jeevankik' || $slug === '/jivnankik') {
+            $this->render('uplabdhya', [
+                'title' => ps_text('जीवनांकिक — उपलब्धियाँ एवं जीवन-वृत्त', 'Jeevankik — Achievements & Biographical Record'),
             ]);
             return;
         }
@@ -788,7 +797,7 @@ class PageController
 
         if ($slugLower === 'gauraiya-bachao-abhiyan' || $slugLower === 'gauraiya-bachao' || str_contains($slugLower, 'gauraiya')) {
             $this->render('gauraiya-bachao-abhiyan', [
-                'title' => ps_text('गौरैया बचाओ अभियान — "छत पर और आँगन में आओ सहेजें गौरैया"', 'Save Sparrows Campaign — Protect Sparrows')
+                'title' => ps_text('गौरैया बचाओ अभियान (परिंदा संरक्षण) — "छत पर और आँगन में आओ सहेजें गौरैया"', 'Save Sparrows Campaign (Bird Conservation) — Protect Sparrows')
             ]);
             return;
         }
@@ -857,6 +866,14 @@ class PageController
                     'image' => 'assets/images/sardar_patel.webp',
                     'excerpt' => 'राष्ट्रीय एकता, सामाजिक समरसता और अखंड भारत के संदेश को जन-जन तक पहुँचाने हेतु संचालित प्राथमिक जन-अभियान।',
                     'content' => '<p>भारत के प्रथम गृहमंत्री भारत रत्न सरदार वल्लभभाई पटेल के कृतित्व एवं व्यक्तित्व से जन-जन को परिचित कराने तथा राष्ट्रीय एकता और सामाजिक समरसता के सिद्धांतों के प्रसार हेतु यह प्रमुख अभियान संचालित है। इसके माध्यम से युवाओं को राष्ट्र निर्माण, नागरिक दायित्व एवं निःस्वार्थ सेवा के प्रति निरंतर प्रेरित किया जाता है।</p><p>इसके अंतर्गत उत्तर प्रदेश के विभिन्‍न अंचलों में निरंतर राष्ट्रीय चेतना यात्राएं, युवा संवाद, गणतंत्र दिवस परेड (NSS 1987-88) के आदर्शों का संवर्धन और सर्वधर्म समरसता गोष्ठियां आयोजित की जाती हैं।</p>',
+                ];
+            } elseif (str_contains($slugLower, 'vinoba') || str_contains($slugLower, 'bhave') || str_contains($slugLower, 'bhoodan') || str_contains($slugLower, 'sarvodaya')) {
+                $item = [
+                    'title' => 'संत विनोबा भावे अभियान (भूदान, सर्वोदय व ग्राम-स्वराज)',
+                    'slug' => $slug,
+                    'image' => 'assets/images/sant_vinoba_bhave.webp',
+                    'excerpt' => 'भारत रत्न संत विनोबा भावे के भूदान, ग्रामदान, सर्वोदय एवं "जय जगत" के मानवतावादी विचारों को जन-जन तक पहुँचाने का अभियान।',
+                    'content' => '<p>महात्मा गांधी के आध्यात्मिक उत्तराधिकारी, भारत रत्न संत विनोबा भावे के भूदान, ग्रामदान, सर्वोदय एवं "जय जगत" के अमर विचारों के प्रचार-प्रसार हेतु यह अभियान संचालित है। इसके माध्यम से ग्रामीण स्वावलंबन, भूमिहीनों व किसानों के उत्थान, श्रम की गरिमा तथा अहिंसक सामाजिक क्रांति की चेतना को जन-जन में जागृत किया जाता है।</p><p>संत विनोबा भावे की ऐतिहासिक पदयात्राओं के आदर्शों पर चलते हुए समाज में समरसता, नैतिक पुनरुत्थान और आत्मनिर्भर ग्रामीण अर्थव्यवस्था (ग्राम-स्वराज) के निर्माण के लिए चौपालों और विचार-गोष्ठियों का आयोजन किया जाता है।</p>',
                 ];
             } else {
                 // Generic fallback matching title to requested slug

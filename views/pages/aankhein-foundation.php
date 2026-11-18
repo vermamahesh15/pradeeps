@@ -122,6 +122,15 @@ $initiatives = [
         'highlight' => 'जल व जंगल संरक्षण के सम्मान स्वरूप जिलाधिकारी बाराबंकी द्वारा जिला गंगा समिति में नामित सदस्य',
         'icon' => 'military_tech',
         'badge' => 'शासन-प्रशासन उपलब्धि'
+    ],
+    [
+        'num' => 7,
+        'title' => 'कपड़ा बैंक (Kapda Bank) — उपयोग योग्य वस्त्र संकलन एवं वितरण अभियान',
+        'subtitle' => 'श्री प्रदीप सारंग के नेतृत्व में असहाय, निर्धन व ग्रामीण परिवारों हेतु वस्त्र व शीत-सुरक्षा सेवा',
+        'text' => 'आँखें फाउंडेशन के संस्थापक श्री प्रदीप सारंग द्वारा समाज के वंचित, असहाय वृद्धों, निराश्रित परिवारों और बच्चों के तन को ढकने तथा कड़ाके की ठंड से बचाने हेतु "कपड़ा बैंक" (Kapda Bank) की अनूठी मानवीय पहल शुरू की गई।\n\nसम्पन्न परिवारों से साफ-सुथरे, उपयोग योग्य पुराने एवं नए वस्त्र, स्वेटर, शॉल और कंबल संकलित कर, उन्हें सुव्यवस्थित ढंग से छांटकर और पैक करके सुदूर ग्रामीण अंचलों, मलिन बस्तियों और ईंट-भट्ठों पर जरूरतमंदों को पूर्ण आदर एवं स्वाभिमान के साथ निःशुल्क वितरित किया जाता है।',
+        'highlight' => '25,000+ जरूरतमंदों को वस्त्र • 5,000+ कंबल वितरण • मानवीय गरिमा का संरक्षण',
+        'icon' => 'checkroom',
+        'badge' => 'मानवीय सेवा एवं वस्त्र बैंक'
     ]
 ];
 ?>
@@ -334,6 +343,10 @@ $initiatives = [
             <a href="#foundation-rivers" class="green-btn-dark inline-flex items-center gap-2 px-5 py-3 rounded-xl text-sm font-bold shadow-md transition-all transform hover:-translate-y-0.5" style="background-color: #064e3b !important; color: #ffffff !important;">
               <span class="icon-accent material-symbols-outlined text-[19px]" style="color: #34d399 !important;">waves</span>
               <span style="color: #ffffff !important;"><?= e(ps_text('4 नदियाँ व जमुरिया उद्धार', '4 Rivers & Jamuriya')) ?></span>
+            </a>
+            <a href="#foundation-kapda-bank" class="inline-flex items-center gap-2 border border-amber-300 px-4 py-3 rounded-xl text-sm font-bold transition-all shadow-sm hover:bg-amber-100/70" style="background-color: #fffbeb !important; color: #92400e !important;">
+              <span class="material-symbols-outlined text-[19px]" style="color: #b45309 !important;">checkroom</span>
+              <span style="color: #92400e !important;"><?= e(ps_text('कपड़ा बैंक (वस्त्र सेवा)', 'Kapda Bank Initiative')) ?></span>
             </a>
             <a href="#foundation-greengang" class="green-btn-light inline-flex items-center gap-2 border border-emerald-300 px-4 py-3 rounded-xl text-sm font-bold transition-all shadow-sm hover:bg-emerald-50" style="background-color: #ffffff !important; color: #064e3b !important;">
               <span class="material-symbols-outlined text-[19px]" style="color: #059669 !important;">eco</span>
@@ -694,243 +707,11 @@ $initiatives = [
   <!-- ========================================================================= -->
   <!-- SECTION 3: प्रमुख जनअभियान — ग्रीन गैंग एवं "ग्रीन मॉर्निंग" क्रांति      -->
   <!-- ========================================================================= -->
-  <section id="foundation-greengang" class="w-full py-16 md:py-24 bg-[#fbfdfb] border-b border-[#d1fae5] scroll-mt-16">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-      
-      <!-- Section Header -->
-      <div class="text-center max-w-3xl mx-auto mb-12">
-        <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-emerald-100 text-emerald-950 text-xs md:text-sm font-bold tracking-wider uppercase mb-3 border border-emerald-300">
-          <span class="material-symbols-outlined text-[16px] text-emerald-700">eco</span>
-          <span>आँखें फाउंडेशन की परियोजना</span>
-        </div>
-        <h2 class="font-serif text-3xl sm:text-4xl text-stone-900 font-extrabold tracking-tight">
-          ग्रीन गैंग (पर्यावरण सेना) एवं "ग्रीन मॉर्निंग" अभिवादन क्रांति
-        </h2>
-        <div class="w-24 h-1 bg-gradient-to-r from-emerald-600 to-teal-400 mx-auto mt-4 mb-4 rounded-full"></div>
-        <p class="text-stone-700 text-base leading-relaxed">
-          5 जून 2019 विश्व पर्यावरण दिवस को शहीद उद्यान पार्क बाराबंकी से शुरू हुई अनूठी हरित क्रांति, जिसने लोगों की दिनचर्या और अभिवादन शैली को बदल दिया।
-        </p>
-      </div>
-
-      <!-- Grid: Green Gang Origin & Green Morning Innovation -->
-      <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-stretch mb-12">
-        
-        <!-- Column 1: Green Gang Origin Story -->
-        <div class="lg:col-span-6 bg-white rounded-3xl p-6 sm:p-8 border border-emerald-200 shadow-sm flex flex-col justify-between">
-          <div>
-            <div class="flex items-center gap-3 mb-4">
-              <div class="w-12 h-12 rounded-2xl bg-emerald-700 text-white flex items-center justify-center font-bold shadow">
-                <span class="material-symbols-outlined text-2xl">groups</span>
-              </div>
-              <div>
-                <span class="text-xs font-bold uppercase text-emerald-800 tracking-wider">5 जून 2019 • शहीद उद्यान पार्क</span>
-                <h3 class="font-serif text-2xl font-bold text-stone-900">ग्रीन गैंग / पर्यावरण सेना का गठन</h3>
-              </div>
-            </div>
-
-            <div class="space-y-3 font-serif text-stone-700 text-sm sm:text-base leading-relaxed text-justify">
-              <p>
-                संस्था द्वारा <strong>वर्ष 2013 से हरियाली मुहिम</strong> पर्यावरण संरक्षण अभियान की शुरुआत की गई थी।
-              </p>
-              <p>
-                <strong>5 जून 2019 विश्व पर्यावरण दिवस</strong> को बाराबंकी के ऐतिहासिक <strong>शहीद उद्यान पार्क</strong> में स्वयंसेवक गण एकत्रित होकर धरती पर हरियाली बढ़ाने हेतु <strong>"ग्रीन गैंग / पर्यावरण सेना"</strong> का गठन कर धरती पर हरियाली बढ़ाने की मुहिम संचालन का संकल्प लिया गया।
-              </p>
-              <div class="bg-emerald-50 p-4 rounded-xl border border-emerald-200 text-emerald-950 font-sans text-sm">
-                <strong>अभूतपूर्व संकल्प:</strong> इस अवसर पर संस्थापक <strong>श्री प्रदीप सारंग द्वारा अपने बालों को हरे रंग में रंगवाया गया</strong> तथा उपस्थित लोगों ने हाथों और गालों पर पोस्टर कलर से वृक्षों के टैटू बनवाये।
-              </div>
-              <p class="pt-2">
-                संस्था की यह परियोजना जन-जन के दिल दिमाग में हरियाली के प्रति पसन्दगी का वातावरण-सृजन करने एवं वृक्षारोपण करने-कराने के उद्देश्य को लेकर लगातार कार्यरत है।
-              </p>
-            </div>
-          </div>
-
-          <div class="mt-6 pt-4 border-t border-stone-100 flex items-center justify-between text-xs text-stone-500">
-            <span class="font-bold text-emerald-800">#GreenGang #ParyavaranSena</span>
-            <a href="<?= e(base_url('/green-gang')) ?>" class="text-emerald-700 hover:text-emerald-900 font-bold flex items-center gap-1">
-              <span>ग्रीन गैंग पेज देखें</span>
-              <span class="material-symbols-outlined text-[14px]">arrow_forward</span>
-            </a>
-          </div>
-        </div>
-
-        <!-- Column 2: Green Morning Greeting Revolution -->
-        <div class="green-morning-card lg:col-span-6 rounded-3xl p-6 sm:p-8 shadow-xl flex flex-col justify-between" style="background: linear-gradient(135deg, #047857 0%, #065f46 100%) !important; color: #ffffff !important;">
-          <div>
-            <div class="flex items-center gap-3 mb-4">
-              <div class="w-12 h-12 rounded-2xl flex items-center justify-center font-bold shadow" style="background-color: #ffffff !important; color: #064e3b !important;">
-                <span class="material-symbols-outlined text-2xl" style="color: #064e3b !important;">wb_sunny</span>
-              </div>
-              <div>
-                <span class="text-xs font-bold uppercase tracking-wider block" style="color: #a7f3d0 !important;">अभिवादन शैली में ऐतिहासिक बदलाव</span>
-                <h3 class="font-serif text-2xl font-bold" style="color: #ffffff !important;">"ग्रीन मॉर्निंग" अभिवादन क्रांति</h3>
-              </div>
-            </div>
-
-            <div class="space-y-3 text-sm sm:text-base leading-relaxed text-justify font-serif" style="color: #ecfdf5 !important;">
-              <p style="color: #ecfdf5 !important;">
-                ग्रीन गैंग/पर्यावरण सेना ने अभिवादन शैली में विश्वस्तरीय व्यावहारिक बदलाव किया।
-              </p>
-
-              <!-- Greeting Table / Pills -->
-              <div class="grid grid-cols-2 gap-2.5 my-4 font-sans text-xs sm:text-sm">
-                <div class="p-2.5 rounded-xl border" style="background-color: rgba(255, 255, 255, 0.12) !important; border-color: rgba(255, 255, 255, 0.25) !important;">
-                  <span class="block text-[11px] line-through" style="color: #cbd5e1 !important;">Good Morning</span>
-                  <span class="font-bold text-base flex items-center gap-1" style="color: #6ee7b7 !important;">
-                    <span class="material-symbols-outlined text-[16px]" style="color: #6ee7b7 !important;">eco</span>
-                    ग्रीन मॉर्निंग
-                  </span>
-                </div>
-                <div class="p-2.5 rounded-xl border" style="background-color: rgba(255, 255, 255, 0.12) !important; border-color: rgba(255, 255, 255, 0.25) !important;">
-                  <span class="block text-[11px] line-through" style="color: #cbd5e1 !important;">Good Afternoon</span>
-                  <span class="font-bold text-base flex items-center gap-1" style="color: #6ee7b7 !important;">
-                    <span class="material-symbols-outlined text-[16px]" style="color: #6ee7b7 !important;">eco</span>
-                    ग्रीन आफ्टरनून
-                  </span>
-                </div>
-                <div class="p-2.5 rounded-xl border" style="background-color: rgba(255, 255, 255, 0.12) !important; border-color: rgba(255, 255, 255, 0.25) !important;">
-                  <span class="block text-[11px] line-through" style="color: #cbd5e1 !important;">Good Evening</span>
-                  <span class="font-bold text-base flex items-center gap-1" style="color: #6ee7b7 !important;">
-                    <span class="material-symbols-outlined text-[16px]" style="color: #6ee7b7 !important;">eco</span>
-                    ग्रीन इवनिंग
-                  </span>
-                </div>
-                <div class="p-2.5 rounded-xl border" style="background-color: rgba(255, 255, 255, 0.12) !important; border-color: rgba(255, 255, 255, 0.25) !important;">
-                  <span class="block text-[11px] line-through" style="color: #cbd5e1 !important;">Good Night</span>
-                  <span class="font-bold text-base flex items-center gap-1" style="color: #6ee7b7 !important;">
-                    <span class="material-symbols-outlined text-[16px]" style="color: #6ee7b7 !important;">eco</span>
-                    ग्रीन नाइट
-                  </span>
-                </div>
-              </div>
-
-              <p style="color: #ffffff !important;">
-                <strong style="color: #ffffff !important;">लोगों ने इसे खूब पसंद किया। आज हजारों लोग गुड मॉर्निंग आदि के स्थान पर "ग्रीन मॉर्निंग" बोल रहे हैं।</strong>
-              </p>
-              <div class="callout-box p-3 rounded-xl border-l-4" style="background-color: rgba(255, 255, 255, 0.16) !important; border-color: #6ee7b7 !important;">
-                <p style="color: #ffffff !important; margin-bottom: 0;">
-                  💡 <strong style="color: #a7f3d0 !important;">वैज्ञानिक व मनोवैज्ञानिक आधार:</strong> 'ग्रीन' शब्द के बार-बार उच्चारण से मनुष्य के दिल और दिमाग में हरियाली के प्रति पसन्दगी <em>(Greenery Liking)</em> का एक सकारात्मक वातावरण स्वतः सृजित होता है।
-                </p>
-              </div>
-            </div>
-          </div>
-
-          <div class="mt-6 pt-4 border-t flex items-center justify-between" style="border-color: rgba(255, 255, 255, 0.2) !important;">
-            <span class="text-xs" style="color: #a7f3d0 !important;">अभिवादन में हरियाली घोलें</span>
-            <button onclick="shareGreenMorningGreeting()" class="btn-white-action inline-flex items-center gap-1.5 px-4 py-2 rounded-xl font-bold text-xs shadow transition-colors" style="background-color: #ffffff !important; color: #064e3b !important; border: none !important;">
-              <span class="material-symbols-outlined text-[16px]" style="color: #064e3b !important;">send</span>
-              <span style="color: #064e3b !important;">'ग्रीन मॉर्निंग' विश भेजें</span>
-            </button>
-          </div>
-        </div>
-
-      </div>
-
-    </div>
-  </section>
-
+  
   <!-- ========================================================================= -->
   <!-- SECTION 4: परिंदा संरक्षण एवं स्वागत में "गमला व पौध" परम्परा            -->
   <!-- ========================================================================= -->
-  <section id="foundation-birds" class="w-full py-16 md:py-24 bg-white border-b border-[#d1fae5] scroll-mt-16">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-      
-      <!-- Section Header -->
-      <div class="text-center max-w-3xl mx-auto mb-12">
-        <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-emerald-100 text-emerald-950 text-xs md:text-sm font-bold tracking-wider uppercase mb-3 border border-emerald-300">
-          <span class="material-symbols-outlined text-[16px] text-emerald-700">cruelty_free</span>
-          <span>अन्य प्रमुख गतिविधियाँ व सामाजिक बदलाव</span>
-        </div>
-        <h2 class="font-serif text-3xl sm:text-4xl text-stone-900 font-extrabold tracking-tight">
-          परिंदा संरक्षण अभियान एवं ईको-गिफ्टिंग परम्परा
-        </h2>
-        <div class="w-24 h-1 bg-gradient-to-r from-emerald-600 to-teal-400 mx-auto mt-4 mb-4 rounded-full"></div>
-        <p class="text-stone-700 text-base leading-relaxed">
-          वर्ष 2011 से बेजुबान पक्षियों के लिए मिट्टी के सकोरों का निःशुल्क वितरण और स्वागत में माला-फूल के स्थान पर गमला व पौध भेंट करने की स्वस्थ परम्परा की शुरुआत।
-        </p>
-      </div>
-
-      <div class="grid grid-cols-1 md:grid-cols-2 gap-8 items-stretch mb-12">
-        
-        <!-- Activity 1: Bird Protection Campaign -->
-        <div class="bg-[#fcfdfc] rounded-3xl p-6 sm:p-8 border border-emerald-200 shadow-sm flex flex-col justify-between">
-          <div>
-            <div class="flex items-center gap-3 mb-4">
-              <div class="w-12 h-12 rounded-2xl bg-amber-600 text-white flex items-center justify-center font-bold shadow">
-                <span class="material-symbols-outlined text-2xl">water_bottle</span>
-              </div>
-              <div>
-                <span class="text-xs font-bold uppercase text-amber-800 tracking-wider">वर्ष 2011 से अनवरत</span>
-                <h3 class="font-serif text-2xl font-bold text-stone-900">परिंदा संरक्षण अभियान</h3>
-              </div>
-            </div>
-
-            <div class="space-y-4 font-serif text-stone-700 text-base leading-relaxed text-justify">
-              <p>
-                वर्ष 2011 से बेजुबान पक्षियों को भीषण गर्मियों में पानी पिलाने हेतु परिंदा संरक्षण अभियान संस्था द्वारा चलाकर मिट्टी के बर्तन निःशुल्क वितरित किए जा रहे हैं।
-              </p>
-              <div class="p-4 bg-amber-50 rounded-2xl border-l-4 border-amber-600 font-sans text-stone-900">
-                <p class="font-bold text-base text-amber-950 mb-1">📢 जन-संदेश:</p>
-                <p class="italic text-sm">
-                  "थालियों में बची हुई जूठन परिंदों का भोजन है। जूठन नालियों में न फेंक कर छत पर डालें।"
-                </p>
-              </div>
-              <p>
-                आम जनमानस के घरों की छतों पर मिट्टी के बर्तनों में पानी भरकर रखने हेतु प्रेरित किया जाता है। नगर क्षेत्र में प्रतिवर्ष गर्मियों में घर-घर जाकर अभियान चलाया जाता है, जिसमें जनप्रतिनिधियों और प्रशासनिक अधिकारियों की निरंतर उपस्थिति भी रहती रही है।
-              </p>
-            </div>
-          </div>
-
-          <div class="mt-6 pt-4 border-t border-stone-200 flex items-center justify-between text-xs text-stone-600">
-            <span class="font-semibold text-amber-800">10,000+ मिट्टी सकोरा वितरण</span>
-            <a href="<?= e(base_url('/gauraiya-bachao-abhiyan')) ?>" class="text-amber-800 hover:text-amber-950 font-bold flex items-center gap-1">
-              <span>गौरैया बचाओ अभियान</span>
-              <span class="material-symbols-outlined text-[14px]">arrow_forward</span>
-            </a>
-          </div>
-        </div>
-
-        <!-- Activity 2: Eco-Gifting & Sapling Welcoming Tradition -->
-        <div id="foundation-ecogifting" class="bg-[#fcfdfc] rounded-3xl p-6 sm:p-8 border border-emerald-200 shadow-sm flex flex-col justify-between scroll-mt-16">
-          <div>
-            <div class="flex items-center gap-3 mb-4">
-              <div class="w-12 h-12 rounded-2xl bg-emerald-700 text-white flex items-center justify-center font-bold shadow">
-                <span class="material-symbols-outlined text-2xl">potted_plant</span>
-              </div>
-              <div>
-                <span class="text-xs font-bold uppercase text-emerald-800 tracking-wider">बदलाव की नई बहार</span>
-                <h3 class="font-serif text-2xl font-bold text-stone-900">स्वागत में माला-फूल नहीं, "गमला व पौध"</h3>
-              </div>
-            </div>
-
-            <div class="space-y-4 font-serif text-stone-700 text-base leading-relaxed text-justify">
-              <p>
-                सरकारी व गैर-सरकारी आयोजनों में उपहार स्वरूप व स्वागत में प्लास्टिक व मुरझाने वाले <strong>माला-फूल की जगह गमला व पौध देने की स्वस्थ परम्परा की नींव</strong> आँखें फाउंडेशन द्वारा डाली गई।
-              </p>
-              <div class="p-4 bg-emerald-50 rounded-2xl border-l-4 border-emerald-700 font-sans text-stone-900">
-                <p class="font-bold text-base text-emerald-950 mb-1">🌱 स्थायी संस्कार:</p>
-                <p class="text-sm">
-                  प्रत्येक सांस्कारिक अवसर पर एवं उमंग, उत्साह व खुशी के मौकों (जन्मदिन, सालगिरह, सम्मान समारोह) पर पौधरोपण तथा गिफ्ट रूप में पौध प्रदान करने की व्यापक शुरुआत करके बदलाव की एक नई बहार को गति प्रदान की गई।
-                </p>
-              </div>
-              <p>
-                इस पहल से न केवल पर्यावरण का संवर्धन हुआ, बल्कि समाज में फिजूलखर्ची पर रोक लगकर स्थायी हरियाली की संस्कृति विकसित हुई।
-              </p>
-            </div>
-          </div>
-
-          <div class="mt-6 pt-4 border-t border-stone-200 flex items-center justify-between text-xs text-stone-600">
-            <span class="font-semibold text-emerald-800">ईको-फ्रेंडली स्वागत परम्परा</span>
-            <button onclick="copyEcoGiftingMessage()" class="text-emerald-800 hover:text-emerald-950 font-bold flex items-center gap-1">
-              <span>संदेश कॉपी करें</span>
-              <span class="material-symbols-outlined text-[14px]">content_copy</span>
-            </button>
-          </div>
-        </div>
-
-      </div>
-
-    </div>
-  </section>
+  
 
   <!-- ========================================================================= -->
   <!-- SECTION 5: बड़ी उपलब्धि — जिला गंगा समिति बाराबंकी में नामित सदस्य        -->
@@ -1185,74 +966,227 @@ $initiatives = [
   </section>
 
   <!-- ========================================================================= -->
-  <!-- SECTION 8: अन्य संबंधित अभियान (RELATED CAMPAIGNS)                        -->
+  <!-- SECTION 8: कपड़ा बैंक — उपयोग योग्य वस्त्र संकलन एवं वितरण अभियान           -->
   <!-- ========================================================================= -->
-  <section class="w-full py-14 bg-[#f8fdf9] border-b border-[#d1fae5]">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-      
-      <div class="flex flex-col sm:flex-row sm:items-end justify-between mb-8 gap-4">
-        <div>
-          <span class="text-xs font-bold uppercase tracking-wider text-emerald-800">सहयोगी प्रयास</span>
-          <h3 class="font-serif text-2xl font-bold text-stone-900 mt-1">अन्य प्रमुख जन-अभियान</h3>
+  <section id="foundation-kapda-bank" class="w-full py-16 md:py-24 bg-gradient-to-b from-[#fffdfa] via-[#fffbf2] to-[#fbfdfb] border-b border-amber-200/80 scroll-mt-16 relative overflow-hidden">
+    
+    <!-- Background Watermark Pattern -->
+    <div class="absolute inset-0 opacity-[0.025] pointer-events-none" style="background-image: radial-gradient(#d97706 1px, transparent 1px); background-size: 32px 32px;"></div>
+    <span class="material-symbols-outlined absolute -left-12 -bottom-12 text-[260px] text-amber-100/50 pointer-events-none select-none">
+      checkroom
+    </span>
+
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+
+      <!-- Section Title & Narrative Subheading -->
+      <div class="text-center max-w-3xl mx-auto mb-12 sm:mb-16">
+        <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-amber-100 text-amber-950 text-xs md:text-sm font-bold tracking-wider uppercase mb-3 border border-amber-300 shadow-xs">
+          <span class="material-symbols-outlined text-[17px] text-amber-700">checkroom</span>
+          <span><?= e(ps_text('मानवीय जन-पहल • वस्त्र सुरक्षा व स्वाभिमान', 'Humanitarian Initiative • Dignified Cloth Bank')) ?></span>
         </div>
-        <a href="<?= e(base_url('/campaigns')) ?>" class="text-xs font-bold text-emerald-800 hover:text-emerald-950 flex items-center gap-1">
-          <span>सभी अभियान देखें</span>
-          <span class="material-symbols-outlined text-[14px]">arrow_forward</span>
-        </a>
+        <h2 class="font-serif text-3xl sm:text-4xl md:text-5xl text-stone-900 font-extrabold tracking-tight leading-tight">
+          <?= e(ps_text('कपड़ा बैंक (Kapda Bank)', 'Kapda Bank (Cloth Bank)')) ?>
+          <span class="block text-xl sm:text-2xl md:text-3xl text-amber-900 font-sans font-semibold mt-2">
+            <?= e(ps_text('उपयोग योग्य वस्त्र संकलन एवं सम्मानजनक वितरण अभियान', 'Used Cloth Collection & Dignified Distribution Drive')) ?>
+          </span>
+        </h2>
+        <div class="w-24 h-1 bg-gradient-to-r from-amber-600 via-orange-500 to-emerald-600 mx-auto mt-4 mb-4 rounded-full"></div>
+        <p class="text-stone-700 text-base sm:text-lg leading-relaxed">
+          <?= e(ps_text('संस्थापक श्री प्रदीप सारंग एवं आँखें फाउंडेशन की प्रेरणादायी सामाजिक मुहिम: "जो वस्त्र आपके लिए अतिरिक्त या पुराने हैं, वे किसी असहाय परिवार के लिए शीत-सुरक्षा और स्वाभिमान का संबल हैं।"', 'A thoughtful community initiative led by Founder Shri Pradeep Sarang & Aankhein Foundation: "The clothes that lie unused in your wardrobe can become a shield of warmth and dignity for an underprivileged family."')) ?>
+        </p>
       </div>
 
-      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+      <!-- Main Showcase Grid: Left Photo Card, Right Narrative & Impact -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-start mb-14">
         
-        <!-- Related 1: Green Gang -->
-        <a href="<?= e(base_url('/green-gang')) ?>" class="group bg-white rounded-2xl p-5 border border-stone-200 hover:border-emerald-400 shadow-sm hover:shadow-md transition-all flex flex-col justify-between">
-          <div>
-            <span class="text-[10px] font-bold uppercase text-emerald-800 bg-emerald-50 px-2 py-0.5 rounded border border-emerald-200">पर्यावरण सेना</span>
-            <h4 class="font-serif text-base font-bold text-stone-900 mt-2 group-hover:text-emerald-800 transition-colors">
-              हरियाली अभियान ('ग्रीन गैंग' एवं 'ग्रीन मॉर्निंग')
-            </h4>
-            <p class="text-xs text-stone-600 mt-1.5 line-clamp-2">
-              विश्व पर्यावरण दिवस पर गठित पर्यावरण सेना, वृक्षारोपण और ग्रीन अभिवादन संस्कृति।
-            </p>
-          </div>
-          <span class="text-xs font-bold text-emerald-700 flex items-center gap-1 mt-4 group-hover:translate-x-1 transition-transform">
-            <span>विस्तार से पढ़ें</span>
-            <span class="material-symbols-outlined text-[14px]">arrow_forward</span>
-          </span>
-        </a>
+        <!-- Left Column: High-Impact Photo & Testimonial Card (col-span-5) -->
+        <div class="lg:col-span-5 flex flex-col">
+          <div class="bg-white rounded-3xl p-5 sm:p-6 shadow-xl border border-amber-200/90 relative overflow-hidden group">
+            
+            <!-- Decorative Accent Header Line -->
+            <div class="h-2 w-full bg-gradient-to-r from-amber-500 via-orange-400 to-emerald-600 absolute top-0 left-0 right-0"></div>
 
-        <!-- Related 2: Sardar Patel Abhiyan -->
-        <a href="<?= e(base_url('/sardar-patel-ekta')) ?>" class="group bg-white rounded-2xl p-5 border border-stone-200 hover:border-amber-400 shadow-sm hover:shadow-md transition-all flex flex-col justify-between">
-          <div>
-            <span class="text-[10px] font-bold uppercase text-amber-800 bg-amber-50 px-2 py-0.5 rounded border border-amber-200">राष्ट्रीय एकता</span>
-            <h4 class="font-serif text-base font-bold text-stone-900 mt-2 group-hover:text-amber-800 transition-colors">
-              सरदार पटेल अभियान (सरदार पटेल समाजोत्थान ट्रस्ट)
-            </h4>
-            <p class="text-xs text-stone-600 mt-1.5 line-clamp-2">
-              लौह पुरुष सरदार पटेल के सिद्धांतों, 31 अक्टूबर दीपोत्सव, 12 उद्देश्य एवं अखंड भारत संकल्प।
-            </p>
-          </div>
-          <span class="text-xs font-bold text-amber-800 flex items-center gap-1 mt-4 group-hover:translate-x-1 transition-transform">
-            <span>विस्तार से पढ़ें</span>
-            <span class="material-symbols-outlined text-[14px]">arrow_forward</span>
-          </span>
-        </a>
+            <!-- Image Container with Hover Zoom & Badge -->
+            <div class="relative rounded-2xl overflow-hidden shadow-inner border border-stone-200 bg-stone-900 mb-5 group/img">
+              <picture>
+                <source srcset="<?= e(base_url('assets/images/kapda_bank.webp')) ?>" type="image/webp">
+                <img 
+                  src="<?= e(base_url('assets/images/kapda_bank.jpg')) ?>" 
+                  alt="<?= e(ps_text('कपड़ा बैंक - श्री प्रदीप सारंग एवं स्वयंसेवकों द्वारा वस्त्र वितरण अभियान', 'Kapda Bank - Cloth Distribution Drive by Pradeep Sarang & Volunteers')) ?>" 
+                  class="w-full h-72 sm:h-84 md:h-96 object-cover object-center group-hover/img:scale-105 transition-transform duration-700 filter brightness-[1.02]"
+                >
+              </picture>
+              
+              <!-- Floating Initiative Badge -->
+              <div class="absolute top-3 left-3 bg-stone-900/85 backdrop-blur-md text-amber-300 px-3.5 py-1.5 rounded-full text-xs font-bold border border-amber-400/30 flex items-center gap-1.5 shadow-md">
+                <span class="material-symbols-outlined text-[15px] text-amber-400">volunteer_activism</span>
+                <span><?= e(ps_text('कपड़ा बैंक • बाराबंकी', 'Kapda Bank • Barabanki')) ?></span>
+              </div>
 
-        <!-- Related 3: Gauraiya Bachao Abhiyan -->
-        <a href="<?= e(base_url('/gauraiya-bachao-abhiyan')) ?>" class="group bg-white rounded-2xl p-5 border border-stone-200 hover:border-amber-400 shadow-sm hover:shadow-md transition-all flex flex-col justify-between">
-          <div>
-            <span class="text-[10px] font-bold uppercase text-amber-800 bg-amber-50 px-2 py-0.5 rounded border border-amber-200">पक्षी संवर्धन</span>
-            <h4 class="font-serif text-base font-bold text-stone-900 mt-2 group-hover:text-amber-800 transition-colors">
-              गौरैया बचाओ अभियान ("छत पर और आँगन में")
-            </h4>
-            <p class="text-xs text-stone-600 mt-1.5 line-clamp-2">
-              मिट्टी के सकोरे, काष्ठ घोंसले एवं बाराबंकी के गांवों-नगरों में परिंदा संरक्षण अलख।
-            </p>
+              <!-- Bottom Overlay Caption inside photo -->
+              <div class="absolute inset-x-0 bottom-0 bg-gradient-to-t from-stone-950 via-stone-950/75 to-transparent p-4 text-white">
+                <span class="text-xs uppercase font-bold tracking-wider text-amber-300 block mb-0.5">
+                  <?= e(ps_text('धरातलीय जन-सेवा • आँखें फाउंडेशन', 'Grassroots Social Service • Aankhein Foundation')) ?>
+                </span>
+                <p class="text-xs sm:text-sm font-medium text-stone-200 leading-snug">
+                  <?= e(ps_text('सुदूर ग्रामीण क्षेत्रों, ईंट-भट्ठों व मलिन बस्तियों में जरूरतमंदों को वस्त्र व कंबल वितरण', 'Respectfully distributing warm clothes, sweaters & blankets across rural villages and slums')) ?>
+                </p>
+              </div>
+            </div>
+
+            <!-- Founder Quote & Philosophy Callout -->
+            <div class="p-4 bg-amber-50/80 rounded-2xl border-l-4 border-amber-600 mb-5 text-stone-800">
+              <p class="font-serif text-sm sm:text-base italic leading-relaxed font-semibold text-stone-900">
+                <?= e(ps_text('"वस्त्र केवल तन ढंकने का साधन नहीं, बल्कि मनुष्य के आत्मसम्मान और गरिमा की ढाल हैं। कपड़ा बैंक के माध्यम से हम दान नहीं, बल्कि समाज के भीतर संवेदना व स्नेह की कड़ी जोड़ते हैं।"', '"Clothing is not merely a cover for the body; it is a shield of human dignity and self-respect. Through Kapda Bank, we do not dispense charity; we connect threads of compassion and community solidarity."')) ?>
+              </p>
+              <div class="mt-2.5 pt-2 border-t border-amber-200/70 flex items-center justify-between text-xs">
+                <span class="font-bold text-amber-950"><?= e($founderName) ?> (संस्थापक)</span>
+                <span class="text-stone-600 font-medium">आँखें फाउंडेशन • ग्रीन गैंग</span>
+              </div>
+            </div>
+
+            <!-- 3 Impact Metric Badges Under Photo -->
+            <div class="grid grid-cols-3 gap-2 text-center pt-1">
+              <div class="bg-amber-50/90 p-3 rounded-xl border border-amber-200">
+                <span class="block text-lg sm:text-xl font-bold text-amber-950 font-serif">25,000+</span>
+                <span class="text-[11px] text-amber-900 font-medium leading-tight block mt-0.5"><?= e(ps_text('वस्त्र वितरित', 'Clothes Distributed')) ?></span>
+              </div>
+              <div class="bg-orange-50/90 p-3 rounded-xl border border-orange-200">
+                <span class="block text-lg sm:text-xl font-bold text-orange-950 font-serif">5,000+</span>
+                <span class="text-[11px] text-orange-900 font-medium leading-tight block mt-0.5"><?= e(ps_text('ऊनी कंबल व शॉल', 'Blankets & Shawls')) ?></span>
+              </div>
+              <div class="bg-emerald-50/90 p-3 rounded-xl border border-emerald-200">
+                <span class="block text-lg sm:text-xl font-bold text-emerald-950 font-serif">50+</span>
+                <span class="text-[11px] text-emerald-900 font-medium leading-tight block mt-0.5"><?= e(ps_text('ग्रामीण शिविर', 'Rural Camps')) ?></span>
+              </div>
+            </div>
+
           </div>
-          <span class="text-xs font-bold text-amber-800 flex items-center gap-1 mt-4 group-hover:translate-x-1 transition-transform">
-            <span>विस्तार से पढ़ें</span>
-            <span class="material-symbols-outlined text-[14px]">arrow_forward</span>
-          </span>
-        </a>
+        </div>
+
+        <!-- Right Column: Mission Details, Process Pillars & Action (col-span-7) -->
+        <div class="lg:col-span-7 flex flex-col space-y-6">
+
+          <!-- Card: Context & Vision of Pradeep Sarang -->
+          <div class="bg-white rounded-3xl p-6 sm:p-8 border border-amber-200/90 shadow-md">
+            <div class="flex items-center gap-3 border-b border-stone-200 pb-4 mb-5">
+              <div class="w-12 h-12 rounded-2xl bg-amber-700 text-white flex items-center justify-center shadow-md">
+                <span class="material-symbols-outlined text-2xl">dry_cleaning</span>
+              </div>
+              <div>
+                <span class="text-xs font-bold uppercase tracking-wider text-amber-800"><?= e(ps_text('संवेदनशील सामाजिक विज़न', 'Compassionate Social Vision')) ?></span>
+                <h3 class="font-serif text-2xl font-bold text-stone-900 leading-tight">
+                  <?= e(ps_text(' प्रदीप सारंग की पहल: कपड़ा बैंक की संकल्पना', 'Pradeep Sarang\'s Initiative: Concept of Kapda Bank')) ?>
+                </h3>
+              </div>
+            </div>
+
+            <div class="space-y-4 font-serif text-base sm:text-lg text-stone-800 leading-relaxed text-justify">
+              <p>
+                <?= e(ps_text('उत्तर प्रदेश के ग्रामीण अंचलों, कस्बों और मलिन बस्तियों में प्रतिवर्ष कड़ाके की शीत ऋतु में हजारों असहाय वृद्ध, नन्हें बच्चे, रिक्शा चालक, ईंट-भट्ठा मजदूर और निराश्रित परिवार पर्याप्त गर्म कपड़ों के अभाव में ठिठुरने को विवश होते हैं। दूसरी ओर, संपन्न व मध्यमवर्गीय घरों की अलमारियों में अनगिनत उपयोग योग्य कपड़े बिना प्रयोग के रखे रह जाते हैं।', 'Every year during the freezing winter in rural Uttar Pradesh, thousands of elderly persons, young children, rickshaw pullers, brick kiln laborers, and underprivileged families suffer due to a lack of warm clothing. Simultaneously, countless wearable, gently used clothes remain idle in wardrobes.')) ?>
+              </p>
+              <p class="bg-amber-50/70 p-4 rounded-2xl border-l-4 border-amber-700 text-stone-900 font-sans text-sm sm:text-base">
+                <?= e(ps_text('इस सामाजिक असंतुलन को दूर करने और जरूरतमंदों के स्वाभिमान की रक्षा हेतु <strong>श्री प्रदीप सारंग</strong> के नेतृत्व में <strong>आँखें फाउंडेशन</strong> ने "कपड़ा बैंक" (Kapda Bank) की नींव रखी। इसका उद्देश्य केवल वस्त्र वितरण नहीं, बल्कि समाज में परस्पर सहयोग और करुणा की एक सशक्त कार्यप्रणाली स्थापित करना है।', 'To bridge this divide and preserve the dignity of the needy, <strong>Shri Pradeep Sarang</strong> and <strong>Aankhein Foundation</strong> established the "Kapda Bank". Its mission extends beyond mere charity into creating a sustainable ecosystem of empathy, reuse, and community solidarity.')) ?>
+              </p>
+              <p>
+                <?= e(ps_text('कपड़ा बैंक के अंतर्गत घरों, शिक्षण संस्थानों और जनसहयोग से उपयोग योग्य पैंट, शर्ट, साड़ियां, कुर्ते, बच्चों के कपड़े, स्वेटर, जैकेट, मफलर और कंबल एकत्र किए जाते हैं। इन वस्त्रों की व्यवस्थित जांच, धुलाई एवं छंटाई के पश्चात इन्हें गांव-गांव शिविर लगाकर सम्मानपूर्वक वितरित किया जाता है।', 'Through community drives and citizen partnerships, wearable shirts, trousers, sarees, children\'s wear, sweaters, jackets, mufflers, and blankets are collected. After thorough sorting, cleaning, and packing, they are respectfully distributed through targeted rural camps.')) ?>
+              </p>
+            </div>
+          </div>
+
+          <!-- 4 Pillars of Operation Cards -->
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            
+            <!-- Pillar 1: संकलन एवं छंटाई -->
+            <div class="bg-white p-5 rounded-2xl border border-stone-200 shadow-sm hover:border-amber-400 transition-colors">
+              <div class="w-10 h-10 rounded-xl bg-amber-100 text-amber-800 flex items-center justify-center mb-3 font-bold">
+                <span class="material-symbols-outlined text-[20px]">inventory_2</span>
+              </div>
+              <h4 class="font-serif font-bold text-base text-stone-900 mb-1">
+                <?= e(ps_text('1. व्यवस्थित संकलन व छंटाई', '1. Collection & Grading')) ?>
+              </h4>
+              <p class="text-xs sm:text-sm text-stone-600 leading-relaxed font-sans">
+                <?= e(ps_text('दानदाताओं से केवल स्वच्छ व पहनने योग्य वस्त्र स्वीकार किए जाते हैं। पुरुषों, महिलाओं, बच्चों व नवजात शिशुओं के कपड़ों को अलग-अलग श्रेणियों में छांटकर पैक किया जाता है।', 'Only clean, wearable clothes are accepted. They are sorted meticulously by gender, age groups, and sizes before packaging.')) ?>
+              </p>
+            </div>
+
+            <!-- Pillar 2: शीतकालीन विशेष राहत -->
+            <div class="bg-white p-5 rounded-2xl border border-stone-200 shadow-sm hover:border-amber-400 transition-colors">
+              <div class="w-10 h-10 rounded-xl bg-orange-100 text-orange-800 flex items-center justify-center mb-3 font-bold">
+                <span class="material-symbols-outlined text-[20px]">ac_unit</span>
+              </div>
+              <h4 class="font-serif font-bold text-base text-stone-900 mb-1">
+                <?= e(ps_text('2. शीतकालीन आपात वस्त्र व कंबल', '2. Winter Blankets & Woollens')) ?>
+              </h4>
+              <p class="text-xs sm:text-sm text-stone-600 leading-relaxed font-sans">
+                <?= e(ps_text('नवंबर से फरवरी के कड़ाके की ठंड में रात्रि गश्त कर खुले आसमान के नीचे सोने वाले श्रमिकों, असहाय वृद्धों व भिक्षावृत्ति में लगे परिवारों को गर्म कंबल व ऊनी वस्त्र प्रदान किए जाते हैं।', 'During chilly winter nights, dedicated night drives provide thick blankets, thermal wear, and woollen shawls to homeless elders and night laborers.')) ?>
+              </p>
+            </div>
+
+            <!-- Pillar 3: स्वाभिमान व सम्मानपूर्वक वितरण -->
+            <div class="bg-white p-5 rounded-2xl border border-stone-200 shadow-sm hover:border-amber-400 transition-colors">
+              <div class="w-10 h-10 rounded-xl bg-emerald-100 text-emerald-800 flex items-center justify-center mb-3 font-bold">
+                <span class="material-symbols-outlined text-[20px]">diversity_1</span>
+              </div>
+              <h4 class="font-serif font-bold text-base text-stone-900 mb-1">
+                <?= e(ps_text('3. स्वाभिमानयुक्त ग्रामीण शिविर', '3. Dignified Village Camps')) ?>
+              </h4>
+              <p class="text-xs sm:text-sm text-stone-600 leading-relaxed font-sans">
+                <?= e(ps_text('गाँव-गाँव में आयोजित शिविरों में वस्त्रों को एक सुव्यवस्थित प्रदर्शनी के रूप में सजाया जाता है, ताकि ग्रामीण अपनी पसंद व नाप के अनुसार कपड़े स्वाभिमान के साथ चुन सकें।', 'Clothes are neatly arranged in village camps like an open boutique where villagers choose suitable attire with honor and dignity.')) ?>
+              </p>
+            </div>
+
+            <!-- Pillar 4: पर्यावरण संरक्षण व री-साइक्लिंग -->
+            <div class="bg-white p-5 rounded-2xl border border-stone-200 shadow-sm hover:border-amber-400 transition-colors">
+              <div class="w-10 h-10 rounded-xl bg-teal-100 text-teal-800 flex items-center justify-center mb-3 font-bold">
+                <span class="material-symbols-outlined text-[20px]">recycling</span>
+              </div>
+              <h4 class="font-serif font-bold text-base text-stone-900 mb-1">
+                <?= e(ps_text('4. पर्यावरण व सर्कुलर इकोनॉमी', '4. Eco-Reuse & Circularity')) ?>
+              </h4>
+              <p class="text-xs sm:text-sm text-stone-600 leading-relaxed font-sans">
+                <?= e(ps_text('कपड़ों का पुनः उपयोग वस्त्र अपशिष्ट (Textile Waste) को लैंडफिल और कूड़ेदानों में जाने से रोकता है, जो आँखें फाउंडेशन के हरित पर्यावरण विज़न के पूर्णतः अनुकूल है।', 'Extending the life of fabrics prevents textile waste from choking landfills, perfectly harmonizing with the foundation\'s green environmental vision.')) ?>
+              </p>
+            </div>
+
+          </div>
+
+          <!-- Action & Donation Toolbar -->
+          <div class="bg-gradient-to-r from-amber-900 via-amber-800 to-emerald-900 text-white rounded-3xl p-6 sm:p-7 shadow-lg flex flex-col sm:flex-row items-center justify-between gap-5">
+            <div>
+              <span class="text-xs font-bold uppercase tracking-wider text-amber-300 block mb-1">
+                <?= e(ps_text('आप भी कपड़ा बैंक से जुड़ें', 'Join Hands with Kapda Bank')) ?>
+              </span>
+              <h4 class="font-serif text-xl sm:text-2xl font-bold leading-tight text-white">
+                <?= e(ps_text('अपने पुराने या नए कपड़े दान करें अथवा शिविर आयोजित करवाएं', 'Donate wearable clothes or organize a distribution camp')) ?>
+              </h4>
+              <p class="text-xs sm:text-sm text-stone-200 mt-1">
+                <?= e(ps_text('बाराबंकी व आसपास के क्षेत्रों में पिकअप एवं संकलन हेतु सीधे संपर्क करें।', 'Contact directly for cloth donation drop-points and collection across Barabanki.')) ?>
+              </p>
+            </div>
+
+            <div class="flex flex-wrap sm:flex-nowrap items-center gap-3 w-full sm:w-auto shrink-0">
+              <a 
+                href="https://api.whatsapp.com/send?phone=91<?= e($founderPhone) ?>&text=<?= urlencode('ग्रीन मॉर्निंग! मैं आँखें फाउंडेशन के "कपड़ा बैंक" (Kapda Bank) अभियान में उपयोग योग्य कपड़े दान करना चाहता/चाहती हूँ। कृपया संकलन की जानकारी दें।') ?>" 
+                target="_blank" 
+                class="inline-flex items-center justify-center gap-2 px-5 py-3 rounded-xl font-bold text-xs sm:text-sm shadow-md transition-transform hover:scale-[1.02] text-center w-full sm:w-auto"
+                style="background-color: #16a34a !important; color: #ffffff !important; text-decoration: none !important;"
+              >
+                <i class="fa-brands fa-whatsapp text-base" style="color: #ffffff !important;"></i>
+                <span style="color: #ffffff !important;"><?= e(ps_text('कपड़े दान करें (WhatsApp)', 'Donate Clothes')) ?></span>
+              </a>
+
+              <button 
+                onclick="shareKapdaBankWhatsApp()" 
+                class="inline-flex items-center justify-center gap-2 px-4 py-3 rounded-xl font-bold text-xs sm:text-sm bg-white/15 hover:bg-white/25 border border-white/30 text-white transition-colors text-center w-full sm:w-auto cursor-pointer"
+              >
+                <span class="material-symbols-outlined text-[18px]">share</span>
+                <span><?= e(ps_text('अभियान शेयर करें', 'Share Campaign')) ?></span>
+              </button>
+            </div>
+          </div>
+
+        </div>
 
       </div>
 
@@ -1363,6 +1297,25 @@ function shareFoundationPage() {
   } else {
     shareGreenPledgeWhatsApp();
   }
+}
+
+function shareKapdaBankWhatsApp() {
+  const msg = encodeURIComponent(`🧥 *कपड़ा बैंक (Kapda Bank) — आँखें फाउंडेशन*\n\n"जो वस्त्र आपके लिए अतिरिक्त या पुराने हैं, वे किसी असहाय परिवार के लिए शीत-सुरक्षा और स्वाभिमान का संबल हैं।"\n\nश्री प्रदीप सारंग के नेतृत्व में बाराबंकी में संचालित उपयोग योग्य वस्त्र संकलन व निःशुल्क वितरण अभियान।\n\n• 25,000+ वस्त्र जरूरतमंदों तक पहुंचे\n• 5,000+ शीतकालीन कंबल व स्वेटर वितरण\n• आप भी उपयोग योग्य वस्त्र दान करें!\n\nविस्तृत विवरण देखें:\nhttps://pradeepsarang.in/aankhein-foundation#foundation-kapda-bank\n\n— प्रदीप सारंग (मो. 9919007190)`);
+  window.open(`https://api.whatsapp.com/send?text=${msg}`, '_blank');
+}
+
+function copyKapdaBankInfo() {
+  const text = `🧥 कपड़ा बैंक (Kapda Bank) — आँखें फाउंडेशन
+संस्थापक: श्री प्रदीप सारंग (मो. 9919007190)
+अभियान: उपयोग योग्य, साफ-सुथरे पुराने व नए वस्त्रों का संकलन एवं ग्रामीण व मलिन बस्तियों में निःशुल्क वितरण।
+पिकअप / संकलन केंद्र: ग्रीन गैंग रोड, हजाराबाग, बाराबंकी।
+वेबसाइट: https://pradeepsarang.in/aankhein-foundation#foundation-kapda-bank`;
+
+  navigator.clipboard.writeText(text).then(() => {
+    showToastNotification('कपड़ा बैंक विवरण कॉपी कर लिया गया!');
+  }).catch(() => {
+    prompt('कृपया विवरण कॉपी करें:', text);
+  });
 }
 
 function showToastNotification(msg) {

@@ -25,7 +25,8 @@ if (!isset($nav) || !is_array($nav)) {
             'children' => [
                 ['/impact', ps_text('जनप्रभाव', 'Community Impact')],
                 ['/journey', ps_text('सेवा यात्रा', 'Service Journey')],
-                ['/awards', ps_text('सम्मान व पुरस्कार', 'Awards & Recognition')]
+                ['/awards', ps_text('सम्मान व पुरस्कार', 'Awards & Recognition')],
+                ['/uplabdhya', ps_text('जीवनांकिक (उपलब्धियां)', 'Jeevankik (Achievements)')]
             ]
         ],
         [

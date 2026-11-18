@@ -46,11 +46,12 @@ return [
 
         ['id' => 3, 'title' => 'हरियाली-अभियान', 'slug' => 'hariyali-campaign', 'goal' => 120000, 'raised' => 76000, 'image' => 'assets/images/hariyali_abhiyan.webp', 'excerpt' => 'प्रकृति संरक्षण, 50,000+ वृक्षारोपण एवं दैनिक जीवन में गुड मॉर्निंग के स्थान पर "ग्रीन मॉर्निंग" शिष्टाचार का राष्ट्रव्यापी अभियान।'],
 
-        ['id' => 4, 'title' => 'गौरैया बचाओ अभियान', 'slug' => 'gauraiya-bachao-abhiyan', 'goal' => 100000, 'raised' => 64000, 'image' => 'uploads/campaigns/gauriya.webp', 'excerpt' => '"छत पर और आँगन में आओ सहेजें गौरैया" रखें दाना और पानी। 10,000+ मिट्टी के सकोरों का जनसहयोग से नि:शुल्क वितरण।'],
+        ['id' => 4, 'title' => 'गौरैया बचाओ अभियान (परिंदा संरक्षण)', 'slug' => 'gauraiya-bachao-abhiyan', 'goal' => 100000, 'raised' => 64000, 'image' => 'uploads/campaigns/gauriya.webp', 'excerpt' => '"छत पर और आँगन में आओ सहेजें गौरैया" रखें दाना और पानी। 10,000+ मिट्टी के सकोरों का जनसहयोग से नि:शुल्क वितरण।'],
 
         ['id' => 5, 'title' => 'अवधी-अभियान', 'slug' => 'language-and-literature-promotion-campaign', 'goal' => 120000, 'raised' => 76000, 'image' => 'assets/images/slider_final_3.webp', 'excerpt' => 'हिंदी एवं अवधी भाषा, साहित्य और संस्कृति के संरक्षण एवं प्रचार-प्रसार के लिए यह अभियान कार्यरत । साहित्यिक गतिविधियों के माध्यम से सांस्कृतिक धरोहर को जीवित रखा जा रहा है।'],
 
         ['id' => 6, 'title' => 'युवा अभिप्रेरण व मार्गदर्शन अभियान', 'slug' => 'guidence', 'goal' => 100000, 'raised' => 55000, 'image' => 'uploads/campaigns/6abfe214be75d_chatgpt-image-oct-2-2026-10-23-35-pm-4.webp', 'excerpt' => 'युवाओं का मार्गदर्शन एवं सहयोग, संगोष्ठी सेमिनार, प्रेरक कक्षाएं (Motivational Classes) एवं व्यक्तित्व विकास।'],
+        ['id' => 7, 'title' => 'संत विनोबा भावे अभियान (भूदान व सर्वोदय)', 'slug' => 'sant-vinoba-bhave', 'goal' => 150000, 'raised' => 85000, 'image' => 'assets/images/sant_vinoba_bhave.webp', 'excerpt' => 'भारत रत्न संत विनोबा भावे के भूदान, ग्रामदान, सर्वोदय एवं "जय जगत" के मानवतावादी विचारों को जन-जन तक पहुँचाने का पावन अभियान।'],
     ],
     'events' => [
         ['id' => 1, 'title' => 'Youth Leadership Summit', 'slug' => 'youth-leadership-summit', 'date' => '2026-05-11', 'location' => 'Delhi', 'status' => 'upcoming', 'image' => 'https://picsum.photos/seed/event-one/900/700', 'excerpt' => 'A full-day summit on civic leadership, innovation, and collaboration.'],

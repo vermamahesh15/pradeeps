@@ -187,6 +187,12 @@ $hasLogo = !empty($siteLogo) && (file_exists($rootDir . '/' . ltrim($siteLogo, '
                         </a>
                     </li>
                     <li class="hover:text-[#F0B45C] transition-colors">
+                        <a class="flex items-center gap-2" href="<?= e(base_url('/uplabdhya')) ?>">
+                            <span class="material-symbols-outlined text-[15px] text-[#F0B45C]">workspace_premium</span>
+                            <span><?= e(ps_text('जीवनांकिक (उपलब्धियां)', 'Jeevankik (Achievements)')) ?></span>
+                        </a>
+                    </li>
+                    <li class="hover:text-[#F0B45C] transition-colors">
                         <a class="flex items-center gap-2" href="<?= e(base_url('/blog')) ?>">
                             <span class="material-symbols-outlined text-[15px] text-slate-400">edit_note</span>
                             <span><?= e(ps_text('सामाजिक ब्लॉग', 'Journal & Blog')) ?></span>
