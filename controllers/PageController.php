@@ -162,6 +162,18 @@ class PageController
             return;
         }
 
+        if ($slug === '/seminar-registration' || $slug === '/online-seminar' || $slug === '/seminar') {
+            $seminarSuccess = $_SESSION['_seminar_success_popup'] ?? null;
+            unset($_SESSION['_seminar_success_popup']);
+            $this->render('seminar-registration', [
+                'title' => ps_text('ऑनलाइन संगोष्ठी पंजीकरण', 'Online Seminar Registration'),
+                'seminar' => $this->content->getSeminarSettings(),
+                'donation_settings' => $this->content->getDonationSettings(),
+                'seminarSuccess' => $seminarSuccess,
+            ]);
+            return;
+        }
+
         if ($slug === '/journey' || $slug === '/timeline') {
             $this->render('journey', [
                 'title' => ps_text('सेवा यात्रा', 'Service Journey'),
@@ -928,6 +940,9 @@ class PageController
             case 'volunteer':
                 $this->saveVolunteer();
                 break;
+            case 'seminar_registration':
+                $this->saveSeminarRegistration();
+                break;
             case 'newsletter':
                 $this->saveNewsletter();
                 break;
@@ -997,6 +1012,70 @@ class PageController
         ]);
         flash('success', 'पंजीकरण एवं भुगतान विवरण सफलतापूर्वक प्राप्त हुआ। सत्यापन उपरांत आपकी सदस्यता पुष्टि की जाएगी। (Application & payment submitted successfully.)');
         redirect('/volunteer');
+    }
+
+    private function saveSeminarRegistration(): void
+    {
+        $fullName = trim($_POST['full_name'] ?? '');
+        $phone = trim($_POST['phone'] ?? '');
+        $email = trim($_POST['email'] ?? '');
+        $cityState = trim($_POST['city_state'] ?? '');
+        $occupation = trim($_POST['occupation'] ?? '');
+        $transactionId = trim($_POST['transaction_id'] ?? '');
+        $notes = trim($_POST['notes'] ?? '');
+
+        if ($fullName === '' || $phone === '' || $transactionId === '') {
+            flash('error', ps_text('कृपया नाम, मोबाइल नंबर और UTR / ट्रांजेक्शन नंबर अवश्य भरें।', 'Please fill in Full Name, Mobile Number, and UTR / Transaction ID.'));
+            redirect('/seminar-registration');
+        }
+
+        $paymentScreenshot = null;
+        $uploadError = '';
+        if (!empty($_FILES['payment_screenshot']['name'])) {
+            $paymentScreenshot = upload_file($_FILES['payment_screenshot'], $uploadError, 'seminars');
+            if ($paymentScreenshot === null && $uploadError !== '') {
+                flash('error', ps_text('स्क्रीनशॉट अपलोड विफल: ', 'Screenshot upload failed: ') . $uploadError);
+                redirect('/seminar-registration');
+            }
+        } else {
+            flash('error', ps_text('कृपया भुगतान का स्क्रीनशॉट अपलोड करें।', 'Please upload the payment screenshot.'));
+            redirect('/seminar-registration');
+        }
+
+        $seminar = $this->content->getSeminarSettings();
+        $amount = (float)($seminar['fee_amount'] ?? 0);
+        $regCode = 'SEM-' . date('Y') . '-' . strtoupper(substr(bin2hex(random_bytes(3)), 0, 5));
+
+        $saved = $this->content->saveSeminarRegistration([
+            'registration_code' => $regCode,
+            'full_name' => $fullName,
+            'phone' => $phone,
+            'email' => $email,
+            'city_state' => $cityState,
+            'occupation' => $occupation,
+            'amount' => $amount,
+            'transaction_id' => $transactionId,
+            'payment_screenshot' => $paymentScreenshot,
+            'status' => 'Pending',
+            'notes' => $notes,
+        ]);
+
+        if (!$saved) {
+            flash('error', ps_text('पंजीकरण सहेजने में त्रुटि हुई। कृपया पुनः प्रयास करें।', 'Could not save registration. Please try again.'));
+            redirect('/seminar-registration');
+        }
+
+        $_SESSION['_seminar_success_popup'] = [
+            'registration_code' => $regCode,
+            'full_name' => $fullName,
+            'meeting_link' => trim((string)($seminar['meeting_link'] ?? '')),
+            'meeting_platform' => trim((string)($seminar['meeting_platform'] ?? 'Google Meet / Zoom')),
+            'seminar_title' => trim((string)($seminar['title'] ?? '')),
+            'seminar_date' => trim((string)($seminar['seminar_date'] ?? '')),
+            'seminar_time' => trim((string)($seminar['seminar_time'] ?? '')),
+        ];
+
+        redirect('/seminar-registration');
     }
 
     private function saveNewsletter(): void

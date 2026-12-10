@@ -806,6 +806,61 @@ if (is_post()) {
         redirect('/admin/index.php?module=donation_settings');
     }
 
+    if ($loggedIn && ($_POST['action'] ?? '') === 'update_seminar_settings') {
+        $qrPath = $_POST['existing_seminar_qr'] ?? '';
+        if (isset($_FILES['qr_code']) && $_FILES['qr_code']['error'] === UPLOAD_ERR_OK) {
+            $errorUpload = '';
+            $uploaded = upload_file($_FILES['qr_code'], $errorUpload, 'seminars', 1000, 1000);
+            if ($uploaded) {
+                $qrPath = $uploaded;
+            } else {
+                flash('admin_error', 'QR upload failed: ' . $errorUpload);
+            }
+        }
+
+        $data = [
+            'title' => trim($_POST['title'] ?? ''),
+            'subtitle' => trim($_POST['subtitle'] ?? ''),
+            'seminar_date' => trim($_POST['seminar_date'] ?? ''),
+            'seminar_time' => trim($_POST['seminar_time'] ?? ''),
+            'fee_amount' => (float)($_POST['fee_amount'] ?? 0),
+            'meeting_link' => trim($_POST['meeting_link'] ?? ''),
+            'meeting_platform' => trim($_POST['meeting_platform'] ?? 'Google Meet / Zoom'),
+            'upi_id' => trim($_POST['upi_id'] ?? ''),
+            'qr_code' => $qrPath,
+            'is_active' => isset($_POST['is_active']) ? 1 : 0,
+        ];
+
+        try {
+            $content->updateSeminarSettings($data);
+            flash('admin_success', 'Online seminar settings & meeting link updated.');
+        } catch (Throwable $e) {
+            flash('admin_error', 'Update failed: ' . $e->getMessage());
+        }
+        redirect('/admin/index.php?module=seminar');
+    }
+
+    if ($loggedIn && ($_POST['action'] ?? '') === 'update_seminar_registration_status') {
+        $id = (int)($_POST['id'] ?? 0);
+        $status = trim($_POST['status'] ?? 'Pending');
+        if ($id > 0 && $content->updateSeminarRegistrationStatus($id, $status)) {
+            flash('admin_success', 'Registration status updated.');
+        } else {
+            flash('admin_error', 'Could not update registration status.');
+        }
+        redirect('/admin/index.php?module=seminar');
+    }
+
+    if ($loggedIn && ($_POST['action'] ?? '') === 'delete_seminar_registration') {
+        $id = (int)($_POST['id'] ?? 0);
+        if ($id > 0 && $content->deleteSeminarRegistration($id)) {
+            flash('admin_success', 'Registration deleted.');
+        } else {
+            flash('admin_error', 'Could not delete registration.');
+        }
+        redirect('/admin/index.php?module=seminar');
+    }
+
     if ($loggedIn && ($_POST['action'] ?? '') === 'update_settings') {
         if (!is_role('super_admin', 'admin')) {
             http_response_code(403);
@@ -1270,7 +1325,7 @@ if (is_post()) {
         }
 
         $permissions = [
-            'super_admin' => ['dashboard', 'authors', 'timeline', 'blogs', 'events', 'campaigns', 'donations', 'donation_settings', 'gallery', 'newspaper', 'volunteers', 'role_access', 'settings', 'audit_logs'],
+            'super_admin' => ['dashboard', 'authors', 'timeline', 'blogs', 'events', 'campaigns', 'donations', 'donation_settings', 'seminar', 'gallery', 'newspaper', 'volunteers', 'role_access', 'settings', 'audit_logs'],
             'admin'       => $_POST['perm_admin'] ?? [],
             'author'      => $_POST['perm_author'] ?? [],
         ];
@@ -1675,6 +1730,7 @@ $metrics = $content->metrics();
                     <a href="?module=campaigns" class="<?= $module === 'campaigns' ? 'active' : '' ?>">Campaigns</a>
                     <a href="?module=donations" class="<?= $module === 'donations' ? 'active' : '' ?>">Donations</a>
                     <a href="?module=donation_settings" class="<?= $module === 'donation_settings' ? 'active' : '' ?>">Donation Settings</a>
+                    <a href="?module=seminar" class="<?= $module === 'seminar' ? 'active' : '' ?>"><i class="fa-solid fa-video text-success me-1"></i> Online Seminar</a>
                     <a href="?module=gallery" class="<?= $module === 'gallery' ? 'active' : '' ?>">Gallery Bank</a>
                     <a href="?module=newspaper" class="<?= $module === 'newspaper' ? 'active' : '' ?>">Newspaper Cuttings</a>
                     <a href="?module=green_gang_stickers" class="<?= $module === 'green_gang_stickers' ? 'active' : '' ?>"><i class="fa-solid fa-note-sticky text-success me-1"></i> Green Gang Stickers</a>
@@ -4440,6 +4496,171 @@ $metrics = $content->metrics();
                             </div>
                         </div>
                     </form>
+                </div>
+            <?php elseif ($module === 'seminar'): ?>
+                <?php
+                $seminar = $content->getSeminarSettings();
+                $seminarRegs = $content->allSeminarRegistrations();
+                $success = flash('admin_success');
+                $error = flash('admin_error');
+                ?>
+                <div class="admin-card mb-4">
+                    <?php if ($success): ?><div class="alert alert-success"><?= e($success) ?></div><?php endif; ?>
+                    <?php if ($error): ?><div class="alert alert-danger"><?= e($error) ?></div><?php endif; ?>
+                    <div class="d-flex flex-wrap justify-content-between align-items-center mb-4 gap-2">
+                        <div>
+                            <h2 class="mb-1"><i class="fa-solid fa-video text-success me-2"></i>Online Seminar &amp; Meeting Link Settings</h2>
+                            <small class="text-muted">Configure the seminar details, fee, UPI QR, and the Meeting Link shown in the popup after registration.</small>
+                        </div>
+                        <a href="<?= e(base_url('/seminar-registration')) ?>" target="_blank" class="btn btn-outline-success btn-sm">
+                            <i class="fa-solid fa-arrow-up-right-from-square me-1"></i> Open Registration Form
+                        </a>
+                    </div>
+
+                    <form method="post" enctype="multipart/form-data">
+                        <?= csrf_field() ?>
+                        <input type="hidden" name="action" value="update_seminar_settings">
+                        <input type="hidden" name="existing_seminar_qr" value="<?= e($seminar['qr_code'] ?? '') ?>">
+
+                        <div class="row g-3">
+                            <div class="col-md-8">
+                                <label class="form-label fw-bold">Meeting Link (Zoom / Google Meet / YouTube Live)</label>
+                                <input type="url" name="meeting_link" class="form-control border-success" placeholder="https://meet.google.com/xxx-xxxx-xxx" value="<?= e($seminar['meeting_link'] ?? '') ?>">
+                                <small class="form-text text-muted">This link will appear immediately in a popup modal after a participant submits their registration &amp; payment.</small>
+                            </div>
+                            <div class="col-md-4">
+                                <label class="form-label fw-bold">Meeting Platform</label>
+                                <input type="text" name="meeting_platform" class="form-control" placeholder="Google Meet / Zoom" value="<?= e($seminar['meeting_platform'] ?? 'Google Meet / Zoom') ?>">
+                            </div>
+
+                            <div class="col-md-6">
+                                <label class="form-label">Seminar Title</label>
+                                <input type="text" name="title" class="form-control" value="<?= e($seminar['title'] ?? '') ?>" required>
+                            </div>
+                            <div class="col-md-6">
+                                <label class="form-label">Subtitle / Short Description</label>
+                                <input type="text" name="subtitle" class="form-control" value="<?= e($seminar['subtitle'] ?? '') ?>">
+                            </div>
+
+                            <div class="col-md-4">
+                                <label class="form-label">Seminar Date</label>
+                                <input type="text" name="seminar_date" class="form-control" placeholder="e.g. 20 Dec 2026 (Sunday)" value="<?= e($seminar['seminar_date'] ?? '') ?>">
+                            </div>
+                            <div class="col-md-4">
+                                <label class="form-label">Seminar Time</label>
+                                <input type="text" name="seminar_time" class="form-control" placeholder="e.g. 05:00 PM - 06:30 PM" value="<?= e($seminar['seminar_time'] ?? '') ?>">
+                            </div>
+                            <div class="col-md-4">
+                                <label class="form-label">Registration Fee (₹)</label>
+                                <input type="number" step="1" min="0" name="fee_amount" class="form-control" value="<?= e((string)($seminar['fee_amount'] ?? '100')) ?>">
+                            </div>
+
+                            <div class="col-md-6">
+                                <label class="form-label">UPI ID for Seminar Payment</label>
+                                <input type="text" name="upi_id" class="form-control" placeholder="pradeepsarang@upi" value="<?= e($seminar['upi_id'] ?? '') ?>">
+                            </div>
+                            <div class="col-md-6">
+                                <label class="form-label">Custom UPI QR Image (Optional)</label>
+                                <?php if (!empty($seminar['qr_code'])): ?>
+                                    <div class="mb-2">
+                                        <img src="<?= e(base_url($seminar['qr_code'])) ?>" alt="Seminar QR" class="img-thumbnail" style="max-height: 90px;">
+                                    </div>
+                                <?php endif; ?>
+                                <input type="file" name="qr_code" class="form-control" accept="image/*">
+                                <small class="form-text text-muted">Leave empty to auto-generate dynamic UPI QR with the fee amount.</small>
+                            </div>
+
+                            <div class="col-12">
+                                <div class="form-check form-switch">
+                                    <input class="form-check-input" type="checkbox" id="seminarActiveSwitch" name="is_active" value="1" <?= ((int)($seminar['is_active'] ?? 1) === 1) ? 'checked' : '' ?>>
+                                    <label class="form-check-label fw-semibold" for="seminarActiveSwitch">Registration Open (Active)</label>
+                                </div>
+                            </div>
+
+                            <div class="col-12">
+                                <button type="submit" class="btn btn-success px-4">
+                                    <i class="fa-solid fa-floppy-disk me-1"></i> Save Seminar &amp; Meeting Link
+                                </button>
+                            </div>
+                        </div>
+                    </form>
+                </div>
+
+                <div class="admin-card">
+                    <div class="d-flex justify-content-between align-items-center mb-3">
+                        <h3 class="mb-0">Seminar Registrations (<?= count($seminarRegs) ?>)</h3>
+                    </div>
+                    <div class="table-responsive">
+                        <table class="table align-middle">
+                            <thead>
+                                <tr>
+                                    <th>Reg. Code</th>
+                                    <th>Participant</th>
+                                    <th>City / Occupation</th>
+                                    <th>Fee &amp; UTR</th>
+                                    <th>Screenshot</th>
+                                    <th>Status</th>
+                                    <th>Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <?php if (empty($seminarRegs)): ?>
+                                    <tr><td colspan="7" class="text-center text-muted py-4">No seminar registrations yet.</td></tr>
+                                <?php else: foreach ($seminarRegs as $sr): ?>
+                                    <tr>
+                                        <td><code><?= e($sr['registration_code'] ?? '') ?></code></td>
+                                        <td>
+                                            <strong><?= e($sr['full_name'] ?? '') ?></strong><br>
+                                            <small><?= e($sr['phone'] ?? '') ?></small>
+                                            <?php if (!empty($sr['email'])): ?><br><small class="text-muted"><?= e($sr['email']) ?></small><?php endif; ?>
+                                        </td>
+                                        <td>
+                                            <small><?= e($sr['city_state'] ?: '—') ?></small><br>
+                                            <small class="text-muted"><?= e($sr['occupation'] ?: '') ?></small>
+                                        </td>
+                                        <td>
+                                            <strong>₹<?= number_format((float)($sr['amount'] ?? 0)) ?></strong><br>
+                                            <small>UTR: <code><?= e($sr['transaction_id'] ?? '') ?></code></small>
+                                        </td>
+                                        <td>
+                                            <?php if (!empty($sr['payment_screenshot'])): ?>
+                                                <a href="<?= e(base_url($sr['payment_screenshot'])) ?>" target="_blank" class="btn btn-sm btn-outline-info">
+                                                    <i class="fa-solid fa-image me-1"></i> View
+                                                </a>
+                                            <?php else: ?>
+                                                <span class="text-muted small">—</span>
+                                            <?php endif; ?>
+                                        </td>
+                                        <td>
+                                            <?php $st = strtolower((string)($sr['status'] ?? 'pending')); ?>
+                                            <span class="badge text-bg-<?= $st === 'verified' ? 'success' : ($st === 'rejected' ? 'danger' : 'warning text-dark') ?>">
+                                                <?= e(ucfirst($st)) ?>
+                                            </span>
+                                        </td>
+                                        <td>
+                                            <form method="post" class="d-inline">
+                                                <?= csrf_field() ?>
+                                                <input type="hidden" name="action" value="update_seminar_registration_status">
+                                                <input type="hidden" name="id" value="<?= (int)$sr['id'] ?>">
+                                                <select name="status" class="form-select form-select-sm d-inline-block w-auto" onchange="this.form.submit()">
+                                                    <option value="Pending" <?= $st === 'pending' ? 'selected' : '' ?>>Pending</option>
+                                                    <option value="Verified" <?= $st === 'verified' ? 'selected' : '' ?>>Verified</option>
+                                                    <option value="Rejected" <?= $st === 'rejected' ? 'selected' : '' ?>>Rejected</option>
+                                                </select>
+                                            </form>
+                                            <form method="post" class="d-inline ms-1" onsubmit="return confirm('Delete this registration?')">
+                                                <?= csrf_field() ?>
+                                                <input type="hidden" name="action" value="delete_seminar_registration">
+                                                <input type="hidden" name="id" value="<?= (int)$sr['id'] ?>">
+                                                <button type="submit" class="btn btn-sm btn-outline-danger"><i class="fa-solid fa-trash"></i></button>
+                                            </form>
+                                        </td>
+                                    </tr>
+                                <?php endforeach; endif; ?>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
             <?php elseif ($module === 'subscribers'): ?>
                 <div class="admin-card">
                     <h2 class="mb-0">Subscribers</h2>
@@ -4721,6 +4942,7 @@ $metrics = $content->metrics();
                     'campaigns'         => ['name' => 'Campaigns & Initiatives', 'icon' => 'fa-bullhorn'],
                     'donations'         => ['name' => 'Donation Records', 'icon' => 'fa-hand-holding-heart'],
                     'donation_settings' => ['name' => 'Donation Gateway Settings', 'icon' => 'fa-gear'],
+                    'seminar'           => ['name' => 'Online Seminar & Meeting Link', 'icon' => 'fa-video'],
                     'gallery'           => ['name' => 'Photo Gallery Bank', 'icon' => 'fa-images'],
                     'newspaper'         => ['name' => 'Newspaper Cuttings', 'icon' => 'fa-newspaper'],
                     'volunteers'        => ['name' => 'Volunteer Management', 'icon' => 'fa-users'],

@@ -1478,4 +1478,220 @@ class ContentModel extends BaseModel
         require_once __DIR__ . '/PersonalPhotoModel.php';
         return (new PersonalPhotoModel())->allPublished();
     }
+
+    public function ensureSeminarTables(): void
+    {
+        if (!$this->db) return;
+        static $checked = false;
+        if ($checked) return;
+        $checked = true;
+
+        try {
+            $this->db->exec("CREATE TABLE IF NOT EXISTS seminar_settings (
+                id INT PRIMARY KEY,
+                title VARCHAR(255) NOT NULL,
+                subtitle VARCHAR(500) NULL,
+                seminar_date VARCHAR(120) NULL,
+                seminar_time VARCHAR(120) NULL,
+                fee_amount DECIMAL(10,2) NOT NULL DEFAULT 100.00,
+                meeting_link VARCHAR(500) NULL,
+                meeting_platform VARCHAR(100) DEFAULT 'Google Meet / Zoom',
+                upi_id VARCHAR(150) NULL,
+                qr_code VARCHAR(255) NULL,
+                is_active TINYINT(1) NOT NULL DEFAULT 1,
+                updated_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP
+            ) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci");
+
+            $this->db->exec("CREATE TABLE IF NOT EXISTS seminar_registrations (
+                id INT AUTO_INCREMENT PRIMARY KEY,
+                registration_code VARCHAR(40) NOT NULL,
+                full_name VARCHAR(180) NOT NULL,
+                phone VARCHAR(40) NOT NULL,
+                email VARCHAR(180) NULL,
+                city_state VARCHAR(180) NULL,
+                occupation VARCHAR(150) NULL,
+                amount DECIMAL(10,2) NOT NULL DEFAULT 0.00,
+                transaction_id VARCHAR(120) NOT NULL,
+                payment_screenshot VARCHAR(255) NULL,
+                status VARCHAR(40) NOT NULL DEFAULT 'Pending',
+                notes TEXT NULL,
+                created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+            ) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci");
+
+            $count = (int)$this->db->query("SELECT COUNT(*) FROM seminar_settings WHERE id = 1")->fetchColumn();
+            if ($count === 0) {
+                $stmt = $this->db->prepare("INSERT INTO seminar_settings (id, title, subtitle, seminar_date, seminar_time, fee_amount, meeting_link, meeting_platform, upi_id, is_active) VALUES (1, :title, :subtitle, :seminar_date, :seminar_time, :fee_amount, :meeting_link, :meeting_platform, :upi_id, 1)");
+                $stmt->execute([
+                    ':title' => 'ऑनलाइन संगोष्ठी एवं विचार विमर्श (Online Seminar)',
+                    ':subtitle' => 'पर्यावरण संरक्षण, ग्रीन गैंग अभियान एवं सामाजिक चेतना पर विशेष संवादात्मक सत्र',
+                    ':seminar_date' => 'आगामी रविवार (Upcoming Sunday)',
+                    ':seminar_time' => 'सायं 05:00 बजे से 06:30 बजे तक',
+                    ':fee_amount' => 100.00,
+                    ':meeting_link' => '',
+                    ':meeting_platform' => 'Google Meet / Zoom',
+                    ':upi_id' => 'pradeepsarang@upi',
+                ]);
+            }
+        } catch (Throwable $e) {}
+    }
+
+    public function getSeminarSettings(): array
+    {
+        $defaults = [
+            'id' => 1,
+            'title' => 'ऑनलाइन संगोष्ठी एवं विचार विमर्श (Online Seminar)',
+            'subtitle' => 'पर्यावरण संरक्षण, ग्रीन गैंग अभियान एवं सामाजिक चेतना पर विशेष संवादात्मक सत्र',
+            'seminar_date' => 'आगामी रविवार (Upcoming Sunday)',
+            'seminar_time' => 'सायं 05:00 बजे से 06:30 बजे तक',
+            'fee_amount' => 100.00,
+            'meeting_link' => '',
+            'meeting_platform' => 'Google Meet / Zoom',
+            'upi_id' => 'pradeepsarang@upi',
+            'qr_code' => '',
+            'is_active' => 1,
+        ];
+
+        $this->ensureSeminarTables();
+        if (!$this->db) {
+            return array_merge($defaults, $_SESSION['_demo_seminar_settings'] ?? []);
+        }
+
+        try {
+            $stmt = $this->db->query('SELECT * FROM seminar_settings WHERE id = 1');
+            $row = $stmt->fetch();
+            return $row ? array_merge($defaults, $row) : $defaults;
+        } catch (Throwable $e) {
+            return $defaults;
+        }
+    }
+
+    public function updateSeminarSettings(array $data): bool
+    {
+        $this->ensureSeminarTables();
+        if (!$this->db) {
+            $_SESSION['_demo_seminar_settings'] = array_merge($this->getSeminarSettings(), $data);
+            return true;
+        }
+
+        try {
+            $stmt = $this->db->prepare("INSERT INTO seminar_settings
+                (id, title, subtitle, seminar_date, seminar_time, fee_amount, meeting_link, meeting_platform, upi_id, qr_code, is_active)
+                VALUES (1, :title, :subtitle, :seminar_date, :seminar_time, :fee_amount, :meeting_link, :meeting_platform, :upi_id, :qr_code, :is_active)
+                ON DUPLICATE KEY UPDATE
+                title = VALUES(title),
+                subtitle = VALUES(subtitle),
+                seminar_date = VALUES(seminar_date),
+                seminar_time = VALUES(seminar_time),
+                fee_amount = VALUES(fee_amount),
+                meeting_link = VALUES(meeting_link),
+                meeting_platform = VALUES(meeting_platform),
+                upi_id = VALUES(upi_id),
+                qr_code = VALUES(qr_code),
+                is_active = VALUES(is_active)");
+
+            return $stmt->execute([
+                ':title' => (string)($data['title'] ?? ''),
+                ':subtitle' => (string)($data['subtitle'] ?? ''),
+                ':seminar_date' => (string)($data['seminar_date'] ?? ''),
+                ':seminar_time' => (string)($data['seminar_time'] ?? ''),
+                ':fee_amount' => (float)($data['fee_amount'] ?? 0),
+                ':meeting_link' => (string)($data['meeting_link'] ?? ''),
+                ':meeting_platform' => (string)($data['meeting_platform'] ?? 'Google Meet / Zoom'),
+                ':upi_id' => (string)($data['upi_id'] ?? ''),
+                ':qr_code' => (string)($data['qr_code'] ?? ''),
+                ':is_active' => (int)($data['is_active'] ?? 1),
+            ]);
+        } catch (Throwable $e) {
+            return false;
+        }
+    }
+
+    public function saveSeminarRegistration(array $data): bool
+    {
+        $this->ensureSeminarTables();
+        if (!$this->db) {
+            $list = $_SESSION['_demo_seminar_registrations'] ?? [];
+            $data['id'] = count($list) + 1;
+            $data['created_at'] = date('Y-m-d H:i:s');
+            array_unshift($list, $data);
+            $_SESSION['_demo_seminar_registrations'] = $list;
+            return true;
+        }
+
+        try {
+            $stmt = $this->db->prepare("INSERT INTO seminar_registrations
+                (registration_code, full_name, phone, email, city_state, occupation, amount, transaction_id, payment_screenshot, status, notes)
+                VALUES (:registration_code, :full_name, :phone, :email, :city_state, :occupation, :amount, :transaction_id, :payment_screenshot, :status, :notes)");
+
+            return $stmt->execute([
+                ':registration_code' => (string)($data['registration_code'] ?? ''),
+                ':full_name' => (string)($data['full_name'] ?? ''),
+                ':phone' => (string)($data['phone'] ?? ''),
+                ':email' => ($data['email'] ?? '') !== '' ? (string)$data['email'] : null,
+                ':city_state' => ($data['city_state'] ?? '') !== '' ? (string)$data['city_state'] : null,
+                ':occupation' => ($data['occupation'] ?? '') !== '' ? (string)$data['occupation'] : null,
+                ':amount' => (float)($data['amount'] ?? 0),
+                ':transaction_id' => (string)($data['transaction_id'] ?? ''),
+                ':payment_screenshot' => $data['payment_screenshot'] ?? null,
+                ':status' => (string)($data['status'] ?? 'Pending'),
+                ':notes' => ($data['notes'] ?? '') !== '' ? (string)$data['notes'] : null,
+            ]);
+        } catch (Throwable $e) {
+            return false;
+        }
+    }
+
+    public function allSeminarRegistrations(): array
+    {
+        $this->ensureSeminarTables();
+        if (!$this->db) {
+            return $_SESSION['_demo_seminar_registrations'] ?? [];
+        }
+
+        try {
+            $stmt = $this->db->query('SELECT * FROM seminar_registrations ORDER BY id DESC');
+            return $stmt->fetchAll() ?: [];
+        } catch (Throwable $e) {
+            return [];
+        }
+    }
+
+    public function updateSeminarRegistrationStatus(int $id, string $status): bool
+    {
+        $this->ensureSeminarTables();
+        if (!$this->db) {
+            foreach ($_SESSION['_demo_seminar_registrations'] ?? [] as &$row) {
+                if ((int)($row['id'] ?? 0) === $id) {
+                    $row['status'] = $status;
+                }
+            }
+            return true;
+        }
+
+        try {
+            $stmt = $this->db->prepare('UPDATE seminar_registrations SET status = :status WHERE id = :id');
+            return $stmt->execute([':status' => $status, ':id' => $id]);
+        } catch (Throwable $e) {
+            return false;
+        }
+    }
+
+    public function deleteSeminarRegistration(int $id): bool
+    {
+        $this->ensureSeminarTables();
+        if (!$this->db) {
+            $_SESSION['_demo_seminar_registrations'] = array_values(array_filter(
+                $_SESSION['_demo_seminar_registrations'] ?? [],
+                fn($r) => (int)($r['id'] ?? 0) !== $id
+            ));
+            return true;
+        }
+
+        try {
+            $stmt = $this->db->prepare('DELETE FROM seminar_registrations WHERE id = :id');
+            return $stmt->execute([':id' => $id]);
+        } catch (Throwable $e) {
+            return false;
+        }
+    }
 }

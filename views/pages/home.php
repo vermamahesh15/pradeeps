@@ -175,6 +175,62 @@ $tulsiSlug = $tulsi['slug'] ?? 'tulsi-abhiyan-16-31-2026';
   </div>
 </section>
 
+<?php
+$homeSeminar = (new ContentModel())->getSeminarSettings();
+$homeSeminarTitle = trim((string)($homeSeminar['title'] ?? '')) ?: ps_text('ऑनलाइन संगोष्ठी एवं विचार विमर्श (Online Seminar)', 'Online Seminar & Interactive Session');
+$homeSeminarSubtitle = trim((string)($homeSeminar['subtitle'] ?? '')) ?: ps_text('पर्यावरण संरक्षण, ग्रीन गैंग अभियान एवं सामाजिक चेतना पर विशेष संवादात्मक सत्र में जुड़ें।', 'Join our special interactive session on environmental conservation, Green Gang & social awareness.');
+$homeSeminarDate = trim((string)($homeSeminar['seminar_date'] ?? '')) ?: ps_text('आगामी रविवार', 'Upcoming Sunday');
+$homeSeminarTime = trim((string)($homeSeminar['seminar_time'] ?? '')) ?: ps_text('सायं 05:00 बजे', '05:00 PM');
+$homeSeminarFee = (float)($homeSeminar['fee_amount'] ?? 100);
+$homeSeminarActive = (int)($homeSeminar['is_active'] ?? 1) === 1;
+?>
+<?php if ($homeSeminarActive): ?>
+<!-- ONLINE SEMINAR REGISTRATION BANNER -->
+<section class="w-full px-4 sm:px-8 pt-8" aria-label="<?= e(ps_text('ऑनलाइन संगोष्ठी पंजीकरण', 'Online Seminar Registration')) ?>">
+  <div class="max-w-container-max mx-auto">
+    <div class="bg-gradient-to-r from-[#FFFDF7] via-[#F4FAF6] to-[#ECFDF5] rounded-2xl p-6 sm:p-8 shadow-sm border border-[#15803D]/25 flex flex-col lg:flex-row lg:items-center lg:justify-between gap-6">
+      <div class="space-y-2.5 max-w-3xl">
+        <div class="inline-flex items-center gap-2 bg-[#14532D] text-white px-3 py-1 rounded-full text-xs font-bold shadow-xs">
+          <span class="w-2 h-2 rounded-full bg-[#86EFAC] animate-pulse"></span>
+          <span><?= e(ps_text('ऑनलाइन संगोष्ठी • पंजीकरण प्रारंभ', 'Online Seminar • Registration Open')) ?></span>
+        </div>
+        <h2 class="font-headline-md text-headline-md text-[#14532D] font-bold leading-snug">
+          <?= e($homeSeminarTitle) ?>
+        </h2>
+        <p class="font-body-md text-body-md text-[#344054] leading-relaxed">
+          <?= e($homeSeminarSubtitle) ?>
+        </p>
+        <div class="flex flex-wrap items-center gap-3 pt-1 text-xs sm:text-sm font-semibold text-[#14532D]">
+          <span class="inline-flex items-center gap-1.5 bg-white px-3 py-1.5 rounded-lg border border-[#E2E8F0]">
+            <span class="material-symbols-outlined text-[16px] text-[#15803D]">calendar_month</span>
+            <span><?= e($homeSeminarDate) ?></span>
+          </span>
+          <span class="inline-flex items-center gap-1.5 bg-white px-3 py-1.5 rounded-lg border border-[#E2E8F0]">
+            <span class="material-symbols-outlined text-[16px] text-[#15803D]">schedule</span>
+            <span><?= e($homeSeminarTime) ?></span>
+          </span>
+          <span class="inline-flex items-center gap-1.5 bg-white px-3 py-1.5 rounded-lg border border-[#E2E8F0]">
+            <span class="material-symbols-outlined text-[16px] text-[#C05632]">payments</span>
+            <span><?= $homeSeminarFee > 0 ? e(ps_text('शुल्क: ₹', 'Fee: ₹')) . number_format($homeSeminarFee, 0) : e(ps_text('निःशुल्क', 'Free')) ?></span>
+          </span>
+        </div>
+      </div>
+
+      <div class="flex flex-col sm:flex-row lg:flex-col items-stretch sm:items-center lg:items-end gap-2.5 shrink-0">
+        <a href="<?= e(base_url('/seminar-registration')) ?>" class="inline-flex items-center justify-center gap-2 bg-[#C05632] hover:bg-[#A9472B] !text-white px-6 py-3.5 rounded-xl font-label-md text-label-md font-bold shadow-md hover:shadow-lg transition-all whitespace-nowrap" style="color:#ffffff !important;">
+          <span class="material-symbols-outlined text-[20px]">video_call</span>
+          <span><?= e(ps_text('पंजीकरण करें (Register Now)', 'Register Now')) ?></span>
+          <span class="material-symbols-outlined text-[18px]">arrow_forward</span>
+        </a>
+        <span class="text-[11px] text-[#475467] font-medium text-center lg:text-right">
+          <?= e(ps_text('पंजीकरण के तुरंत बाद मीटिंग लिंक प्राप्त करें', 'Get instant meeting link after registration')) ?>
+        </span>
+      </div>
+    </div>
+  </div>
+</section>
+<?php endif; ?>
+
 <!-- 2. IMPACT METRICS STRIP (जीवंत प्रभाव सांख्यिकी) -->
 <section class="w-full px-4 sm:px-8 py-8" aria-label="<?= e(ps_text('जीवंत प्रभाव सांख्यिकी', 'Impact Statistics')) ?>">
   <div class="max-w-container-max mx-auto">
