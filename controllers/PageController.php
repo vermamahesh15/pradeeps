@@ -1024,26 +1024,37 @@ class PageController
         $transactionId = trim($_POST['transaction_id'] ?? '');
         $notes = trim($_POST['notes'] ?? '');
 
-        if ($fullName === '' || $phone === '' || $transactionId === '') {
-            flash('error', ps_text('कृपया नाम, मोबाइल नंबर और UTR / ट्रांजेक्शन नंबर अवश्य भरें।', 'Please fill in Full Name, Mobile Number, and UTR / Transaction ID.'));
+        $seminar = $this->content->getSeminarSettings();
+        $amount = (float)($seminar['fee_amount'] ?? 0);
+        $isPaid = $amount > 0;
+
+        if ($fullName === '' || $phone === '') {
+            flash('error', ps_text('कृपया अपना नाम और मोबाइल नंबर अवश्य भरें।', 'Please fill in Full Name and Mobile Number.'));
             redirect('/seminar-registration');
         }
 
         $paymentScreenshot = null;
-        $uploadError = '';
-        if (!empty($_FILES['payment_screenshot']['name'])) {
-            $paymentScreenshot = upload_file($_FILES['payment_screenshot'], $uploadError, 'seminars');
-            if ($paymentScreenshot === null && $uploadError !== '') {
-                flash('error', ps_text('स्क्रीनशॉट अपलोड विफल: ', 'Screenshot upload failed: ') . $uploadError);
+        if ($isPaid) {
+            if ($transactionId === '') {
+                flash('error', ps_text('कृपया नाम, मोबाइल नंबर और UTR / ट्रांजेक्शन नंबर अवश्य भरें।', 'Please fill in Full Name, Mobile Number, and UTR / Transaction ID.'));
+                redirect('/seminar-registration');
+            }
+
+            $uploadError = '';
+            if (!empty($_FILES['payment_screenshot']['name'])) {
+                $paymentScreenshot = upload_file($_FILES['payment_screenshot'], $uploadError, 'seminars');
+                if ($paymentScreenshot === null && $uploadError !== '') {
+                    flash('error', ps_text('स्क्रीनशॉट अपलोड विफल: ', 'Screenshot upload failed: ') . $uploadError);
+                    redirect('/seminar-registration');
+                }
+            } else {
+                flash('error', ps_text('कृपया भुगतान का स्क्रीनशॉट अपलोड करें।', 'Please upload the payment screenshot.'));
                 redirect('/seminar-registration');
             }
         } else {
-            flash('error', ps_text('कृपया भुगतान का स्क्रीनशॉट अपलोड करें।', 'Please upload the payment screenshot.'));
-            redirect('/seminar-registration');
+            $transactionId = 'FREE';
         }
 
-        $seminar = $this->content->getSeminarSettings();
-        $amount = (float)($seminar['fee_amount'] ?? 0);
         $regCode = 'SEM-' . date('Y') . '-' . strtoupper(substr(bin2hex(random_bytes(3)), 0, 5));
 
         $saved = $this->content->saveSeminarRegistration([
@@ -1056,7 +1067,7 @@ class PageController
             'amount' => $amount,
             'transaction_id' => $transactionId,
             'payment_screenshot' => $paymentScreenshot,
-            'status' => 'Pending',
+            'status' => $isPaid ? 'Pending' : 'Verified',
             'notes' => $notes,
         ]);
 

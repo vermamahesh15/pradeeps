@@ -11,6 +11,7 @@ $seminarDate = trim((string)($seminar['seminar_date'] ?? '')) ?: ps_text('आग
 $seminarTime = trim((string)($seminar['seminar_time'] ?? '')) ?: ps_text('सायं 05:00 बजे से 06:30 बजे तक', '05:00 PM – 06:30 PM');
 $meetingPlatform = trim((string)($seminar['meeting_platform'] ?? '')) ?: 'Google Meet / Zoom';
 $feeAmount = (float)($seminar['fee_amount'] ?? 100);
+$isPaid = $feeAmount > 0;
 $isActive = (int)($seminar['is_active'] ?? 1) === 1;
 
 $upiId = trim((string)($seminar['upi_id'] ?? '')) ?: (trim((string)($donation_settings['upi_id'] ?? '')) ?: 'pradeepsarang@upi');
@@ -105,8 +106,9 @@ $flashSuccess = flash('success');
 
       <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
 
-        <!-- LEFT COLUMN: UPI QR PAYMENT BOX (5 COLS) -->
+        <!-- LEFT COLUMN: UPI QR PAYMENT BOX & INSTRUCTIONS (5 COLS) -->
         <div class="lg:col-span-5 flex flex-col space-y-6">
+          <?php if ($isPaid): ?>
           <div class="bg-surface-container-lowest rounded-2xl p-6 sm:p-8 shadow-sm border border-border-warm text-center relative overflow-hidden">
             <div class="inline-flex items-center gap-1.5 bg-primary-fixed/40 text-deep-forest px-3 py-1 rounded-full font-label-sm text-label-sm font-bold mb-4 border border-border-warm">
               <span class="material-symbols-outlined text-[16px]">qr_code_scanner</span>
@@ -122,10 +124,8 @@ $flashSuccess = flash('success');
                     'pn' => $accountName,
                     'cu' => 'INR',
                     'tn' => 'Online Seminar Registration',
+                    'am' => number_format($feeAmount, 2, '.', ''),
                 ];
-                if ($feeAmount > 0) {
-                    $upiParams['am'] = number_format($feeAmount, 2, '.', '');
-                }
                 $dynamicQr = 'https://api.qrserver.com/v1/create-qr-code/?size=260x260&data=' . urlencode('upi://pay?' . http_build_query($upiParams));
               ?>
                 <img src="<?= e($dynamicQr) ?>" alt="<?= e(ps_text('आधिकारिक UPI QR कोड', 'Official UPI QR Code')) ?>" class="w-52 h-52 sm:w-60 sm:h-60 object-contain mx-auto rounded-xl shadow-xs bg-white p-2">
@@ -152,6 +152,7 @@ $flashSuccess = flash('success');
               </button>
             </div>
           </div>
+          <?php endif; ?>
 
           <!-- Instructions Card -->
           <div class="bg-surface-container-lowest rounded-2xl p-6 shadow-sm border border-border-warm space-y-3">
@@ -160,9 +161,10 @@ $flashSuccess = flash('success');
               <span><?= e(ps_text('पंजीकरण प्रक्रिया', 'Registration Steps')) ?></span>
             </h3>
             <ul class="space-y-2.5 text-sm text-on-surface-variant">
+              <?php if ($isPaid): ?>
               <li class="flex items-start gap-2.5">
                 <span class="w-5 h-5 rounded-full bg-primary/15 text-primary font-bold text-xs flex items-center justify-center shrink-0 mt-0.5">1</span>
-                <span><?= e(ps_text('बाएँ दिए गए UPI QR कोड से निर्धारित शुल्क का भुगतान करें।', 'Pay the registration fee using the UPI QR code.')) ?></span>
+                <span><?= e(ps_text('ऊपर दिए गए UPI QR कोड से निर्धारित शुल्क का भुगतान करें।', 'Pay the registration fee using the UPI QR code above.')) ?></span>
               </li>
               <li class="flex items-start gap-2.5">
                 <span class="w-5 h-5 rounded-full bg-primary/15 text-primary font-bold text-xs flex items-center justify-center shrink-0 mt-0.5">2</span>
@@ -172,6 +174,20 @@ $flashSuccess = flash('success');
                 <span class="w-5 h-5 rounded-full bg-primary/15 text-primary font-bold text-xs flex items-center justify-center shrink-0 mt-0.5">3</span>
                 <span><?= e(ps_text('सबमिट करते ही पॉपअप में ऑनलाइन संगोष्ठी का मीटिंग लिंक प्राप्त होगा।', 'Upon submission, you will immediately receive the seminar meeting link in a popup.')) ?></span>
               </li>
+              <?php else: ?>
+              <li class="flex items-start gap-2.5">
+                <span class="w-5 h-5 rounded-full bg-primary/15 text-primary font-bold text-xs flex items-center justify-center shrink-0 mt-0.5">1</span>
+                <span><?= e(ps_text('इस संगोष्ठी में प्रवेश पूर्णतः निःशुल्क है।', 'Joining this online seminar is completely free.')) ?></span>
+              </li>
+              <li class="flex items-start gap-2.5">
+                <span class="w-5 h-5 rounded-full bg-primary/15 text-primary font-bold text-xs flex items-center justify-center shrink-0 mt-0.5">2</span>
+                <span><?= e(ps_text('फॉर्म में अपना नाम और मोबाइल नंबर दर्ज कर सबमिट करें।', 'Enter your name and mobile number in the form and submit.')) ?></span>
+              </li>
+              <li class="flex items-start gap-2.5">
+                <span class="w-5 h-5 rounded-full bg-primary/15 text-primary font-bold text-xs flex items-center justify-center shrink-0 mt-0.5">3</span>
+                <span><?= e(ps_text('सबमिट करते ही पॉपअप में ऑनलाइन संगोष्ठी का मीटिंग लिंक प्राप्त होगा।', 'Upon submission, you will immediately receive the seminar meeting link in a popup.')) ?></span>
+              </li>
+              <?php endif; ?>
             </ul>
           </div>
         </div>
@@ -182,7 +198,7 @@ $flashSuccess = flash('success');
             <div class="flex items-center justify-between gap-3 border-b border-border-warm pb-4 mb-6">
               <div>
                 <span class="inline-block text-xs font-bold uppercase tracking-wider text-primary mb-1">
-                  <?= e(ps_text('चरण 2: विवरण एवं भुगतान प्रमाण', 'Step 2: Details & Payment Proof')) ?>
+                  <?= e($isPaid ? ps_text('चरण 2: विवरण एवं भुगतान प्रमाण', 'Step 2: Details & Payment Proof') : ps_text('निःशुल्क पंजीकरण विवरण', 'Free Registration Details')) ?>
                 </span>
                 <h2 class="font-headline-md text-headline-md text-deep-forest font-bold">
                   <?= e(ps_text('संगोष्ठी पंजीकरण प्रपत्र', 'Seminar Registration Form')) ?>
@@ -235,6 +251,7 @@ $flashSuccess = flash('success');
                 <input type="text" name="occupation" placeholder="<?= e(ps_text('शिक्षक, विद्यार्थी, समाजसेवी, कृषक आदि', 'Student, Educator, Social Worker, etc.')) ?>" class="w-full px-4 py-3 rounded-xl bg-surface-container-low text-on-surface font-body-md text-body-md focus:outline-none focus:bg-pure-white focus:ring-2 focus:ring-primary-container border border-border-warm transition-all">
               </div>
 
+              <?php if ($isPaid): ?>
               <!-- Payment Proof Box -->
               <div class="p-4 sm:p-5 rounded-2xl bg-soft-meadow border border-border-warm space-y-4">
                 <div class="flex items-center gap-2 text-deep-forest font-bold text-sm">
@@ -259,6 +276,7 @@ $flashSuccess = flash('success');
                   </div>
                 </div>
               </div>
+              <?php endif; ?>
 
               <!-- Notes -->
               <div>
