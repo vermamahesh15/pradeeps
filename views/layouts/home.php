@@ -12,7 +12,7 @@ $isNotFoundPage = basename($viewFile) === '404.php' || http_response_code() >= 4
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="google" content="notranslate">
     <meta name="theme-color" content="#14532D">
-    <meta name="author" content="<?= e(ps_text('प्रदीप सारंग', 'Pradeep Sarang')) ?>">
+    <meta name="author" content="<?= e(ps_text('डॉ. प्रदीप सारंग', 'Pradeep Sarang')) ?>">
     
     <title><?= e($title) ?> | <?= e(app_config('name')) ?></title>
     
@@ -21,13 +21,13 @@ $isNotFoundPage = basename($viewFile) === '404.php' || http_response_code() >= 4
         ? $metaDescription 
         : (isset($post['meta_description']) && !empty($post['meta_description']) 
             ? $post['meta_description'] 
-            : ps_text('प्रदीप सारंग की जनसेवा, हरियाली अभियान, ग्रीन गैंग, अवधी साहित्य और सामुदायिक कार्यों की आधिकारिक वेबसाइट।', 'Official website of Pradeep Sarang: community service, Green Gang environmental initiative, Awadhi literature and cultural heritage.'));
+            : ps_text('डॉ. प्रदीप सारंग की जनसेवा, हरियाली अभियान, ग्रीन गैंग, अवधी साहित्य और सामुदायिक कार्यों की आधिकारिक वेबसाइट।', 'Official website of Pradeep Sarang: community service, Green Gang environmental initiative, Awadhi literature and cultural heritage.'));
     
     $pageKeywords = !empty($metaKeywords) 
         ? $metaKeywords 
         : (isset($post['meta_keywords']) && !empty($post['meta_keywords']) 
             ? $post['meta_keywords'] 
-            : 'प्रदीप सारंग, Pradeep Sarang, ग्रीन गैंग, Green Gang, हरियाली अभियान, अवधी साहित्य, सरदार पटेल समाजोत्थान ट्रस्ट, बाराबंकी, Barabanki, Samajsewa, Environment Conservation');
+            : 'डॉ. प्रदीप सारंग, Pradeep Sarang, ग्रीन गैंग, Green Gang, हरियाली अभियान, अवधी साहित्य, सरदार पटेल समाजोत्थान ट्रस्ट, बाराबंकी, Barabanki, Samajsewa, Environment Conservation');
             
     $ogImg = !empty($ogImage) 
         ? base_url($ogImage) 
@@ -364,7 +364,7 @@ $isNotFoundPage = basename($viewFile) === '404.php' || http_response_code() >= 4
 
     <?php
     $modalDSettings = ps_get_donation_settings();
-    $modalAccountName = trim($modalDSettings['account_name'] ?? '') ?: ps_text('प्रदीप सारंग जनसेवा एवं पर्यावरण न्यास', 'Pradeep Sarang Trust');
+    $modalAccountName = trim($modalDSettings['account_name'] ?? '') ?: ps_text('डॉ. प्रदीप सारंग जनसेवा एवं पर्यावरण न्यास', 'Pradeep Sarang Trust');
     $modalBankName = trim($modalDSettings['bank_name'] ?? '') ?: ps_text('State Bank of India (भारतीय स्टेट बैंक)', 'State Bank of India (SBI)');
     $modalAccountNumber = trim($modalDSettings['account_number'] ?? '') ?: '38947291048';
     $modalIfscCode = trim($modalDSettings['ifsc'] ?? '') ?: 'SBIN0005471';
@@ -382,7 +382,7 @@ $isNotFoundPage = basename($viewFile) === '404.php' || http_response_code() >= 4
                 <div class="flex-1 pr-4">
                     <div class="inline-flex items-center gap-2 bg-emerald-100/90 text-emerald-950 px-3.5 py-1 rounded-full font-label-md text-xs sm:text-sm font-bold border border-emerald-300 shadow-xs mb-2.5">
                         <span class="material-symbols-outlined text-[17px] text-emerald-700" style="font-variation-settings: 'FILL' 1;">eco</span>
-                        <span><?= e(ps_text('आँखें फाउंडेशन द्वारा वित्त पोषित तथा प्रदीप सारंग द्वारा संस्थापित "ग्रीन गैंग"', 'Funded by Aankhein Foundation & Founded by Pradeep Sarang — "Green Gang"')) ?></span>
+                        <span><?= e(ps_text('आँखें फाउंडेशन द्वारा वित्त पोषित तथा डॉ. प्रदीप सारंग द्वारा संस्थापित "ग्रीन गैंग"', 'Funded by Aankhein Foundation & Founded by Pradeep Sarang — "Green Gang"')) ?></span>
                     </div>
                     <div class="flex flex-wrap items-center justify-between gap-2">
                         <h2 class="font-headline-lg text-lg sm:text-2xl font-bold text-pure-white leading-tight m-0">
@@ -778,7 +778,7 @@ $isNotFoundPage = basename($viewFile) === '404.php' || http_response_code() >= 4
                         </h2>
                     </div>
                     <p class="font-body-sm text-xs sm:text-sm text-white/80 mt-1 m-0">
-                        <?= e(ps_text('प्रदीप सारंग जनसेवा एवं पर्यावरण न्यास — आपका प्रत्येक अंशदान सीधे ज़मीनी बदलाव लाता है।', 'Pradeep Sarang Trust — Every contribution creates direct grassroots environmental and social impact.')) ?>
+                        <?= e(ps_text('डॉ. प्रदीप सारंग जनसेवा एवं पर्यावरण न्यास — आपका प्रत्येक अंशदान सीधे ज़मीनी बदलाव लाता है।', 'Pradeep Sarang Trust — Every contribution creates direct grassroots environmental and social impact.')) ?>
                     </p>
                 </div>
                 <!-- Close Button in Corner -->

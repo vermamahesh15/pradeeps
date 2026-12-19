@@ -257,7 +257,7 @@ $hasLogo = !empty($siteLogo) && (file_exists($rootDir . '/' . ltrim($siteLogo, '
         <!-- 3. Bottom Bar: Copyright, Stats & Admin Login -->
         <div class="pt-6 border-t border-white/10 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-[#94A3B8]">
             <div class="flex flex-col sm:flex-row sm:items-center gap-1 sm:gap-3 text-center sm:text-left">
-                <p>© <?= date('Y') ?> <?= e(app_config('name', 'प्रदीप सारंग')) ?>. <?= e(ps_text('सर्वाधिकार सुरक्षित।', 'All rights reserved.')) ?></p>
+                <p>© <?= date('Y') ?> <?= e(app_config('name', 'डॉ. प्रदीप सारंग')) ?>. <?= e(ps_text('सर्वाधिकार सुरक्षित।', 'All rights reserved.')) ?></p>
                 <span class="hidden sm:inline opacity-30">•</span>
                 <span class="text-slate-400"><?= e(ps_text('माटी, समाज व अवधी संस्कृति को समर्पित जीवन', 'Dedicated to Nature, Society & Awadhi Culture')) ?></span>
             </div>

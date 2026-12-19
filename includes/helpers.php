@@ -957,7 +957,7 @@ function ps_get_donation_settings(): array
     } catch (Throwable $e) {}
 
     return [
-        'org_name' => 'प्रदीप सारंग जनसेवा एवं पर्यावरण न्यास',
+        'org_name' => 'डॉ. प्रदीप सारंग जनसेवा एवं पर्यावरण न्यास',
         'account_name' => 'Pradeep Sarang Trust',
         'bank_name' => 'State Bank of India',
         'account_number' => '38947291048',

@@ -243,7 +243,7 @@ $route = current_path();
     <!-- Floating Interactive Speed-Dial Action Hub -->
     <div class="floating-action-hub">
         <div id="speedDialMenu" class="speed-dial-menu">
-            <a href="https://api.whatsapp.com/send?phone=<?= preg_replace('/[^0-9]/', '', $settings['whatsapp'] ?? $settings['phone'] ?? '919919007190') ?>&amp;text=<?= urlencode('नमस्ते, मैं प्रदीप सारंग से संपर्क करना चाहता हूँ।') ?>" target="_blank" class="speed-dial-btn whatsapp" title="WhatsApp पर संवाद करें">
+            <a href="https://api.whatsapp.com/send?phone=<?= preg_replace('/[^0-9]/', '', $settings['whatsapp'] ?? $settings['phone'] ?? '919919007190') ?>&amp;text=<?= urlencode('नमस्ते, मैं डॉ. प्रदीप सारंग से संपर्क करना चाहता हूँ।') ?>" target="_blank" class="speed-dial-btn whatsapp" title="WhatsApp पर संवाद करें">
                 <i class="fa-brands fa-whatsapp"></i>
             </a>
             <a href="tel:<?= e($settings['phone'] ?? '') ?>" class="speed-dial-btn call" title="सीधे कॉल करें">

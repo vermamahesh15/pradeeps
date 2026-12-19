@@ -2,7 +2,7 @@
 declare(strict_types=1);
 
 $donation_settings = $donation_settings ?? [];
-$accountName = trim($donation_settings['account_name'] ?? '') ?: ps_text('प्रदीप सारंग जनसेवा एवं पर्यावरण न्यास', 'Pradeep Sarang');
+$accountName = trim($donation_settings['account_name'] ?? '') ?: ps_text('डॉ. प्रदीप सारंग जनसेवा एवं पर्यावरण न्यास', 'Pradeep Sarang');
 $bankName = trim($donation_settings['bank_name'] ?? '') ?: ps_text('State Bank of India (भारतीय स्टेट बैंक)', 'State Bank of India (SBI)');
 $accountNumber = trim($donation_settings['account_number'] ?? '') ?: '38947291048';
 $ifscCode = trim($donation_settings['ifsc'] ?? '') ?: 'SBIN0005471';
@@ -45,7 +45,7 @@ $contactEmail = trim($settings['email'] ?? 'contact@pradeepsarang.in');
             <?= ps_text('माटी के ऋण और बेजुबानों की रक्षा में हाथ बंटाएँ — <span class="text-primary">दान एवं लोक-सहयोग</span>', 'Support Land & Wildlife Conservation — <span class="text-primary">Donations & Public Support</span>') ?>
           </h1>
           <p class="font-body-lg text-body-lg text-text-muted max-w-3xl leading-relaxed">
-            <?= e(ps_text('प्रदीप सारंग जी का चार दशकों का जीवन जनसेवा, पौधरोपण और अवधी संस्कृति के संवर्धन को समर्पित है। आपका प्रत्येक अंशदान बाराबंकी और ग्रामीण अंचलों में प्रत्यक्ष ज़मीनी बदलाव लाता है।', 'Pradeep Sarang\'s four decades of dedication to environmental protection, Awadhi literature, and rural service. Every contribution drives direct grassroots impact.')) ?>
+            <?= e(ps_text('डॉ. प्रदीप सारंग जी का चार दशकों का जीवन जनसेवा, पौधरोपण और अवधी संस्कृति के संवर्धन को समर्पित है। आपका प्रत्येक अंशदान बाराबंकी और ग्रामीण अंचलों में प्रत्यक्ष ज़मीनी बदलाव लाता है।', 'Pradeep Sarang\'s four decades of dedication to environmental protection, Awadhi literature, and rural service. Every contribution drives direct grassroots impact.')) ?>
           </p>
         </div>
 
@@ -59,7 +59,7 @@ $contactEmail = trim($settings['email'] ?? 'contact@pradeepsarang.in');
               प.सा.
             </div>
             <div>
-              <p class="font-title-md text-title-md text-deep-forest leading-tight font-bold"><?= e(ps_text('प्रदीप सारंग', 'Pradeep Sarang')) ?></p>
+              <p class="font-title-md text-title-md text-deep-forest leading-tight font-bold"><?= e(ps_text('डॉ. प्रदीप सारंग', 'Pradeep Sarang')) ?></p>
               <p class="font-label-sm text-label-sm text-text-muted"><?= e(ps_text('संस्थापक, ग्रीन मॉर्निंग अभियान व साहित्य मनीषी', 'Founder, Green Morning Movement')) ?></p>
             </div>
           </div>
@@ -565,7 +565,7 @@ $contactEmail = trim($settings['email'] ?? 'contact@pradeepsarang.in');
           <?= e(ps_text('वस्तु-दान आमंत्रण (In-Kind Contributions)', 'In-Kind Donations & Material Support')) ?>
         </h2>
         <p class="font-body-lg text-body-lg text-on-surface-variant">
-          <?= e(ps_text('प्रदीप सारंग जी का मानना है कि हर नागरिक किसी न किसी रूप में धरती और मानवता को कुछ लौटा सकता है। आप निम्नलिखित वस्तुएं सीधे हमारे केंद्र पर भेज सकते हैं:', 'Every citizen can contribute to land and humanity. You can directly send materials to our Barabanki center:')) ?>
+          <?= e(ps_text('डॉ. प्रदीप सारंग जी का मानना है कि हर नागरिक किसी न किसी रूप में धरती और मानवता को कुछ लौटा सकता है। आप निम्नलिखित वस्तुएं सीधे हमारे केंद्र पर भेज सकते हैं:', 'Every citizen can contribute to land and humanity. You can directly send materials to our Barabanki center:')) ?>
         </p>
       </div>
 
@@ -672,7 +672,7 @@ $contactEmail = trim($settings['email'] ?? 'contact@pradeepsarang.in');
             <?= e(ps_text('हर पाई समाज की, हर पाई का हिसाब सार्वजनिक', 'Every Rupee Audited and Publicly Disclosed')) ?>
           </h2>
           <p class="font-body-lg text-body-lg text-on-surface-variant">
-            <?= e(ps_text('हम किसी बहुराष्ट्रीय कॉर्पोरेट ग्रांट या विदेशी फंडिंग से नहीं, बल्कि स्थानीय जनमानस के स्वैच्छिक सहयोग और प्रदीप सारंग जी के व्यक्तिगत संसाधनों से कार्य करते हैं। जनविश्वास ही हमारी सबसे बड़ी पूँजी है।', 'We operate through voluntary community support and Pradeep Sarang\'s personal dedication. Public trust is our ultimate asset.')) ?>
+            <?= e(ps_text('हम किसी बहुराष्ट्रीय कॉर्पोरेट ग्रांट या विदेशी फंडिंग से नहीं, बल्कि स्थानीय जनमानस के स्वैच्छिक सहयोग और डॉ. प्रदीप सारंग जी के व्यक्तिगत संसाधनों से कार्य करते हैं। जनविश्वास ही हमारी सबसे बड़ी पूँजी है।', 'We operate through voluntary community support and Pradeep Sarang\'s personal dedication. Public trust is our ultimate asset.')) ?>
           </p>
         </div>
 
@@ -827,7 +827,7 @@ $contactEmail = trim($settings['email'] ?? 'contact@pradeepsarang.in');
             <span class="material-symbols-outlined text-primary transition-transform">expand_more</span>
           </button>
           <div class="faq-content hidden pt-3 font-body-md text-body-md text-on-surface-variant">
-            <?= e(ps_text('आपका स्वागत है! प्रदीप सारंग जी का आश्रम एवं ग्रीन गैंग केंद्र सदैव समाज के लिए खुला है। आप रविवार सुबह हमारे \'ग्रीन मॉर्निंग\' पौधारोपण अभियान में सीधे शामिल हो सकते हैं और अपने हाथों से मिट्टी और पौधों की सेवा कर सकते हैं।', 'You are most welcome! You can join our Green Morning drives in Barabanki every Sunday.')) ?>
+            <?= e(ps_text('आपका स्वागत है! डॉ. प्रदीप सारंग जी का आश्रम एवं ग्रीन गैंग केंद्र सदैव समाज के लिए खुला है। आप रविवार सुबह हमारे \'ग्रीन मॉर्निंग\' पौधारोपण अभियान में सीधे शामिल हो सकते हैं और अपने हाथों से मिट्टी और पौधों की सेवा कर सकते हैं।', 'You are most welcome! You can join our Green Morning drives in Barabanki every Sunday.')) ?>
           </div>
         </div>
 
@@ -840,7 +840,7 @@ $contactEmail = trim($settings['email'] ?? 'contact@pradeepsarang.in');
             <span class="material-symbols-outlined text-primary transition-transform">expand_more</span>
           </button>
           <div class="faq-content hidden pt-3 font-body-md text-body-md text-on-surface-variant">
-            <?= e(ps_text('प्रदीप सारंग जनसेवा एवं पर्यावरण न्यास एक पंजीकृत लोकोपकारी न्यास है। वैधानिक 80G पंजीकरण नवीनीकरण प्रक्रियाधीन है। वर्तमान में आपका सहयोग विशुद्ध सामाजिक, आत्मीय और ज़मीनी पर्यावरण रक्षा के स्वैच्छिक योगदान के रूप में स्वीकार किया जाता है।', 'Pradeep Sarang Trust is a registered public charitable trust. 80G renewal is in process; contributions directly fuel grassroots environmental protection.')) ?>
+            <?= e(ps_text('डॉ. प्रदीप सारंग जनसेवा एवं पर्यावरण न्यास एक पंजीकृत लोकोपकारी न्यास है। वैधानिक 80G पंजीकरण नवीनीकरण प्रक्रियाधीन है। वर्तमान में आपका सहयोग विशुद्ध सामाजिक, आत्मीय और ज़मीनी पर्यावरण रक्षा के स्वैच्छिक योगदान के रूप में स्वीकार किया जाता है।', 'Pradeep Sarang Trust is a registered public charitable trust. 80G renewal is in process; contributions directly fuel grassroots environmental protection.')) ?>
           </div>
         </div>
       </div>

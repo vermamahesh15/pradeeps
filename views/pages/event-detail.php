@@ -48,7 +48,7 @@ $contentHtml = !empty($item['content']) ? ps_rich_text($item['content']) : null;
             </span>
             <span class="inline-flex items-center gap-1 px-3 py-1 rounded-full text-xs font-semibold bg-primary-fixed/40 text-deep-forest border border-border-warm">
               <span class="material-symbols-outlined text-[15px]">campaign</span>
-              <span><?= e(ps_text('प्रदीप सारंग की पहल', 'Pradeep Sarang Initiative')) ?></span>
+              <span><?= e(ps_text('डॉ. प्रदीप सारंग की पहल', 'Pradeep Sarang Initiative')) ?></span>
             </span>
           </div>
 
@@ -90,7 +90,7 @@ $contentHtml = !empty($item['content']) ? ps_rich_text($item['content']) : null;
               </div>
               <div class="flex flex-col">
                 <span class="text-xs text-text-muted uppercase font-semibold tracking-wider"><?= e(ps_text('आयोजक', 'Organizer')) ?></span>
-                <span class="text-sm font-bold text-deep-forest"><?= e(ps_text('प्रदीप सारंग व सहयोगी', 'Pradeep Sarang & Team')) ?></span>
+                <span class="text-sm font-bold text-deep-forest"><?= e(ps_text('डॉ. प्रदीप सारंग व सहयोगी', 'Pradeep Sarang & Team')) ?></span>
               </div>
             </div>
           </div>
@@ -169,7 +169,7 @@ $contentHtml = !empty($item['content']) ? ps_rich_text($item['content']) : null;
                 <span>PS</span>
               </div>
               <div class="flex flex-col">
-                <span class="font-bold text-deep-forest text-sm"><?= e(ps_text('प्रदीप सारंग', 'Pradeep Sarang')) ?></span>
+                <span class="font-bold text-deep-forest text-sm"><?= e(ps_text('डॉ. प्रदीप सारंग', 'Pradeep Sarang')) ?></span>
                 <span class="text-xs text-text-muted"><?= e(ps_text('संयोजक व कवि, अवध भारती', 'Convenor & Poet, Awadh Bharati')) ?></span>
               </div>
             </div>
@@ -192,7 +192,7 @@ $contentHtml = !empty($item['content']) ? ps_rich_text($item['content']) : null;
                   <?= e(ps_text('राष्ट्रनायक सरदार वल्लभभाई पटेल जी की अमर स्मृति और उनके विचारों को जन-जन तक पहुँचाने के उद्देश्य से बाराबंकी अंचल में भव्य चेतना यात्रा एवं ग्राम चौपाल का आयोजन किया जा रहा है।', 'A grand awareness rally and village assembly (Gram Chaupal) is being organized across Barabanki region to propagate the ideology of Sardar Vallabhbhai Patel.')) ?>
                 </p>
                 <p>
-                  <?= e(ps_text('इस कार्यक्रम के अंतर्गत ग्रामीण क्षेत्रों में किसानों का अभिनंदन, पौधरोपण संदेश, अवधी लोक साहित्य चर्चा एवं सामाजिक समरसता की दिशा में सार्थक संवाद स्थापित किया जाएगा। प्रदीप सारंग एवं प्रबुद्ध नागरिक इस जन-चौपाल के माध्यम से ग्रामीण स्वावलंबन और पर्यावरण चेतना पर अपने विचार साझा करेंगे।', 'This initiative features farmer felicitations, tree-planting drives, Awadhi folk literature discussions, and social harmony dialogues led by Pradeep Sarang and esteemed community leaders.')) ?>
+                  <?= e(ps_text('इस कार्यक्रम के अंतर्गत ग्रामीण क्षेत्रों में किसानों का अभिनंदन, पौधरोपण संदेश, अवधी लोक साहित्य चर्चा एवं सामाजिक समरसता की दिशा में सार्थक संवाद स्थापित किया जाएगा। डॉ. प्रदीप सारंग एवं प्रबुद्ध नागरिक इस जन-चौपाल के माध्यम से ग्रामीण स्वावलंबन और पर्यावरण चेतना पर अपने विचार साझा करेंगे।', 'This initiative features farmer felicitations, tree-planting drives, Awadhi folk literature discussions, and social harmony dialogues led by Pradeep Sarang and esteemed community leaders.')) ?>
                 </p>
               </div>
             <?php endif; ?>
@@ -268,7 +268,7 @@ $contentHtml = !empty($item['content']) ? ps_rich_text($item['content']) : null;
                   </div>
                   <div>
                     <span class="block text-xs text-text-muted font-semibold uppercase"><?= e(ps_text('मुख्य संयोजक', 'Chief Organizer')) ?></span>
-                    <span class="font-bold text-deep-forest"><?= e(ps_text('प्रदीप सारंग (बाराबंकी)', 'Pradeep Sarang (Barabanki)')) ?></span>
+                    <span class="font-bold text-deep-forest"><?= e(ps_text('डॉ. प्रदीप सारंग (बाराबंकी)', 'Pradeep Sarang (Barabanki)')) ?></span>
                   </div>
                 </div>
 
@@ -406,14 +406,14 @@ $contentHtml = !empty($item['content']) ? ps_rich_text($item['content']) : null;
   <section class="py-12 bg-gradient-to-r from-deep-forest via-deep-forest/95 to-deep-forest text-white relative overflow-hidden">
     <div class="max-w-container-max mx-auto px-4 sm:px-6 lg:px-8 relative z-10 text-center">
       <h2 class="text-2xl sm:text-3xl font-bold font-display-hero mb-3">
-        <?= e(ps_text('प्रदीप सारंग के सामाजिक अभियानों से जुड़ें', 'Join Pradeep Sarang\'s Social Initiatives')) ?>
+        <?= e(ps_text('डॉ. प्रदीप सारंग के सामाजिक अभियानों से जुड़ें', 'Join Pradeep Sarang\'s Social Initiatives')) ?>
       </h2>
       <p class="text-sm sm:text-base text-white/80 max-w-2xl mx-auto mb-6">
         <?= e(ps_text('पर्यावरण संरक्षण, जल-सकोरा वितरण, अवधी साहित्य संवर्धन और ग्राम विकास चेतना यात्रा में अपनी सहभागिता निभाएं।', 'Contribute to environmental conservation, water bowl distribution, Awadhi literature promotion, and rural development yatras.')) ?>
       </p>
       
       <div class="flex flex-wrap items-center justify-center gap-4">
-        <a href="https://api.whatsapp.com/send?phone=919919007190&text=<?= urlencode('नमस्कार प्रदीप सारंग जी, मैं सामाजिक व साहित्यिक गतिविधियों से जुड़ना चाहता/चाहती हूँ।') ?>" target="_blank" rel="noopener" class="inline-flex items-center gap-2 bg-[#25D366] hover:bg-[#1DA851] text-white px-6 py-3 rounded-xl font-bold text-sm shadow-md transition-all transform hover:-translate-y-0.5">
+        <a href="https://api.whatsapp.com/send?phone=919919007190&text=<?= urlencode('नमस्कार डॉ. प्रदीप सारंग जी, मैं सामाजिक व साहित्यिक गतिविधियों से जुड़ना चाहता/चाहती हूँ।') ?>" target="_blank" rel="noopener" class="inline-flex items-center gap-2 bg-[#25D366] hover:bg-[#1DA851] text-white px-6 py-3 rounded-xl font-bold text-sm shadow-md transition-all transform hover:-translate-y-0.5">
           <i class="fa-brands fa-whatsapp text-lg"></i>
           <span><?= e(ps_text('WhatsApp पर मैसेज करें', 'Message on WhatsApp')) ?></span>
         </a>

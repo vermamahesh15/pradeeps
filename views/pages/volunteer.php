@@ -6,7 +6,7 @@ $contactEmail = $settings['email'] ?? 'volunteer@pradeepsarang.in';
 $states = $states ?? [];
 
 $dSettings = ps_get_donation_settings();
-$accountName = trim($dSettings['account_name'] ?? '') ?: ps_text('प्रदीप सारंग जनसेवा एवं पर्यावरण न्यास', 'Pradeep Sarang Trust');
+$accountName = trim($dSettings['account_name'] ?? '') ?: ps_text('डॉ. प्रदीप सारंग जनसेवा एवं पर्यावरण न्यास', 'Pradeep Sarang Trust');
 $bankName = trim($dSettings['bank_name'] ?? '') ?: ps_text('State Bank of India (भारतीय स्टेट बैंक)', 'State Bank of India (SBI)');
 $accountNumber = trim($dSettings['account_number'] ?? '') ?: '38947291048';
 $ifscCode = trim($dSettings['ifsc'] ?? '') ?: 'SBIN0005471';
@@ -53,7 +53,7 @@ $qrVolunteer = 'https://api.qrserver.com/v1/create-qr-code/?size=260x260&data=' 
               <?= ps_text('"हारना सीखा नहीं है, जीत का मैं गीत हूँ।<br/>जुगनुओं का संग है, इंसानियत का मीत हूँ।"', '"I have not learned to lose; I am a song of victory.<br/>Accompanied by fireflies, I am a friend to humanity."') ?>
             </p>
             <div class="flex items-center justify-between pt-2 border-t border-border-warm">
-              <span class="font-label-sm text-label-sm font-bold tracking-wider">— <span style="color: #ef4444 !important;"><?= e(ps_text('प्रदीप सारंग', 'Pradeep Sarang')) ?></span></span>
+              <span class="font-label-sm text-label-sm font-bold tracking-wider">— <span style="color: #ef4444 !important;"><?= e(ps_text('डॉ. प्रदीप सारंग', 'Pradeep Sarang')) ?></span></span>
               <span class="inline-flex items-center gap-1 text-[11px] font-label-sm text-primary font-semibold">
                 <span class="material-symbols-outlined text-[13px]">verified</span>
                 <?= e(ps_text('लोकसेवक, बाराबंकी', 'Social Worker, Barabanki')) ?>
@@ -74,7 +74,7 @@ $qrVolunteer = 'https://api.qrserver.com/v1/create-qr-code/?size=260x260&data=' 
         <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-4">
           <div class="inline-flex items-center gap-2 bg-emerald-100/90 text-emerald-950 px-4 py-2 rounded-xl font-label-md text-xs sm:text-sm font-bold border border-emerald-300 shadow-xs">
             <span class="material-symbols-outlined text-[18px] text-emerald-700" style="font-variation-settings: 'FILL' 1;">eco</span>
-            <span><?= e(ps_text('आँखें फाउंडेशन द्वारा वित्त पोषित तथा प्रदीप सारंग द्वारा संस्थापित "ग्रीन गैंग"', 'Funded by Aankhein Foundation & Founded by Pradeep Sarang — "Green Gang"')) ?></span>
+            <span><?= e(ps_text('आँखें फाउंडेशन द्वारा वित्त पोषित तथा डॉ. प्रदीप सारंग द्वारा संस्थापित "ग्रीन गैंग"', 'Funded by Aankhein Foundation & Founded by Pradeep Sarang — "Green Gang"')) ?></span>
           </div>
           <span class="font-label-sm text-label-sm text-text-muted flex items-center gap-1 shrink-0">
             <span class="material-symbols-outlined text-[15px] text-primary">lock</span>
@@ -429,7 +429,7 @@ $qrVolunteer = 'https://api.qrserver.com/v1/create-qr-code/?size=260x260&data=' 
             <span class="material-symbols-outlined text-[20px]" style="color: #ffffff;">arrow_forward</span>
           </button>
           <span class="font-label-sm text-label-sm text-text-muted text-center sm:text-left">
-            <?= e(ps_text('प्रदीप सारंग जन-अभियान सेल • बाराबंकी, उत्तर प्रदेश', 'Pradeep Sarang Volunteer Cell • Barabanki, UP')) ?>
+            <?= e(ps_text('डॉ. प्रदीप सारंग जन-अभियान सेल • बाराबंकी, उत्तर प्रदेश', 'Pradeep Sarang Volunteer Cell • Barabanki, UP')) ?>
           </span>
         </div>
       </form>
@@ -569,7 +569,7 @@ $qrVolunteer = 'https://api.qrserver.com/v1/create-qr-code/?size=260x260&data=' 
           <span id="icon-vfaq-3" class="material-symbols-outlined text-[22px] text-text-muted transition-transform">expand_more</span>
         </button>
         <div id="vfaq-3" class="hidden px-5 pb-5 pt-1 text-on-surface-variant font-body-md text-body-md border-t border-border-warm bg-soft-meadow/50 leading-relaxed">
-          <?= e(ps_text('हाँ। कम से कम ३० घंटे या किसी विशेष अभियान (जैसे तुलसी जयंती पखवाड़ा, हरियाली पखवाड़ा, या रक्त सेवा) में सक्रिय सहभागिता निभाने वाले छात्र-छात्राओं को प्रदीप सारंग जी के हस्ताक्षरयुक्त सामाजिक अनुभव प्रमाण पत्र प्रदान किया जाता है।', 'Yes! Students participating actively receive a signed social service experience certificate.')) ?>
+          <?= e(ps_text('हाँ। कम से कम ३० घंटे या किसी विशेष अभियान (जैसे तुलसी जयंती पखवाड़ा, हरियाली पखवाड़ा, या रक्त सेवा) में सक्रिय सहभागिता निभाने वाले छात्र-छात्राओं को डॉ. प्रदीप सारंग जी के हस्ताक्षरयुक्त सामाजिक अनुभव प्रमाण पत्र प्रदान किया जाता है।', 'Yes! Students participating actively receive a signed social service experience certificate.')) ?>
         </div>
       </div>
       <!-- FAQ 4 -->

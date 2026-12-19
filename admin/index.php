@@ -294,18 +294,18 @@ if (is_post()) {
                 $blogData['slug'] = $blogModel->normalizeSlug($slugBase, $isEdit ? $id : null);
             }
 
-            // Articles generated/created by Super Admin or titled Super Admin default to प्रदीप सारंग
+            // Articles generated/created by Super Admin or titled Super Admin default to डॉ. प्रदीप सारंग
             $authorInput = trim($_POST['author'] ?? '');
             if (is_role('super_admin') || ($_SESSION['user_role'] ?? '') === 'super_admin' || $authorInput === 'Super Admin') {
-                $blogData['author'] = 'प्रदीप सारंग';
+                $blogData['author'] = 'डॉ. प्रदीप सारंग';
             } elseif (!empty($authorInput)) {
                 $blogData['author'] = ps_decode_entities($authorInput);
             } elseif ($isEdit && !empty($existing['author']) && $existing['author'] !== 'Super Admin') {
                 $blogData['author'] = $existing['author'];
             } else {
-                $blogData['author'] = $_SESSION['user_name'] ?? 'प्रदीप सारंग';
+                $blogData['author'] = $_SESSION['user_name'] ?? 'डॉ. प्रदीप सारंग';
                 if ($blogData['author'] === 'Super Admin') {
-                    $blogData['author'] = 'प्रदीप सारंग';
+                    $blogData['author'] = 'डॉ. प्रदीप सारंग';
                 }
             }
             $requestedStatus = $_POST['status'] ?? 'pending';
@@ -884,7 +884,7 @@ if (is_post()) {
             'footer_text' => trim($_POST['footer_text'] ?? ''),
 
             // AUTHOR PROFILE & BIO CARD FIELDS
-            'author_name' => trim($_POST['author_name'] ?? 'प्रदीप सारंग'),
+            'author_name' => trim($_POST['author_name'] ?? 'डॉ. प्रदीप सारंग'),
             'author_role' => trim($_POST['author_role'] ?? 'वरिष्ठ साहित्यकार एवं पर्यावरण कार्यकर्ता'),
             'author_location' => trim($_POST['author_location'] ?? 'ग्राम कमरावां, जिला बाराबंकी, उत्तर प्रदेश, भारत'),
             'author_badge' => trim($_POST['author_badge'] ?? 'साहित्यिक व जमीनी सरोकार'),
@@ -1110,7 +1110,7 @@ if (is_post()) {
             if ($blog && in_array($status, ['published', 'rejected', 'archived', 'draft'], true)) {
                 $updateData = $blog;
                 $updateData['status'] = $status;
-                $updateData['author'] = 'प्रदीप सारंग';
+                $updateData['author'] = 'डॉ. प्रदीप सारंग';
                 if ($status === 'published') {
                     $updateData['published_at'] = date('Y-m-d H:i:s');
                 }
@@ -2461,7 +2461,7 @@ $metrics = $content->metrics();
                                         </div>
                                         <div class="mb-3">
                                             <label class="form-label font-semibold">Author Name</label>
-                                            <input type="text" name="author" class="form-control" value="<?= e(is_role('super_admin') ? 'प्रदीप सारंग' : (($editBlog && !empty($editBlog['author']) && $editBlog['author'] !== 'Super Admin') ? $editBlog['author'] : (($_SESSION['user_name'] ?? '') === 'Super Admin' ? 'प्रदीप सारंग' : ($_SESSION['user_name'] ?? 'प्रदीप सारंग')))) ?>" placeholder="Author Name">
+                                            <input type="text" name="author" class="form-control" value="<?= e(is_role('super_admin') ? 'डॉ. प्रदीप सारंग' : (($editBlog && !empty($editBlog['author']) && $editBlog['author'] !== 'Super Admin') ? $editBlog['author'] : (($_SESSION['user_name'] ?? '') === 'Super Admin' ? 'डॉ. प्रदीप सारंग' : ($_SESSION['user_name'] ?? 'डॉ. प्रदीप सारंग')))) ?>" placeholder="Author Name">
                                             <small class="text-muted">Display name of the author writing this article.</small>
                                         </div>
                                         <div class="d-grid gap-2">
@@ -2675,7 +2675,7 @@ $metrics = $content->metrics();
                                         <?php foreach ($blogs as $b): 
                                             $coverImg = ps_resolve_img($b['featured_image'] ?: $b['banner_image'], 'assets/images/slider_final_1.webp');
                                             $catName = $b['category_name'] ?? 'Uncategorized';
-                                            $authorName = $b['author'] ?: ($b['author_name'] ?: 'प्रदीप सारंग');
+                                            $authorName = $b['author'] ?: ($b['author_name'] ?: 'डॉ. प्रदीप सारंग');
                                             $blogKey = !empty($b['id']) ? $b['id'] : ($b['slug'] ?? '');
                                         ?>
                                             <tr class="blog-table-row" 
@@ -2838,7 +2838,7 @@ $metrics = $content->metrics();
                         if (!metaKwElem.value || metaKwElem.dataset.auto === 'true') {
                             let kw = [titleVal];
                             if (catText && !catText.includes('Select')) kw.push(catText);
-                            kw.push('प्रदीप सारंग', 'अवधी साहित्य', 'Pradeep Sarang', 'आलेख व विचार');
+                            kw.push('डॉ. प्रदीप सारंग', 'अवधी साहित्य', 'Pradeep Sarang', 'आलेख व विचार');
                             metaKwElem.value = Array.from(new Set(kw)).join(', ');
                             metaKwElem.dataset.auto = 'true';
                         }
@@ -5206,7 +5206,7 @@ $metrics = $content->metrics();
 
                             <div class="col-md-4">
                                 <label class="form-label fw-bold">Author Full Name</label>
-                                <input type="text" name="author_name" class="form-control" placeholder="प्रदीप सारंग" value="<?= e($settings['author_name'] ?? 'प्रदीप सारंग') ?>">
+                                <input type="text" name="author_name" class="form-control" placeholder="डॉ. प्रदीप सारंग" value="<?= e($settings['author_name'] ?? 'डॉ. प्रदीप सारंग') ?>">
                             </div>
 
                             <div class="col-md-4">

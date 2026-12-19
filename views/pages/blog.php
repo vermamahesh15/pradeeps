@@ -25,7 +25,7 @@ $categories = $categories ?? [];
       <div class="flex flex-col space-y-4 max-w-4xl">
         <div class="inline-flex items-center gap-2 self-start bg-primary-fixed/40 text-deep-forest px-3.5 py-1 rounded-full font-label-sm text-label-sm border border-border-warm font-semibold">
           <span class="material-symbols-outlined text-[15px] text-primary-container" style="font-variation-settings: 'FILL' 1;">nature_people</span>
-          <span><?= e(ps_text('माटी की महक और वैचारिक चिंतन • प्रदीप सारंग के आलेख', 'Fragrance of Soil & Reflections • Essays by Pradeep Sarang')) ?></span>
+          <span><?= e(ps_text('माटी की महक और वैचारिक चिंतन • डॉ. प्रदीप सारंग के आलेख', 'Fragrance of Soil & Reflections • Essays by Pradeep Sarang')) ?></span>
         </div>
         <h1 class="font-display-hero text-headline-lg md:text-display-hero text-deep-forest leading-tight tracking-tight font-bold">
           <?= ps_text('गाँव की माटी, लोक-संस्कृति और पर्यावरण चेतना — <span class="text-primary-container">वैचारिक आलेख एवं संस्मरण</span>', 'Village Soil, Folk Culture & Ecological Consciousness — <span class="text-primary-container">Essays & Memoirs</span>') ?>
@@ -122,7 +122,7 @@ $categories = $categories ?? [];
 
             <div class="pt-3 flex items-center justify-between bg-soft-meadow -mx-6 -mb-6 px-6 py-3.5 border-t border-border-warm">
               <span class="font-label-sm text-label-sm text-secondary font-semibold">
-                <span><?= e(($post['author'] ?? '') ?: ($post['author_name'] ?? ps_text('प्रदीप सारंग', 'Pradeep Sarang'))) ?></span>
+                <span><?= e(($post['author'] ?? '') ?: ($post['author_name'] ?? ps_text('डॉ. प्रदीप सारंग', 'Pradeep Sarang'))) ?></span>
               </span>
               <a href="<?= e(base_url('/blog/' . $post['slug'])) ?>" class="text-primary hover:text-deep-forest font-label-md text-label-md inline-flex items-center gap-1 font-bold">
                 <span><?= e(ps_text('पढ़ें', 'Read')) ?></span>

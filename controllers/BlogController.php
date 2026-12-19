@@ -190,7 +190,7 @@ class BlogController
     {
         $author = trim((string) ($input['author'] ?? ''));
         if (is_role('super_admin') || ($_SESSION['user_role'] ?? '') === 'super_admin' || $author === 'Super Admin' || $author === '') {
-            $author = 'प्रदीप सारंग';
+            $author = 'डॉ. प्रदीप सारंग';
         }
 
         return [

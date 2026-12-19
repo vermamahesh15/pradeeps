@@ -83,7 +83,7 @@ $tulsiSlug = $tulsi['slug'] ?? 'tulsi-abhiyan-16-31-2026';
           <?php if (current_lang() === 'en'): ?>
             A Life Dedicated to Literature, Society, Language, Culture and Nature... <span class="text-red-600" style="color: #dc2626 !important;">Pradeep Sarang</span>
           <?php else: ?>
-            साहित्य, समाज, भाषा, संस्कृति और प्रकृति के लिए समर्पित एक जीवन... <span class="text-red-600" style="color: #dc2626 !important;">प्रदीप सारंग</span>
+            साहित्य, समाज, भाषा, संस्कृति और प्रकृति के लिए समर्पित एक जीवन... <span class="text-red-600" style="color: #dc2626 !important;">डॉ. प्रदीप सारंग</span>
           <?php endif; ?>
         </h1>
 
@@ -99,7 +99,7 @@ $tulsiSlug = $tulsi['slug'] ?? 'tulsi-abhiyan-16-31-2026';
                 <span class="material-symbols-outlined text-2xl">spa</span>
               </div>
               <div class="flex flex-col">
-                <span class="font-title-md text-title-md text-[#14532D] font-bold"><?= e(ps_text('अनूठी अभिवादन शैली ग्रीन मॉर्निंग के जनक ', 'Unique Initiative: Green Morning — ')) ?><span class="font-extrabold" style="color: #ef4444 !important;"><?= e(ps_text('प्रदीप सारंग', 'Pradeep Sarang')) ?></span></span>
+                <span class="font-title-md text-title-md text-[#14532D] font-bold"><?= e(ps_text('अनूठी अभिवादन शैली ग्रीन मॉर्निंग के जनक ', 'Unique Initiative: Green Morning — ')) ?><span class="font-extrabold" style="color: #ef4444 !important;"><?= e(ps_text('डॉ. प्रदीप सारंग', 'Pradeep Sarang')) ?></span></span>
                 <span class="font-label-sm text-xs text-[#15803D] font-semibold"><?= e(ps_text('ग्रीन मॉर्निंग की अनूठी पहल • वैचारिक पृष्ठभूमि', 'Green Morning Milestone • Ideological Roots')) ?></span>
               </div>
             </div>
@@ -147,7 +147,7 @@ $tulsiSlug = $tulsi['slug'] ?? 'tulsi-abhiyan-16-31-2026';
       <div class="lg:col-span-5 relative">
         <div class="relative rounded-2xl overflow-hidden shadow-xl bg-pure-white p-3.5 border border-border-warm">
           <div class="relative w-full h-[400px] sm:h-[440px] rounded-xl overflow-hidden bg-gradient-to-b from-[#1b8da0]/15 to-[#0e6070]/10 flex items-center justify-center">
-            <?= ps_responsive_img($heroImg, ps_text('प्रदीप सारंग - समाजसेवी एवं पर्यावरणविद', 'Pradeep Sarang - Social Worker and Environmentalist'), 'w-full h-full object-contain', '(max-width: 1024px) 100vw, 40vw', 'eager') ?>
+            <?= ps_responsive_img($heroImg, ps_text('डॉ. प्रदीप सारंग - समाजसेवी एवं पर्यावरणविद', 'Pradeep Sarang - Social Worker and Environmentalist'), 'w-full h-full object-contain', '(max-width: 1024px) 100vw, 40vw', 'eager') ?>
           </div>
 
           <!-- Clean Info Card Below Photo (Ensures face and photo are completely unobstructed) -->
@@ -163,7 +163,7 @@ $tulsiSlug = $tulsi['slug'] ?? 'tulsi-abhiyan-16-31-2026';
               </span>
             </div>
             <h2 class="font-headline-sm text-headline-sm font-bold text-[#14532D] mb-1">
-              <?= e(ps_text('प्रदीप सारंग', 'Pradeep Sarang')) ?>
+              <?= e(ps_text('डॉ. प्रदीप सारंग', 'Pradeep Sarang')) ?>
             </h2>
             <p class="font-body-sm text-body-sm text-[#475467] leading-relaxed max-w-sm mx-auto">
               <?= e(ps_text('बाराबंकी की माटी से उठकर जन-जन तक हरियाली की अलख जगाने वाले जनसेवक।', 'A grassroots changemaker inspiring community action for environment and culture.')) ?>
@@ -282,7 +282,7 @@ $homeSeminarActive = (int)($homeSeminar['is_active'] ?? 1) === 1;
   </div>
 </section>
 
-<!-- 3. STORYTELLING BIOGRAPHY (एक परिचय — प्रदीप सारंग) -->
+<!-- 3. STORYTELLING BIOGRAPHY (एक परिचय — डॉ. प्रदीप सारंग) -->
 <section class="w-full px-4 sm:px-8 py-8 lg:py-12 bg-soft-meadow" id="story">
   <div class="max-w-container-max mx-auto">
     <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
@@ -295,7 +295,7 @@ $homeSeminarActive = (int)($homeSeminar['is_active'] ?? 1) === 1;
                loading="lazy"
                decoding="async"
                src="<?= e(ps_resolve_img('assets/images/slider_final_3.webp', 'uploads/69edd6098de58_slider_final_3.webp')) ?>" 
-               alt="<?= e(ps_text('प्रदीप सारंग सम्मान समारोह मंच पर', 'Pradeep Sarang at an official recognition dais')) ?>"/>
+               alt="<?= e(ps_text('डॉ. प्रदीप सारंग सम्मान समारोह मंच पर', 'Pradeep Sarang at an official recognition dais')) ?>"/>
         </div>
         <!-- Origin Tag Badge -->
         <div class="mt-4 bg-pure-white rounded-xl p-4 shadow-sm flex items-center gap-3 border border-border-warm">
@@ -330,7 +330,7 @@ $homeSeminarActive = (int)($homeSeminar['is_active'] ?? 1) === 1;
       <div class="lg:col-span-7 flex flex-col space-y-6">
         <div class="inline-flex items-center gap-2 self-start bg-pure-white px-3 py-1 rounded-full shadow-sm border border-border-warm">
           <span class="material-symbols-outlined text-primary text-[16px]">menu_book</span>
-          <span class="font-label-sm text-label-sm font-semibold text-deep-forest"><?= e(ps_text('एक परिचय — ', 'Biography — ')) ?><span style="color: #ef4444 !important; font-weight: bold;"><?= e(ps_text('प्रदीप सारंग', 'Pradeep Sarang')) ?></span></span>
+          <span class="font-label-sm text-label-sm font-semibold text-deep-forest"><?= e(ps_text('एक परिचय — ', 'Biography — ')) ?><span style="color: #ef4444 !important; font-weight: bold;"><?= e(ps_text('डॉ. प्रदीप सारंग', 'Pradeep Sarang')) ?></span></span>
         </div>
 
         <h2 class="font-headline-lg text-headline-lg text-deep-forest font-bold">
@@ -338,7 +338,7 @@ $homeSeminarActive = (int)($homeSeminar['is_active'] ?? 1) === 1;
         </h2>
 
         <p class="font-body-md text-body-md text-on-surface leading-relaxed">
-          <?= e(ps_text('वर्ष 1969 की 20 अक्टूबर को भारत के प्रांत उत्तर प्रदेश में स्थित जिला बाराबंकी के ग्राम- कमरावां में जन्मे प्रदीप सारंग एक समर्पित सामाजिक कार्यकर्ता, साहित्यकार एवं जनसेवक हैं, जो कि समाज के विभिन्न क्षेत्रों में अपने निरंतर सक्रिय योगदान से युवाओं में सकारात्मक एवं प्रेरणादायक वातावरण सृजित करते रहते हैं।', 'Born on 20 October 1969 in Kamrawan village, Barabanki, Pradeep Sarang is a devoted social worker, writer and public servant who creates an inspiring, positive environment for youth through sustained grassroots leadership.')) ?>
+          <?= e(ps_text('वर्ष 1969 की 20 अक्टूबर को भारत के प्रांत उत्तर प्रदेश में स्थित जिला बाराबंकी के ग्राम- कमरावां में जन्मे डॉ. प्रदीप सारंग एक समर्पित सामाजिक कार्यकर्ता, साहित्यकार एवं जनसेवक हैं, जो कि समाज के विभिन्न क्षेत्रों में अपने निरंतर सक्रिय योगदान से युवाओं में सकारात्मक एवं प्रेरणादायक वातावरण सृजित करते रहते हैं।', 'Born on 20 October 1969 in Kamrawan village, Barabanki, Pradeep Sarang is a devoted social worker, writer and public servant who creates an inspiring, positive environment for youth through sustained grassroots leadership.')) ?>
         </p>
 
         <p class="font-body-md text-body-md text-on-surface-variant leading-relaxed">
@@ -354,7 +354,7 @@ $homeSeminarActive = (int)($homeSeminar['is_active'] ?? 1) === 1;
             <?= ps_text('"सुंदरता है सुमन की, मनमोहक पहचान। किन्तु सुवासित सुमन ही, चाहे सकल जहान।।<br/>आकर्षण का माध्यम, सुंदरता की चाह। सुमनों से संसार को, सिर्फ सुरभि की चाह।।"', '"Beauty is the flower\'s enchanting identity, yet only a fragrant blossom is cherished by all.<br/>Beauty attracts the eye and draws desire, yet from flowers, the world seeks only their fragrance."') ?>
           </p>
           <div class="mt-3 flex items-center justify-between pt-2 border-t border-[#E5E7EB]">
-            <span class="font-label-md text-label-md font-bold uppercase tracking-widest text-[#14532D]">— <span style="color: #ef4444 !important; font-weight: bold;"><?= e(ps_text('प्रदीप सारंग', 'Pradeep Sarang')) ?></span></span>
+            <span class="font-label-md text-label-md font-bold uppercase tracking-widest text-[#14532D]">— <span style="color: #ef4444 !important; font-weight: bold;"><?= e(ps_text('डॉ. प्रदीप सारंग', 'Pradeep Sarang')) ?></span></span>
             <span class="font-label-sm text-label-sm text-[#667085]"><?= e(ps_text('कवि एवं सामाजिक विचारक', 'Poet & Social Thinker')) ?></span>
           </div>
         </div>
@@ -372,7 +372,7 @@ $homeSeminarActive = (int)($homeSeminar['is_active'] ?? 1) === 1;
         <span class="font-label-sm text-label-sm uppercase tracking-widest text-secondary font-bold"><?= e(ps_text('जन-आंदोलन एवं पहल', 'Grassroots Movements')) ?></span>
         <h2 class="font-headline-lg text-headline-lg text-deep-forest font-bold mt-1"><?= e(ps_text('प्रमुख अभियान', 'Key Campaigns')) ?></h2>
         <p class="font-body-md text-body-md text-text-muted mt-2 max-w-2xl">
-          <?= e(ps_text('प्रदीप सारंग द्वारा समाज के समग्र विकास के लिए विभिन्न जन-जागरूकता एवं सेवा-आधारित अभियानों का संचालन किया जा रहा है।', 'Sustained public-interest movements for social upliftment, green awareness and cultural heritage.')) ?>
+          <?= e(ps_text('डॉ. प्रदीप सारंग द्वारा समाज के समग्र विकास के लिए विभिन्न जन-जागरूकता एवं सेवा-आधारित अभियानों का संचालन किया जा रहा है।', 'Sustained public-interest movements for social upliftment, green awareness and cultural heritage.')) ?>
         </p>
       </div>
       <a class="inline-flex items-center gap-2 text-primary hover:text-deep-forest font-label-md text-label-md transition-colors font-bold" href="<?= e(base_url('/campaigns')) ?>">
@@ -427,7 +427,7 @@ $homeSeminarActive = (int)($homeSeminar['is_active'] ?? 1) === 1;
             <?= e($green['title'] ?? ps_text('हरियाली-अभियान (ग्रीन गैंग)', 'Hariyali Campaign (Green Gang)')) ?>
           </h3>
           <p class="font-body-md text-body-md text-on-surface-variant leading-relaxed">
-            <?= e(ps_text("“ग्रीन गैंग” प्रदीप सारंग द्वारा शुरू किया गया एक प्रेरक हरियाली अभियान है, जिसका उद्देश्य जनमानस में पर्यावरण प्रेम विकसित करना है। हर दिन के अभिवादन में 'ग्रीन मॉर्निंग' का प्रयोग जन-जन के स्वभाव में प्रकृति बोध जगाता है।", "“Green Gang” is an inspiring environmental movement founded by Pradeep Sarang to instill a love for greenery in daily life. Greeting everyone with 'Green Morning' keeps environmental consciousness alive.")) ?>
+            <?= e(ps_text("“ग्रीन गैंग” डॉ. प्रदीप सारंग द्वारा शुरू किया गया एक प्रेरक हरियाली अभियान है, जिसका उद्देश्य जनमानस में पर्यावरण प्रेम विकसित करना है। हर दिन के अभिवादन में 'ग्रीन मॉर्निंग' का प्रयोग जन-जन के स्वभाव में प्रकृति बोध जगाता है।", "“Green Gang” is an inspiring environmental movement founded by Pradeep Sarang to instill a love for greenery in daily life. Greeting everyone with 'Green Morning' keeps environmental consciousness alive.")) ?>
           </p>
           <div class="flex items-center gap-4 text-deep-forest font-body-sm text-body-sm py-2">
             <div class="flex items-center gap-1.5"><span class="material-symbols-outlined text-primary text-[18px]">check_circle</span> <?= e(ps_text('50,000+ पौधे रोपित', '50,000+ Saplings Planted')) ?></div>
@@ -545,7 +545,7 @@ $homeSeminarActive = (int)($homeSeminar['is_active'] ?? 1) === 1;
         <?= e(ps_text('ग्रीन गैंग — हरियाली को जन-आंदोलन बनाने की ऐतिहासिक पहल', 'Green Gang — A Historic Initiative Turning Greenery into a Movement')) ?>
       </h2>
       <p class="font-body-md text-body-md text-emerald-100/90 mt-3 leading-relaxed">
-        <?= e(ps_text('विश्व पर्यावरण दिवस 05 जून 2019 को स्थापित। प्रदीप सारंग का विचार है कि जब हमारी जुबां पर हरियाली होगी, तभी हमारे आंगन और धरा पर हरियाली टिकेगी।', 'Founded on World Environment Day, 05 June 2019. Pradeep Sarang believes when greenery lives in our words, it thrives in our courtyards and earth.')) ?>
+        <?= e(ps_text('विश्व पर्यावरण दिवस 05 जून 2019 को स्थापित। डॉ. प्रदीप सारंग का विचार है कि जब हमारी जुबां पर हरियाली होगी, तभी हमारे आंगन और धरा पर हरियाली टिकेगी।', 'Founded on World Environment Day, 05 June 2019. Pradeep Sarang believes when greenery lives in our words, it thrives in our courtyards and earth.')) ?>
       </p>
     </div>
 
@@ -561,7 +561,7 @@ $homeSeminarActive = (int)($homeSeminar['is_active'] ?? 1) === 1;
           <?= e(ps_text('धरती पर हरियाली बढ़ाने के उद्देश्य से 05 जून 2019 को विश्व पर्यावरण दिवस पर ग्रीन गैंग की स्थापना हो जाने के बाद, इसकी वैचारिकी का साहित्य सृजित करना था। इसी चिन्तन में श्री सारंग के मन मे विचार आया कि क्यों न हरियाली पर काम करने वालों के लिए अलग अभिवादन शैली का विकास किया जाए। जितने धर्म, सम्प्रदाय, वैचारिकी, अस्तित्व और प्रचलन में हैं सभी के अनुयायी स्वतः एक अलग अभिवादन शैली अपनाते हैं। जैसे— जै राम, जै श्रीराम, ऊँ नमः शिवाय, राधे राधे, जय गुरुदेव, आदाब अर्ज, अस्सलाम वालेकुम, सत श्री अकाल, गुड मॉर्निंग, जय जिनेन्द्र, नमो बुद्धाय, जय हिंद, जय सरदार, जय पटेल, जय भीम आदि इत्यादि।', 'Following the foundation of Green Gang on World Environment Day, 05 June 2019 to nurture earth\'s greenery, shaping its literature and ethos became essential. Pradeep Sarang contemplated that while all faiths, philosophies, and communities naturally adopt distinctive greetings, environmental champions too deserved a dedicated greeting of their own.')) ?>
         </p>
         <p>
-          <?= e(ps_text('महीनों चिंतन के बाद यह सुपरिणाम मिला कि एक अलग तरह की अभिवादन शैली का आविष्कार हो। चूँकि हरियाली संवृद्धि में संलग्न लोग विभिन्न लिंग, जाति, धर्म, सम्प्रदाय, राष्ट्रीयता के लोग हैं अतः अभिवादन में एक ऐसा शब्द अपनाया जाए जिससे किसी को अनुचित और असुविधाजनक न लगे। और इस प्रकार प्रदीप सारंग जी द्वारा एक अनूठी अभिवादन शैली— ग्रीन मॉर्निंग और हरित प्रभात का आविष्कार किया गया।', 'After months of contemplation, a breakthrough emerged: an all-inclusive greeting was invented. Since people dedicated to greening represent diverse backgrounds, faiths, and nationalities, the greeting needed to be universally comfortable and welcoming. Thus, Pradeep Sarang pioneered the unique greeting — \'Green Morning\' and \'Harit Prabhat\'.')) ?>
+          <?= e(ps_text('महीनों चिंतन के बाद यह सुपरिणाम मिला कि एक अलग तरह की अभिवादन शैली का आविष्कार हो। चूँकि हरियाली संवृद्धि में संलग्न लोग विभिन्न लिंग, जाति, धर्म, सम्प्रदाय, राष्ट्रीयता के लोग हैं अतः अभिवादन में एक ऐसा शब्द अपनाया जाए जिससे किसी को अनुचित और असुविधाजनक न लगे। और इस प्रकार डॉ. प्रदीप सारंग जी द्वारा एक अनूठी अभिवादन शैली— ग्रीन मॉर्निंग और हरित प्रभात का आविष्कार किया गया।', 'After months of contemplation, a breakthrough emerged: an all-inclusive greeting was invented. Since people dedicated to greening represent diverse backgrounds, faiths, and nationalities, the greeting needed to be universally comfortable and welcoming. Thus, Pradeep Sarang pioneered the unique greeting — \'Green Morning\' and \'Harit Prabhat\'.')) ?>
         </p>
       </div>
 
@@ -736,7 +736,7 @@ $homeSeminarActive = (int)($homeSeminar['is_active'] ?? 1) === 1;
         </div>
         <div class="shrink-0 text-right sm:border-l sm:border-white/10 sm:pl-5">
           <span class="block font-title-md text-title-md font-bold text-amber-300">
-            <?= e(ps_text('प्रदीप सारंग', 'Pradeep Sarang')) ?>
+            <?= e(ps_text('डॉ. प्रदीप सारंग', 'Pradeep Sarang')) ?>
           </span>
           <span class="block text-xs font-semibold text-emerald-200">
             <?= e(ps_text('संस्थापक — ग्रीन गैंग / पर्यावरण सेना', 'Founder — Green Gang / Paryavaran Sena')) ?>
@@ -816,7 +816,7 @@ $homeSeminarActive = (int)($homeSeminar['is_active'] ?? 1) === 1;
             </div>
             <div class="bg-surface-container-low p-3 rounded-lg">
               <span class="font-bold text-secondary"><?= e(ps_text('पहल:', 'Initiative:')) ?></span>
-              <p class="text-on-surface mt-0.5"><?= e(ps_text('उत्तर प्रदेश के जिला बाराबंकी सहित आसपास के जिलों में आँखें फाउंडेशन के संस्थापक प्रदीप सारंग द्वारा हजारों जल सकोरों व घोंसलों के वितरण', 'Free distribution of thousands of water bowls and nests across Barabanki and neighboring districts led by Pradeep Sarang, founder of Aankhen Foundation.')) ?></p>
+              <p class="text-on-surface mt-0.5"><?= e(ps_text('उत्तर प्रदेश के जिला बाराबंकी सहित आसपास के जिलों में आँखें फाउंडेशन के संस्थापक डॉ. प्रदीप सारंग द्वारा हजारों जल सकोरों व घोंसलों के वितरण', 'Free distribution of thousands of water bowls and nests across Barabanki and neighboring districts led by Pradeep Sarang, founder of Aankhen Foundation.')) ?></p>
             </div>
             <div class="bg-surface-container-low p-3 rounded-lg">
               <span class="font-bold text-primary"><?= e(ps_text('परिणाम:', 'Outcome:')) ?></span>
@@ -845,7 +845,7 @@ $homeSeminarActive = (int)($homeSeminar['is_active'] ?? 1) === 1;
             </div>
             <div class="bg-surface-container-low p-3 rounded-lg">
               <span class="font-bold text-secondary"><?= e(ps_text('पहल:', 'Initiative:')) ?></span>
-              <p class="text-on-surface mt-0.5"><?= e(ps_text('प्रदीप सारंग द्वारा 10,000+ मिट्टी के जल-सकोरों का वितरण एवं युवाओं द्वारा नियमित दाना-पानी व्यवस्था।', 'Distribution of 10,000+ earthen water bowls and establishing grain feeds across villages.')) ?></p>
+              <p class="text-on-surface mt-0.5"><?= e(ps_text('डॉ. प्रदीप सारंग द्वारा 10,000+ मिट्टी के जल-सकोरों का वितरण एवं युवाओं द्वारा नियमित दाना-पानी व्यवस्था।', 'Distribution of 10,000+ earthen water bowls and establishing grain feeds across villages.')) ?></p>
             </div>
             <div class="bg-surface-container-low p-3 rounded-lg">
               <span class="font-bold text-primary"><?= e(ps_text('परिणाम:', 'Outcome:')) ?></span>
@@ -1097,7 +1097,7 @@ $homeSeminarActive = (int)($homeSeminar['is_active'] ?? 1) === 1;
         <span class="font-label-sm text-label-sm uppercase tracking-widest text-secondary font-bold"><?= e(ps_text('मीडिया कवरेज', 'Media Coverage')) ?></span>
         <h2 class="font-headline-lg text-headline-lg text-deep-forest font-bold mt-1"><?= e(ps_text('अखबारों के पन्नों से (Newspaper Cuttings)', 'From the Press (Newspaper Cuttings)')) ?></h2>
         <p class="font-body-md text-body-md text-text-muted mt-2 max-w-2xl">
-          <?= e(ps_text('दैनिक जागरण, अमर उजाला, राष्ट्रीय सहारा आदि प्रमुख समाचार पत्रों में प्रकाशित प्रदीप सारंग के अभियानों की प्रामाणिक कतरनें', 'Authentic press clippings documenting campaigns across prominent newspapers')) ?>
+          <?= e(ps_text('दैनिक जागरण, अमर उजाला, राष्ट्रीय सहारा आदि प्रमुख समाचार पत्रों में प्रकाशित डॉ. प्रदीप सारंग के अभियानों की प्रामाणिक कतरनें', 'Authentic press clippings documenting campaigns across prominent newspapers')) ?>
         </p>
       </div>
       <div class="inline-flex items-center gap-2 text-text-muted font-label-sm text-label-sm">
@@ -1111,7 +1111,7 @@ $homeSeminarActive = (int)($homeSeminar['is_active'] ?? 1) === 1;
       $displayMedia = array_slice($media, 0, 4);
       $sampleMedia = [
           ['date' => '13 अगस्त 2026', 'title' => ps_text('संस्थान मनायेगा गोस्वामी तुलसीदास पखवारा', 'Institute to Celebrate Tulsidas Fortnight'), 'sub' => ps_text('साहित्य सम्मेलन एवं अवधी गोष्ठी', 'Literature Meet & Awadhi Chaupal'), 'img' => 'uploads/newspaper/69edcfeb796bc_slider_final_1.webp'],
-          ['date' => '11 अगस्त 2026', 'title' => ps_text('पर्यावरण प्रेमी प्रदीप सारंग का जन्मदिन हरित संकल्प के संग', 'Pradeep Sarang Birthday with Green Pledge'), 'sub' => ps_text('ग्रीन मॉर्निंग अभियान को जन समर्थन', 'Public Support for Green Morning'), 'img' => 'uploads/newspaper/69eddb5769ec4_634831113_25846243011705368_3828941456166600751_n.webp'],
+          ['date' => '11 अगस्त 2026', 'title' => ps_text('पर्यावरण प्रेमी डॉ. प्रदीप सारंग का जन्मदिन हरित संकल्प के संग', 'Pradeep Sarang Birthday with Green Pledge'), 'sub' => ps_text('ग्रीन मॉर्निंग अभियान को जन समर्थन', 'Public Support for Green Morning'), 'img' => 'uploads/newspaper/69eddb5769ec4_634831113_25846243011705368_3828941456166600751_n.webp'],
           ['date' => '07 जुलाई 2026', 'title' => ps_text('लेखों और काव्य मंजरी का हुआ भव्य विमोचन', 'Grand Release of Articles and Kavya Manjari'), 'sub' => ps_text('साहित्यिक अनुष्ठान एवं परिचर्चा', 'Literary Discussion & Release'), 'img' => 'uploads/newspaper/69eddb576da83_642769315_25956675840662084_10802377396645739_n.webp'],
           ['date' => '04 जुलाई 2026', 'title' => ps_text('सतरिख में सजी ग्रीन चौपाल, वन मंत्री ने की सराहना', 'Green Chaupal in Satrikh Praised by Forest Minister'), 'sub' => ps_text('पर्यावरण संवर्धन का अनूठा मॉडल', 'Unique Model of Environmental Care'), 'img' => 'uploads/newspaper/69eddb576e022_649190291_26047597464903254_9163711197671179365_n.webp'],
       ];
@@ -1258,7 +1258,7 @@ $homeSeminarActive = (int)($homeSeminar['is_active'] ?? 1) === 1;
         <span class="font-label-sm text-label-sm uppercase tracking-widest text-tertiary font-bold"><?= e(ps_text('माटी की बोली • अवधी संपदा', 'Folk Tongue • Awadhi Treasure')) ?></span>
         <h2 class="font-headline-lg text-headline-lg text-deep-forest font-bold mt-1"><?= e(ps_text('साहित्य और अवधी संस्कृति (Literary Works)', 'Literature & Awadhi Heritage')) ?></h2>
         <p class="font-body-md text-body-md text-text-muted mt-2 max-w-2xl">
-          <?= e(ps_text('अवधी गद्य, आंचलिक रेखाचित्र और लोकजीवन की सजीव अभिव्यक्ति — प्रदीप सारंग की लेखनी से सीधे', 'Awadhi prose, regional sketches and vivid folk expressions penned by Pradeep Sarang')) ?>
+          <?= e(ps_text('अवधी गद्य, आंचलिक रेखाचित्र और लोकजीवन की सजीव अभिव्यक्ति — डॉ. प्रदीप सारंग की लेखनी से सीधे', 'Awadhi prose, regional sketches and vivid folk expressions penned by Pradeep Sarang')) ?>
         </p>
       </div>
     </div>
@@ -1282,7 +1282,7 @@ $homeSeminarActive = (int)($homeSeminar['is_active'] ?? 1) === 1;
           </p>
         </div>
         <div class="mt-6 pt-4 border-t border-surface-container flex items-center justify-between">
-          <span class="font-label-sm text-label-sm text-text-muted"><?= e(ps_text('लेखक: प्रदीप सारंग', 'Author: Pradeep Sarang')) ?></span>
+          <span class="font-label-sm text-label-sm text-text-muted"><?= e(ps_text('लेखक: डॉ. प्रदीप सारंग', 'Author: Pradeep Sarang')) ?></span>
           <a class="font-label-md text-label-md text-primary hover:text-deep-forest font-bold flex items-center gap-1" href="<?= e(base_url('/campaigns/' . $awadhiSlug)) ?>">
             <span><?= e(ps_text('पूरी रचना पढ़ें', 'Read Full Piece')) ?></span>
             <span class="material-symbols-outlined text-[16px]">arrow_forward</span>
@@ -1308,7 +1308,7 @@ $homeSeminarActive = (int)($homeSeminar['is_active'] ?? 1) === 1;
           </p>
         </div>
         <div class="mt-6 pt-4 border-t border-surface-container flex items-center justify-between">
-          <span class="font-label-sm text-label-sm text-text-muted"><?= e(ps_text('संस्मरण: प्रदीप सारंग', 'Memoir: Pradeep Sarang')) ?></span>
+          <span class="font-label-sm text-label-sm text-text-muted"><?= e(ps_text('संस्मरण: डॉ. प्रदीप सारंग', 'Memoir: Pradeep Sarang')) ?></span>
           <a class="font-label-md text-label-md text-secondary hover:text-deep-forest font-bold flex items-center gap-1" href="<?= e(base_url('/campaigns/' . $awadhiSlug)) ?>">
             <span><?= e(ps_text('पूरा संस्मरण पढ़ें', 'Read Memoir')) ?></span>
             <span class="material-symbols-outlined text-[16px]">arrow_forward</span>
@@ -1347,7 +1347,7 @@ $homeSeminarActive = (int)($homeSeminar['is_active'] ?? 1) === 1;
     </blockquote>
     <div class="mt-4 flex items-center gap-3">
       <span class="w-8 h-0.5 bg-fresh-sprout"></span>
-      <span class="font-label-md text-label-md text-primary-fixed uppercase tracking-wider font-semibold"><span style="color: #fca5a5 !important; font-weight: bold;"><?= e(ps_text('प्रदीप सारंग', 'Pradeep Sarang')) ?></span> • बाराबंकी</span>
+      <span class="font-label-md text-label-md text-primary-fixed uppercase tracking-wider font-semibold"><span style="color: #fca5a5 !important; font-weight: bold;"><?= e(ps_text('डॉ. प्रदीप सारंग', 'Pradeep Sarang')) ?></span> • बाराबंकी</span>
       <span class="w-8 h-0.5 bg-fresh-sprout"></span>
     </div>
   </div>
@@ -1456,7 +1456,7 @@ $homeSeminarActive = (int)($homeSeminar['is_active'] ?? 1) === 1;
             <?= e(ps_text('संपर्क करें', 'Get in Touch')) ?>
           </h2>
           <p class="font-body-md text-body-md text-text-muted mt-3 leading-relaxed">
-            <?= e(ps_text('पर्यावरण, अवधी साहित्य या सामाजिक कार्य से जुड़े किसी भी विचार, आमंत्रण अथवा सहयोग हेतु प्रदीप सारंग से सीधे संपर्क स्थापित करें।', 'Connect directly for collaborations, environmental campaigns, literary meets or community initiatives.')) ?>
+            <?= e(ps_text('पर्यावरण, अवधी साहित्य या सामाजिक कार्य से जुड़े किसी भी विचार, आमंत्रण अथवा सहयोग हेतु डॉ. प्रदीप सारंग से सीधे संपर्क स्थापित करें।', 'Connect directly for collaborations, environmental campaigns, literary meets or community initiatives.')) ?>
           </p>
 
           <!-- Details List -->

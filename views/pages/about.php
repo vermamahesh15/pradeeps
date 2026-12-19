@@ -34,7 +34,7 @@ $email = trim($settings['email'] ?? 'contact@pradeepsarang.in');
             <?= e(ps_text('माटी का सरोकार, जनसेवा का संकल्प और अवधी की मिठास', 'Rooted in Service, Nature & Awadhi Heritage')) ?>
           </h1>
           <p class="font-body-lg text-body-lg text-text-muted mt-3 leading-relaxed">
-            <?= e(ps_text('प्रदीप सारंग — एक बहुआयामी सामाजिक कार्यकर्ता, ग्रीन गैंग के प्रणेता और संवेदनशील साहित्यकार का सम्पूर्ण जीवन परिचय।', 'Pradeep Sarang — Social worker, founder of Green Gang, and Awadhi litterateur.')) ?>
+            <?= e(ps_text('डॉ. प्रदीप सारंग — एक बहुआयामी सामाजिक कार्यकर्ता, ग्रीन गैंग के प्रणेता और संवेदनशील साहित्यकार का सम्पूर्ण जीवन परिचय।', 'Pradeep Sarang — Social worker, founder of Green Gang, and Awadhi litterateur.')) ?>
           </p>
         </div>
 
@@ -128,7 +128,7 @@ $email = trim($settings['email'] ?? 'contact@pradeepsarang.in');
                 <span class="material-symbols-outlined text-primary-container text-[24px]">workspace_premium</span>
                 <div>
                   <span class="font-title-md text-title-md font-bold block leading-tight"><?= e(ps_text('स्व-उद्घोष', 'Swayam Udghosh')) ?></span>
-                  <span class="font-label-sm text-[11px] text-text-muted"><?= e(ps_text('श्री प्रदीप सारंग का जीवन-संकल्प पत्र', 'Life Vow Poster by Pradeep Sarang')) ?></span>
+                  <span class="font-label-sm text-[11px] text-text-muted"><?= e(ps_text('डॉ. प्रदीप सारंग का जीवन-संकल्प पत्र', 'Life Vow Poster by Pradeep Sarang')) ?></span>
                 </div>
               </div>
               <button type="button" onclick="openSwayUdghoshModal()" class="px-3 py-1 rounded-full bg-soft-meadow hover:bg-primary-container hover:text-on-primary text-deep-forest font-label-sm text-xs transition-colors border border-border-warm font-semibold flex items-center gap-1 cursor-pointer">
@@ -169,7 +169,7 @@ $email = trim($settings['email'] ?? 'contact@pradeepsarang.in');
                   <span class="material-symbols-outlined text-[16px] text-secondary">badge</span>
                   <span><?= e(ps_text('पूरा नाम:', 'Full Name:')) ?></span>
                 </span>
-                <span class="text-on-surface font-semibold text-right flex-1"><?= e(ps_text('प्रदीप सारंग (Pradeep Sarang)', 'Pradeep Sarang')) ?></span>
+                <span class="text-on-surface font-semibold text-right flex-1"><?= e(ps_text('डॉ. प्रदीप सारंग (Pradeep Sarang)', 'Pradeep Sarang')) ?></span>
               </div>
               <div class="flex justify-between items-start py-2 border-b border-border-warm/60">
                 <span class="text-text-muted font-medium w-36 flex items-center gap-1.5">
@@ -232,7 +232,7 @@ $email = trim($settings['email'] ?? 'contact@pradeepsarang.in');
           <!-- Main Philosophy Intro Card -->
           <div class="bg-pure-white rounded-3xl p-6 sm:p-8 shadow-sm border border-border-warm">
             <p class="font-quote-editorial text-headline-sm md:text-title-lg text-deep-forest leading-relaxed font-bold mb-4">
-              <?= e(ps_text('समय ही जीवन है, ऐसा मानकर अपने जीवन का यानी समय का नियोजन कर रखा है। श्री प्रदीप सारंग ने तीन दायित्व मानकर, पाँच आयाम निर्धारित करके जीवन समर्पित किया हुआ है—', 'Believing time to be life itself, Shri Pradeep Sarang has planned his life across 3 obligations and 5 dimensions.')) ?>
+              <?= e(ps_text('समय ही जीवन है, ऐसा मानकर अपने जीवन का यानी समय का नियोजन कर रखा है। डॉ. प्रदीप सारंग ने तीन दायित्व मानकर, पाँच आयाम निर्धारित करके जीवन समर्पित किया हुआ है—', 'Believing time to be life itself, Shri Pradeep Sarang has planned his life across 3 obligations and 5 dimensions.')) ?>
             </p>
 
             <!-- 3 Responsibilities Section -->
@@ -426,7 +426,7 @@ $email = trim($settings['email'] ?? 'contact@pradeepsarang.in');
           <!-- Narrative Prose -->
           <div class="space-y-4 font-body-md text-body-md text-on-surface-variant leading-relaxed">
             <p>
-              <?= ps_text('बाराबंकी की उर्वर माटी और ग्रामीण परिवेश में जन्मे <strong class="font-semibold" style="color: #ef4444 !important;">प्रदीप सारंग</strong> ने अपने जीवन के चार दशक वंचितों के अधिकार, पर्यावरण संरक्षण, अवधी साहित्य और जन-जागरण को समर्पित कर दिए। 1987 में राष्ट्रीय सेवा योजना (NSS) और स्वामी विवेकानंद के विचारों से प्रेरित होकर शुरू हुई यह यात्रा आज एक सशक्त वटवृक्ष बन चुकी है।', 'Born in Barabanki, <strong class="font-semibold" style="color: #ef4444 !important;">Pradeep Sarang</strong> has dedicated four decades to social service, environmental protection, and Awadhi literature since his NSS days in 1987.') ?>
+              <?= ps_text('बाराबंकी की उर्वर माटी और ग्रामीण परिवेश में जन्मे <strong class="font-semibold" style="color: #ef4444 !important;">डॉ. प्रदीप सारंग</strong> ने अपने जीवन के चार दशक वंचितों के अधिकार, पर्यावरण संरक्षण, अवधी साहित्य और जन-जागरण को समर्पित कर दिए। 1987 में राष्ट्रीय सेवा योजना (NSS) और स्वामी विवेकानंद के विचारों से प्रेरित होकर शुरू हुई यह यात्रा आज एक सशक्त वटवृक्ष बन चुकी है।', 'Born in Barabanki, <strong class="font-semibold" style="color: #ef4444 !important;">Pradeep Sarang</strong> has dedicated four decades to social service, environmental protection, and Awadhi literature since his NSS days in 1987.') ?>
             </p>
             <p>
               <?= e(ps_text('ग्रामीण परिवेश के अभावों और संघर्षों को उन्होंने कभी अवरोध नहीं माना, अपितु उसे लोक-उत्थान का प्रेरक माध्यम बनाया। उनका मानना है कि वास्तविक समाज सेवा महलों की गोष्ठियों में नहीं, बल्कि खेतों की मेड़ों, परिंदों के सकोरों और ग्रामवासियों की चौपालों में प्रत्यक्ष पसीने के रूप में प्रकट होती है।', 'He transformed rural struggles into motivation. True social work happens not in luxury halls, but on farm edges and village chaupals.')) ?>
@@ -542,7 +542,7 @@ $email = trim($settings['email'] ?? 'contact@pradeepsarang.in');
           </h2>
         </div>
         <p class="font-body-sm text-body-sm text-text-muted max-w-md">
-          <?= e(ps_text('प्रदीप सारंग जी ने किसी एक परिधि में बंधने के बजाय जन-सरोकारों के विविध आयामों को छूकर स्थायी परिवर्तन का मार्ग प्रशस्त किया है।', 'Addressing multifaceted community challenges from environment to literacy.')) ?>
+          <?= e(ps_text('डॉ. प्रदीप सारंग जी ने किसी एक परिधि में बंधने के बजाय जन-सरोकारों के विविध आयामों को छूकर स्थायी परिवर्तन का मार्ग प्रशस्त किया है।', 'Addressing multifaceted community challenges from environment to literacy.')) ?>
         </p>
       </div>
 
@@ -990,7 +990,7 @@ $email = trim($settings['email'] ?? 'contact@pradeepsarang.in');
           <?= e(ps_text('जीवन के कुछ यादगार पल (Personal Moments)', 'Personal Moments & Life Journey')) ?>
         </h2>
         <p class="font-body-md text-body-md text-text-muted mt-2 leading-relaxed">
-          <?= e(ps_text('प्रदीप सारंग जी के सामाजिक संघर्ष, आत्मीय जन-सरोकारों, पर्यावरण साधना और ऐतिहासिक प्रसंगों का सचित्र संकलन।', 'A curated photographic chronicle capturing Pradeep Sarang\'s grassroots dedication, social milestones, and memorable moments.')) ?>
+          <?= e(ps_text('डॉ. प्रदीप सारंग जी के सामाजिक संघर्ष, आत्मीय जन-सरोकारों, पर्यावरण साधना और ऐतिहासिक प्रसंगों का सचित्र संकलन।', 'A curated photographic chronicle capturing Pradeep Sarang\'s grassroots dedication, social milestones, and memorable moments.')) ?>
         </p>
       </div>
 
@@ -1281,7 +1281,7 @@ $email = trim($settings['email'] ?? 'contact@pradeepsarang.in');
         "<?= e(ps_text('हारना सीखा नहीं है, जीत का मैं गीत हूँ। जुगनुओं का संग है, इंसानियत का मीत हूँ।', 'I have not learned to lose; I am a song of victory. With fireflies as companions, I am a friend of humanity.')) ?>"
       </blockquote>
       <div class="mt-6 flex flex-col items-center">
-        <span class="font-headline-sm text-headline-sm font-serif font-bold" style="color: #fca5a5 !important;"><?= e(ps_text('प्रदीप सारंग', 'Pradeep Sarang')) ?></span>
+        <span class="font-headline-sm text-headline-sm font-serif font-bold" style="color: #fca5a5 !important;"><?= e(ps_text('डॉ. प्रदीप सारंग', 'Pradeep Sarang')) ?></span>
         <span class="font-label-sm text-label-sm text-primary-fixed mt-1"><?= e(ps_text('पर्यावरणविद • जनक \'ग्रीन गैंग\' • बाराबंकी (उ.प्र.)', 'Environmentalist • Founder Green Gang • Barabanki (U.P.)')) ?></span>
       </div>
     </div>
@@ -1295,7 +1295,7 @@ $email = trim($settings['email'] ?? 'contact@pradeepsarang.in');
           <div class="lg:col-span-7">
             <span class="font-label-sm text-label-sm text-secondary tracking-wider font-bold uppercase"><?= e(ps_text('सीधा संवाद एवं सहयोग', 'Direct Outreach')) ?></span>
             <h3 class="font-headline-lg text-headline-md md:text-headline-lg text-deep-forest font-bold mt-1.5 mb-4">
-              <?= e(ps_text('प्रदीप सारंग जी से संवाद, पर्यावरण अभियान अथवा साहित्यिक विमर्श हेतु संपर्क करें', 'Connect for Environmental Drives or Awadhi Literature Dialogues')) ?>
+              <?= e(ps_text('डॉ. प्रदीप सारंग जी से संवाद, पर्यावरण अभियान अथवा साहित्यिक विमर्श हेतु संपर्क करें', 'Connect for Environmental Drives or Awadhi Literature Dialogues')) ?>
             </h3>
             <p class="font-body-md text-body-md text-on-surface-variant leading-relaxed mb-6">
               <?= e(ps_text('चाहे आपके क्षेत्र में ग्रीन गैंग की शाखा शुरू करनी हो, पौधारोपण हेतु मिट्टी के सकोरे व पौधे चाहिए हों, अथवा अवधी साहित्य शोध — सारंग जी का द्वार जनसेवा के लिए सदैव खुला है।', 'Whether starting a Green Gang wing, requesting bird water pots, or conducting Awadhi research — feel free to reach out.')) ?>
@@ -1354,12 +1354,12 @@ $email = trim($settings['email'] ?? 'contact@pradeepsarang.in');
 
     <div class="relative max-w-4xl max-h-[92vh] w-full flex flex-col items-center justify-center">
       <img src="<?= e(base_url('assets/images/sway_udghosh.jpg')) ?>" 
-           alt="<?= e(ps_text('स्व-उद्घोष - श्री प्रदीप सारंग', 'Swayam Udghosh Poster')) ?>" 
+           alt="<?= e(ps_text('स्व-उद्घोष - डॉ. प्रदीप सारंग', 'Swayam Udghosh Poster')) ?>"
            class="max-w-full max-h-[82vh] object-contain rounded-2xl shadow-2xl border border-white/20">
       
       <div class="mt-3 text-center text-pure-white">
         <span class="font-headline-sm text-base sm:text-lg font-bold block"><?= e(ps_text('स्व-उद्घोष • अभिरुचि एवं पसंदगी अनुरूप जीवन का नियोजन', 'Swayam Udghosh - Life Planning')) ?></span>
-        <span class="font-label-sm text-xs text-white/70 block mt-0.5"><?= e(ps_text('श्री प्रदीप सारंग (द्वारा— आँखें फाउंडेशन एवं ग्रीन गैंग)', 'Shri Pradeep Sarang')) ?></span>
+        <span class="font-label-sm text-xs text-white/70 block mt-0.5"><?= e(ps_text('डॉ. प्रदीप सारंग (द्वारा— आँखें फाउंडेशन एवं ग्रीन गैंग)', 'Shri Pradeep Sarang')) ?></span>
       </div>
     </div>
   </div>

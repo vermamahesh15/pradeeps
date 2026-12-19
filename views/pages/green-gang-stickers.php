@@ -35,7 +35,7 @@ $email = trim($settings['email'] ?? 'contact@pradeepsarang.in');
           <?= e(ps_text('ग्रीन गैंग: आधिकारिक डिजिटल स्टिकर्स व स्लोगन पोस्टर दीर्घा', 'Green Gang: Official Digital Stickers & Slogan Posters Gallery')) ?>
         </h1>
         <p class="font-body-lg text-body-lg text-text-muted mt-3 max-w-3xl leading-relaxed">
-          <?= e(ps_text('नियम 31 के अंतर्गत संस्थापक प्रदीप सारंग जी द्वारा जारी - सभी समन्वयक एवं पर्यावरण सैनिक इन डिजिटल स्टिकर्स व पोस्टरों को यहाँ से डाउनलोड करके अपने व्हाट्सएप ग्रुप व सोशल मीडिया पर व्यापक प्रचार हेतु साझा कर सकते हैं।', 'Official downloadable media released under Rule 31 for coordinators and environmental volunteers to share across WhatsApp groups and social networks.')) ?>
+          <?= e(ps_text('नियम 31 के अंतर्गत संस्थापक डॉ. प्रदीप सारंग जी द्वारा जारी - सभी समन्वयक एवं पर्यावरण सैनिक इन डिजिटल स्टिकर्स व पोस्टरों को यहाँ से डाउनलोड करके अपने व्हाट्सएप ग्रुप व सोशल मीडिया पर व्यापक प्रचार हेतु साझा कर सकते हैं।', 'Official downloadable media released under Rule 31 for coordinators and environmental volunteers to share across WhatsApp groups and social networks.')) ?>
         </p>
 
         <!-- Quick Jump Buttons & Live Search -->

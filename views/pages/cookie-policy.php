@@ -4,7 +4,7 @@ declare(strict_types=1);
 $phone = !empty($contact['phone']) ? $contact['phone'] : '+91 9919007190';
 $email = !empty($contact['email']) ? $contact['email'] : 'contact@pradeepsarang.in';
 $privacyEmail = 'privacy@pradeepsarang.in';
-$siteName = ps_text('प्रदीप सारंग', 'Pradeep Sarang');
+$siteName = ps_text('डॉ. प्रदीप सारंग', 'Pradeep Sarang');
 $siteUrl = base_url('/');
 $lastUpdated = '06 सितंबर 2026';
 ?>

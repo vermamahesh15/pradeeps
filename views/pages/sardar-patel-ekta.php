@@ -174,7 +174,7 @@ $trustees = [
     ],
     [
         'id' => 2,
-        'name' => 'प्रदीप सारंग',
+        'name' => 'डॉ. प्रदीप सारंग',
         'designation' => 'संस्थापक ट्रस्टी / संस्थापक सचिव',
         'role' => 'Founder Trustee & General Secretary',
         'icon' => 'person_pin',
@@ -392,7 +392,7 @@ $trustees = [
               </p>
               <div class="flex items-center justify-between flex-wrap gap-2 text-xs text-stone-600 border-t border-stone-100 pt-2 mt-2">
                 <span class="font-bold text-amber-900">सरदार पटेल समाजोत्थान ट्रस्ट</span>
-                <span class="text-stone-500 font-medium">— <span style="color: #ef4444 !important; font-weight: bold;">प्रदीप सारंग</span> (सचिव)</span>
+                <span class="text-stone-500 font-medium">— <span style="color: #ef4444 !important; font-weight: bold;">डॉ. प्रदीप सारंग</span> (सचिव)</span>
               </div>
             </div>
           </div>
@@ -629,7 +629,7 @@ $trustees = [
           </div>
           <div>
             <h4 class="font-serif text-lg font-bold leading-tight" style="color: #ef4444 !important;">
-              प्रदीप सारंग
+              डॉ. प्रदीप सारंग
             </h4>
             <p class="text-xs sm:text-sm text-stone-600 font-medium mt-0.5">
               संस्थापक ट्रस्टी / सचिव — सरदार पटेल समाजोत्थान ट्रस्ट
@@ -1210,7 +1210,7 @@ $trustees = [
             <span class="material-symbols-outlined text-stone-400 group-open:rotate-180 transition-transform">expand_more</span>
           </summary>
           <div class="text-sm text-stone-700 mt-3 pt-3 border-t border-stone-100 leading-relaxed">
-            आप वेबसाइट के माध्यम से स्वयंसेवक पंजीकरण भर सकते हैं या संस्थापक सचिव प्रदीप सारंग जी से <strong><?= e($phone) ?></strong> अथवा <strong><?= e($email) ?></strong> पर संपर्क कर सकते हैं।
+            आप वेबसाइट के माध्यम से स्वयंसेवक पंजीकरण भर सकते हैं या संस्थापक सचिव डॉ. प्रदीप सारंग जी से <strong><?= e($phone) ?></strong> अथवा <strong><?= e($email) ?></strong> पर संपर्क कर सकते हैं।
           </div>
         </details>
       </div>
@@ -1290,7 +1290,7 @@ function copyObjectiveText(id) {
   const target = objectives.find(o => o.id === id);
   if (!target) return;
 
-  const textToCopy = `उद्देश्य ${target.id}: ${target.title}\n\n${target.desc}\n\n— सरदार पटेल समाजोत्थान ट्रस्ट (प्रदीप सारंग, सचिव)`;
+  const textToCopy = `उद्देश्य ${target.id}: ${target.title}\n\n${target.desc}\n\n— सरदार पटेल समाजोत्थान ट्रस्ट (डॉ. प्रदीप सारंग, सचिव)`;
   navigator.clipboard.writeText(textToCopy).then(() => {
     showToastNotification('उद्देश्य ' + id + ' कॉपी कर लिया गया!');
   }).catch(() => {
@@ -1304,7 +1304,7 @@ function copyAllObjectives() {
   objectives.forEach(o => {
     fullText += `${o.id}- ${o.desc}\n\n`;
   });
-  fullText += "(प्रदीप सारंग, सचिव- सरदार पटेल समाजोत्थान ट्रस्ट)\nhttps://pradeepsarang.in/campaigns/sardar-patel-ekta";
+  fullText += "(डॉ. प्रदीप सारंग, सचिव- सरदार पटेल समाजोत्थान ट्रस्ट)\nhttps://pradeepsarang.in/campaigns/sardar-patel-ekta";
 
   navigator.clipboard.writeText(fullText).then(() => {
     showToastNotification('समस्त 12 उद्देश्य क्लिपबोर्ड पर कॉपी हो गए!');
@@ -1350,7 +1350,7 @@ function copyPledgeText() {
 
 जय हिंद, जय पटेल
 
-सरदार पटेल समाजोत्थान ट्रस्ट (प्रदीप सारंग, सचिव)
+सरदार पटेल समाजोत्थान ट्रस्ट (डॉ. प्रदीप सारंग, सचिव)
 https://pradeepsarang.in/campaigns/sardar-patel-ekta`;
 
   navigator.clipboard.writeText(pledgeText).then(() => {

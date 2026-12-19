@@ -5,7 +5,7 @@ $phone = !empty($contact['phone']) ? $contact['phone'] : '+91 9919007190';
 $email = !empty($contact['email']) ? $contact['email'] : 'contact@pradeepsarang.in';
 $copyrightEmail = 'copyright@pradeepsarang.in';
 $address = !empty($contact['address']) ? $contact['address'] : ps_text('ग्राम कमरावां, जिला बाराबंकी, उत्तर प्रदेश, भारत', 'Kamrawan, Barabanki, Uttar Pradesh, India');
-$siteName = ps_text('प्रदीप सारंग', 'Pradeep Sarang');
+$siteName = ps_text('डॉ. प्रदीप सारंग', 'Pradeep Sarang');
 $siteUrl = base_url('/');
 $lastUpdated = '06 सितंबर 2026';
 ?>
@@ -163,7 +163,7 @@ $lastUpdated = '06 सितंबर 2026';
             <span><?= e(ps_text('संपादकीय नियंत्रण (Editorial Control)', 'Editorial Control')) ?></span>
           </h2>
           <p>
-            आलेख सबमिट करने से स्वतः प्रकाशन की गारंटी नहीं मिलती। मुख्य प्रशासक (प्रदीप सारंग) को सामग्री की समीक्षा, अस्वीकृति या अनुमोदन का पूर्ण अधिकार है।
+            आलेख सबमिट करने से स्वतः प्रकाशन की गारंटी नहीं मिलती। मुख्य प्रशासक (डॉ. प्रदीप सारंग) को सामग्री की समीक्षा, अस्वीकृति या अनुमोदन का पूर्ण अधिकार है।
           </p>
         </article>
 

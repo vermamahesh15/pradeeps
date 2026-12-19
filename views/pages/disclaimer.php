@@ -4,7 +4,7 @@ declare(strict_types=1);
 $phone = !empty($contact['phone']) ? $contact['phone'] : '+91 9919007190';
 $email = !empty($contact['email']) ? $contact['email'] : 'contact@pradeepsarang.in';
 $copyrightEmail = 'copyright@pradeepsarang.in';
-$siteName = ps_text('प्रदीप सारंग', 'Pradeep Sarang');
+$siteName = ps_text('डॉ. प्रदीप सारंग', 'Pradeep Sarang');
 $siteUrl = base_url('/');
 $lastUpdated = '06 सितंबर 2026';
 ?>
@@ -99,7 +99,7 @@ $lastUpdated = '06 सितंबर 2026';
             <span><?= e(ps_text('बहु-लेखक सामग्री एवं विचार (Multi-Author Content)', 'Multi-Author Content')) ?></span>
           </h2>
           <p>
-            <?= e(ps_text('हमारी वेबसाइट पर मूल लेखक (प्रदीप सारंग), अतिथि लेखक, पंजीकृत लेखक और विषय विशेषज्ञों द्वारा तैयार आलेख प्रकाशित किए जाते हैं। किसी भी आलेख में व्यक्त विचार मुख्य रूप से उस आलेख के संबंधित लेखक के व्यक्तिगत विचार हैं।', 'Articles may be written by the website owner, guest authors, or registered contributors. Views expressed belong to the respective author and do not necessarily represent site endorsement.')) ?>
+            <?= e(ps_text('हमारी वेबसाइट पर मूल लेखक (डॉ. प्रदीप सारंग), अतिथि लेखक, पंजीकृत लेखक और विषय विशेषज्ञों द्वारा तैयार आलेख प्रकाशित किए जाते हैं। किसी भी आलेख में व्यक्त विचार मुख्य रूप से उस आलेख के संबंधित लेखक के व्यक्तिगत विचार हैं।', 'Articles may be written by the website owner, guest authors, or registered contributors. Views expressed belong to the respective author and do not necessarily represent site endorsement.')) ?>
           </p>
         </article>
 

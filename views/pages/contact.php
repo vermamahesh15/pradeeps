@@ -45,7 +45,7 @@ $contactAddress = $settings['address'] ?? 'ग्राम कमरावां
             <?= ps_text('"हारना सीखा नहीं है, जीत का मैं गीत हूँ।<br/>जुगनुओं का संग है, इंसानियत का मीत हूँ।"', '"I have not learned to lose; I am a song of victory.<br/>Accompanied by fireflies, I am a friend to humanity."') ?>
           </p>
           <div class="flex items-center justify-between pt-2 border-t border-border-warm font-label-md text-label-md">
-            <span class="font-semibold">— <span style="color: #ef4444 !important;"><?= e(ps_text('प्रदीप सारंग', 'Pradeep Sarang')) ?></span></span>
+            <span class="font-semibold">— <span style="color: #ef4444 !important;"><?= e(ps_text('डॉ. प्रदीप सारंग', 'Pradeep Sarang')) ?></span></span>
             <span class="text-text-muted text-label-sm"><?= e(ps_text('ग्राम कमरावां, जिला बाराबंकी, उत्तर प्रदेश, भारत', 'Gram Kamrawan, District Barabanki, Uttar Pradesh, India')) ?></span>
           </div>
         </div>
@@ -342,7 +342,7 @@ $contactAddress = $settings['address'] ?? 'ग्राम कमरावां
               <div>
                 <div class="font-title-md text-title-md text-deep-forest font-semibold"><?= e(ps_text('संदेश प्राप्ति एवं पंजीकरण', 'Message Received & Registered')) ?></div>
                 <p class="font-body-sm text-body-sm text-text-muted mt-0.5">
-                  <?= e(ps_text('आपका संदेश सीधे प्रदीप सारंग जी के बाराबंकी समन्वय दल के केंद्रीय पटल पर दर्ज होता है।', 'Your message is registered directly at the Barabanki coordination desk.')) ?>
+                  <?= e(ps_text('आपका संदेश सीधे डॉ. प्रदीप सारंग जी के बाराबंकी समन्वय दल के केंद्रीय पटल पर दर्ज होता है।', 'Your message is registered directly at the Barabanki coordination desk.')) ?>
                 </p>
               </div>
             </div>
@@ -375,7 +375,7 @@ $contactAddress = $settings['address'] ?? 'ग्राम कमरावां
         </div>
         <!-- Documentary Photo Vignette -->
         <div class="bg-pure-white rounded-2xl overflow-hidden border border-border-warm shadow-sm">
-          <img src="https://lh3.googleusercontent.com/aida-public/AB6AXuD5yEVBa9xPh0ZhvNwEIN6MFAA461yPM0C5P0168tLZRuQXxFDN71kQMx04vTPD77ud8LcHlTFU5xdOCG-jHHY2AqMBZvmNXNVOXffienT-oK6c9oGoz-H98k5JxO7-xYs3iS-cpSvJ6oGgplnRI3LlMs8XzfgTnona1tEzA1ujnEIpBv5nT6CH498HxfkZfIOvLu-tpCdzecqGlbYGXtY3RBl0WhQO01YBJzmfwjOcrTtgnRK6X29l" alt="<?= e(ps_text('प्रदीप सारंग ग्रामीण चौपाल में संवाद करते हुए', 'Pradeep Sarang interacting during village chaupal')) ?>" class="w-full h-52 object-cover">
+          <img src="https://lh3.googleusercontent.com/aida-public/AB6AXuD5yEVBa9xPh0ZhvNwEIN6MFAA461yPM0C5P0168tLZRuQXxFDN71kQMx04vTPD77ud8LcHlTFU5xdOCG-jHHY2AqMBZvmNXNVOXffienT-oK6c9oGoz-H98k5JxO7-xYs3iS-cpSvJ6oGgplnRI3LlMs8XzfgTnona1tEzA1ujnEIpBv5nT6CH498HxfkZfIOvLu-tpCdzecqGlbYGXtY3RBl0WhQO01YBJzmfwjOcrTtgnRK6X29l" alt="<?= e(ps_text('डॉ. प्रदीप सारंग ग्रामीण चौपाल में संवाद करते हुए', 'Pradeep Sarang interacting during village chaupal')) ?>" class="w-full h-52 object-cover">
           <div class="p-5 bg-cream-canvas border-t border-border-warm">
             <div class="flex items-center gap-2 text-deep-forest font-semibold text-body-sm mb-1">
               <span class="material-symbols-outlined text-[18px] text-primary-container">groups</span>

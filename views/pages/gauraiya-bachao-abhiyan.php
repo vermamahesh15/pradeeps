@@ -4,7 +4,7 @@ declare(strict_types=1);
 $title = ps_text('गौरैया बचाओ अभियान (परिंदा संरक्षण) — "छत पर और आँगन में आओ सहेजें गौरैया"', 'Save Sparrows Campaign (Bird Conservation) — Protect Sparrows in Courtyards & Rooftops');
 $image = ps_resolve_img('uploads/campaigns/gauriya.webp', 'uploads/campaigns/gauriya.webp');
 $pageUrl = base_url('/campaigns/gauraiya-bachao-abhiyan');
-$waShareText = rawurlencode("गौरैया बचाओ अभियान (परिंदा संरक्षण) — \"छत पर और आँगन में आओ सहेजें गौरैया\" रखें दाना और पानी।\n\nसमस्या: भीषण गर्मी में पानी और भोजन के अभाव में बेजुबान पक्षियों की असमय मृत्यु एवं विलुप्त होती गौरैया का संकट।\nपहल: प्रदीप सारंग द्वारा हरित स्वयं सेवकों की टीम बनाकर 10,000+ मिट्टी के जल-सकोरों का जनसहयोग से निःशुल्क वितरण एवं घर की छतों पर नियमित दाना-पानी व्यवस्था।\nपरिणाम: हजारों परिंदों को मिला जीवन।\n\nविस्तृत विवरण देखें:\n" . $pageUrl);
+$waShareText = rawurlencode("गौरैया बचाओ अभियान (परिंदा संरक्षण) — \"छत पर और आँगन में आओ सहेजें गौरैया\" रखें दाना और पानी।\n\nसमस्या: भीषण गर्मी में पानी और भोजन के अभाव में बेजुबान पक्षियों की असमय मृत्यु एवं विलुप्त होती गौरैया का संकट।\nपहल: डॉ. प्रदीप सारंग द्वारा हरित स्वयं सेवकों की टीम बनाकर 10,000+ मिट्टी के जल-सकोरों का जनसहयोग से निःशुल्क वितरण एवं घर की छतों पर नियमित दाना-पानी व्यवस्था।\nपरिणाम: हजारों परिंदों को मिला जीवन।\n\nविस्तृत विवरण देखें:\n" . $pageUrl);
 ?>
 
 <div class="flex flex-col w-full">
@@ -30,7 +30,7 @@ $waShareText = rawurlencode("गौरैया बचाओ अभियान 
       <div class="lg:col-span-7 flex flex-col">
         <div class="inline-flex items-center gap-2 bg-primary-fixed/40 text-deep-forest px-4 py-1.5 rounded-full font-label-sm text-label-sm mb-4 border border-border-warm font-semibold w-fit">
           <span class="material-symbols-outlined text-[16px] text-secondary" style="font-variation-settings: 'FILL' 1;">nest_cam_iq_outdoor</span>
-          <span><?= e(ps_text('जीव-दया व गौरैया संरक्षण • प्रदीप सारंग की जन-पहल', 'Bird Compassion & Sparrow Protection • Pradeep Sarang Initiative')) ?></span>
+          <span><?= e(ps_text('जीव-दया व गौरैया संरक्षण • डॉ. प्रदीप सारंग की जन-पहल', 'Bird Compassion & Sparrow Protection • Pradeep Sarang Initiative')) ?></span>
         </div>
 
         <h1 class="font-display-hero text-headline-lg sm:text-display-hero text-deep-forest mb-4 leading-tight tracking-tight font-bold">
@@ -77,7 +77,7 @@ $waShareText = rawurlencode("गौरैया बचाओ अभियान 
               <span class="material-symbols-outlined text-[18px]">eco</span>
             </div>
             <div class="flex flex-col">
-              <span class="font-title-md text-title-md font-bold" style="color: #ef4444 !important;"><?= e(ps_text('प्रदीप सारंग', 'Pradeep Sarang')) ?></span>
+              <span class="font-title-md text-title-md font-bold" style="color: #ef4444 !important;"><?= e(ps_text('डॉ. प्रदीप सारंग', 'Pradeep Sarang')) ?></span>
               <span class="font-label-sm text-label-sm text-text-muted"><?= e(ps_text('प्रणेता — गौरैया संरक्षण एवं जल-सकोरा अभियान', 'Founder — Save Sparrows & Water Bowls Movement')) ?></span>
             </div>
           </div>
@@ -169,7 +169,7 @@ $waShareText = rawurlencode("गौरैया बचाओ अभियान 
             <?= e(ps_text('10,000+ सकोरे व दाना-पानी संकल्प', '10,000+ Water Bowls & Daily Feeding')) ?>
           </h3>
           <p class="font-body-md text-body-md text-text-muted leading-relaxed">
-            <?= e(ps_text('प्रदीप सारंग द्वारा हरित स्वयं सेवकों की टीम बनाकर 10,000+ मिट्टी के जल-सकोरों का जनसहयोग से निःशुल्क वितरण एवं घर की छतों पर सुबह शाम थालियों की बची हुई झूठन को नालियों में न फेंककर, छत पर रखना यानी नियमित दाना-पानी व्यवस्था।', 'Pradeep Sarang formed a dedicated Green Volunteer Team to distribute 10,000+ clay water bowls free of cost, encouraging households to place leftover food and grains on rooftops instead of wasting them.')) ?>
+            <?= e(ps_text('डॉ. प्रदीप सारंग द्वारा हरित स्वयं सेवकों की टीम बनाकर 10,000+ मिट्टी के जल-सकोरों का जनसहयोग से निःशुल्क वितरण एवं घर की छतों पर सुबह शाम थालियों की बची हुई झूठन को नालियों में न फेंककर, छत पर रखना यानी नियमित दाना-पानी व्यवस्था।', 'Pradeep Sarang formed a dedicated Green Volunteer Team to distribute 10,000+ clay water bowls free of cost, encouraging households to place leftover food and grains on rooftops instead of wasting them.')) ?>
           </p>
         </div>
         <div class="mt-6 pt-4 border-t border-surface-container flex items-center gap-2 text-secondary font-label-sm text-xs font-bold">

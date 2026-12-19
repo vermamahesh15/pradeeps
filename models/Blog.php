@@ -41,9 +41,9 @@ class Blog extends BaseModel
 
         $items = $stmt->fetchAll();
         foreach ($items as &$item) {
-            $authorName = !empty($item['author']) ? $item['author'] : (!empty($item['author_name']) ? $item['author_name'] : 'प्रदीप सारंग');
+            $authorName = !empty($item['author']) ? $item['author'] : (!empty($item['author_name']) ? $item['author_name'] : 'डॉ. प्रदीप सारंग');
             if ($authorName === 'Super Admin' || (isset($item['author_id']) && (int)$item['author_id'] === 1)) {
-                $authorName = 'प्रदीप सारंग';
+                $authorName = 'डॉ. प्रदीप सारंग';
             }
             $item['author'] = $authorName;
             $item['author_name'] = $authorName;
@@ -88,7 +88,7 @@ class Blog extends BaseModel
 
         $items = $stmt->fetchAll();
         foreach ($items as &$item) {
-            $authorName = !empty($item['author']) ? $item['author'] : (!empty($item['author_name']) ? $item['author_name'] : 'प्रदीप सारंग');
+            $authorName = !empty($item['author']) ? $item['author'] : (!empty($item['author_name']) ? $item['author_name'] : 'डॉ. प्रदीप सारंग');
             $item['author'] = $authorName;
             $item['author_name'] = $authorName;
         }
@@ -167,7 +167,7 @@ class Blog extends BaseModel
         $stmt->execute([':slug' => $slug]);
         $result = $stmt->fetch();
         if ($result) {
-            $authorName = !empty($result['author']) ? $result['author'] : (!empty($result['author_name']) ? $result['author_name'] : 'प्रदीप सारंग');
+            $authorName = !empty($result['author']) ? $result['author'] : (!empty($result['author_name']) ? $result['author_name'] : 'डॉ. प्रदीप सारंग');
             $result['author'] = $authorName;
             $result['author_name'] = $authorName;
         }
@@ -190,7 +190,7 @@ class Blog extends BaseModel
                 $stmt->execute([':id' => $id]);
                 $result = $stmt->fetch();
                 if ($result) {
-                    $authorName = !empty($result['author']) ? $result['author'] : (!empty($result['author_name']) ? $result['author_name'] : 'प्रदीप सारंग');
+                    $authorName = !empty($result['author']) ? $result['author'] : (!empty($result['author_name']) ? $result['author_name'] : 'डॉ. प्रदीप सारंग');
                     $result['author'] = $authorName;
                     $result['author_name'] = $authorName;
                     return $result;
@@ -201,7 +201,7 @@ class Blog extends BaseModel
         $demo = $this->allFromDemo('blogs');
         foreach ($demo as $item) {
             if ((string)($item['id'] ?? '') === (string)$id || ($item['slug'] ?? '') === (string)$id) {
-                $authorName = !empty($item['author']) ? $item['author'] : (!empty($item['author_name']) ? $item['author_name'] : 'प्रदीप सारंग');
+                $authorName = !empty($item['author']) ? $item['author'] : (!empty($item['author_name']) ? $item['author_name'] : 'डॉ. प्रदीप सारंग');
                 $item['author'] = $authorName;
                 $item['author_name'] = $authorName;
                 return $item;
@@ -214,9 +214,9 @@ class Blog extends BaseModel
     public function create(array $data): int
     {
         if (!$this->db) return 0;
-        $authorName = !empty($data['author']) ? $data['author'] : (!empty($data['author_name']) ? $data['author_name'] : ($_SESSION['user_name'] ?? 'प्रदीप सारंग'));
+        $authorName = !empty($data['author']) ? $data['author'] : (!empty($data['author_name']) ? $data['author_name'] : ($_SESSION['user_name'] ?? 'डॉ. प्रदीप सारंग'));
         if ($authorName === 'Super Admin' || ($_SESSION['user_role'] ?? '') === 'super_admin' || (isset($data['author_id']) && (int)$data['author_id'] === 1)) {
-            $authorName = 'प्रदीप सारंग';
+            $authorName = 'डॉ. प्रदीप सारंग';
         }
         
         $params = [
@@ -287,9 +287,9 @@ class Blog extends BaseModel
     public function update($id, array $data): bool
     {
         if (!$this->db) return false;
-        $authorName = !empty($data['author']) ? $data['author'] : (!empty($data['author_name']) ? $data['author_name'] : ($_SESSION['user_name'] ?? 'प्रदीप सारंग'));
+        $authorName = !empty($data['author']) ? $data['author'] : (!empty($data['author_name']) ? $data['author_name'] : ($_SESSION['user_name'] ?? 'डॉ. प्रदीप सारंग'));
         if ($authorName === 'Super Admin' || ($_SESSION['user_role'] ?? '') === 'super_admin' || (isset($data['author_id']) && (int)$data['author_id'] === 1)) {
-            $authorName = 'प्रदीप सारंग';
+            $authorName = 'डॉ. प्रदीप सारंग';
         }
         $whereSql = is_numeric($id) ? 'WHERE id = :id' : 'WHERE slug = :id';
         $stmt = $this->db->prepare('UPDATE blogs SET category_id = :category_id, author_id = :author_id, title = :title, en_title = :en_title, slug = :slug, excerpt = :excerpt, content = :content, is_doha_book = :is_doha_book, banner_image = :banner_image, author = :author, updated_by = :updated_by, status = :status, featured_image = :featured_image, seo_title = :seo_title, meta_description = :meta_description, meta_keywords = :meta_keywords, canonical_url = :canonical_url, og_image = :og_image, published_at = :published_at ' . $whereSql);
@@ -411,7 +411,7 @@ class Blog extends BaseModel
             if ($rawTitle) $keywords[] = $rawTitle;
             if ($catName) $keywords[] = $catName;
             if (!empty($blogData['author'])) $keywords[] = $blogData['author'];
-            $keywords[] = 'प्रदीप सारंग';
+            $keywords[] = 'डॉ. प्रदीप सारंग';
             $keywords[] = 'अवधी साहित्य';
             $keywords[] = 'Pradeep Sarang';
             $keywords[] = 'आलेख व विचार';

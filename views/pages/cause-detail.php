@@ -36,7 +36,7 @@ $isVinoba = preg_match('/vinoba|bhave|bhoodan|sarvodaya|विनोबा|भ�
       <div class="lg:col-span-7 flex flex-col">
         <div class="inline-flex items-center gap-2 bg-primary-fixed/40 text-deep-forest px-3.5 py-1 rounded-full font-label-sm text-label-sm mb-space-sm border border-border-warm font-semibold w-fit">
           <span class="material-symbols-outlined text-[15px] text-primary-container" style="font-variation-settings: 'FILL' 1;">eco</span>
-          <span><?= e($isVinoba ? ps_text('भूदान, सर्वोदय व ग्राम-स्वराज • संत विनोबा भावे प्रेरणा', 'Bhoodan, Sarvodaya & Gram-Swaraj • Sant Vinoba Bhave') : (!empty($item['category_name']) ? ($item['category_name'] . ' • ' . ps_text('प्रदीप सारंग की पहल', 'Pradeep Sarang Initiative')) : ps_text('जन-सरोकार व पर्यावरण संरक्षण • प्रदीप सारंग की पहल', 'Environmental & Social Initiative • Pradeep Sarang'))) ?></span>
+          <span><?= e($isVinoba ? ps_text('भूदान, सर्वोदय व ग्राम-स्वराज • संत विनोबा भावे प्रेरणा', 'Bhoodan, Sarvodaya & Gram-Swaraj • Sant Vinoba Bhave') : (!empty($item['category_name']) ? ($item['category_name'] . ' • ' . ps_text('डॉ. प्रदीप सारंग की पहल', 'Pradeep Sarang Initiative')) : ps_text('जन-सरोकार व पर्यावरण संरक्षण • डॉ. प्रदीप सारंग की पहल', 'Environmental & Social Initiative • Pradeep Sarang'))) ?></span>
         </div>
         <h1 class="font-display-hero text-headline-lg md:text-display-hero text-deep-forest mb-5 leading-tight tracking-tight font-bold">
           <?= e($title) ?>
@@ -60,7 +60,7 @@ $isVinoba = preg_match('/vinoba|bhave|bhoodan|sarvodaya|विनोबा|भ�
               <span class="material-symbols-outlined text-[17px]"><?= $isVinoba ? 'handshake' : 'eco' ?></span>
             </div>
             <div class="flex flex-col">
-              <span class="font-title-md text-title-md font-semibold leading-none" style="color: #ef4444 !important;"><?= e(ps_text('प्रदीप सारंग', 'Pradeep Sarang')) ?></span>
+              <span class="font-title-md text-title-md font-semibold leading-none" style="color: #ef4444 !important;"><?= e(ps_text('डॉ. प्रदीप सारंग', 'Pradeep Sarang')) ?></span>
               <span class="font-label-sm text-label-sm text-text-muted mt-0.5">
                 <?= $isVinoba ? e(ps_text('सर्वोदय व भूदान चेतना समर्थक, पर्यावरणविद्', 'Sarvodaya & Bhoodan Advocate, Environmentalist')) : e(ps_text('संस्थापक, परिंदा व हरियाली अभियान', 'Founder, Parinda & Hariyali Campaign')) ?>
               </span>

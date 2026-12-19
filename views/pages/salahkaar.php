@@ -37,7 +37,7 @@ $whatsappUrl = "https://api.whatsapp.com/send?phone=" . urlencode($phoneClean) .
 
                     <p class="font-body-lg text-lg text-on-surface-variant mb-8 leading-relaxed">
                         <?= e(ps_text(
-                            'प्रदीप सारंग कोई व्यावसायिक ज्योतिषी या कर्मकांडी नहीं हैं; वे एक संवेदनशील सामाजिक चिंतक, अवधी साहित्यकार एवं चार दशकों के अनुभवी जनसेवक हैं। आपकी समस्याओं का गंभीर, निष्पक्ष, वैज्ञानिक व व्यावहारिक अध्ययन कर उचित दिशा प्रदान करना ही उनका ध्येय है।',
+                            'डॉ. प्रदीप सारंग कोई व्यावसायिक ज्योतिषी या कर्मकांडी नहीं हैं; वे एक संवेदनशील सामाजिक चिंतक, अवधी साहित्यकार एवं चार दशकों के अनुभवी जनसेवक हैं। आपकी समस्याओं का गंभीर, निष्पक्ष, वैज्ञानिक व व्यावहारिक अध्ययन कर उचित दिशा प्रदान करना ही उनका ध्येय है।',
                             'Pradeep Sarang is not a commercial astrologer or ritualist. He is a compassionate social thinker, Awadhi literary voice, and public servant with over 40 years of wisdom. His mission is to listen with patience and offer practical, rational life direction.'
                         )) ?>
                     </p>
@@ -83,10 +83,10 @@ $whatsappUrl = "https://api.whatsapp.com/send?phone=" . urlencode($phoneClean) .
                 <div class="lg:col-span-5 relative">
                     <div class="relative rounded-2xl overflow-hidden bg-pure-white shadow-xl border border-border-warm p-3.5">
                         <div class="relative w-full h-[400px] sm:h-[440px] rounded-xl overflow-hidden bg-gradient-to-b from-[#1b8da0]/15 to-[#0e6070]/10 flex items-center justify-center">
-                            <?= ps_responsive_img('uploads/slider_final_1.webp', ps_text('प्रदीप सारंग - सामाजिक कार्यकर्ता व साहित्यकार', 'Pradeep Sarang - Social Worker & Scholar'), 'w-full h-full object-contain', '(max-width: 1024px) 100vw, 40vw', 'eager') ?>
+                            <?= ps_responsive_img('uploads/slider_final_1.webp', ps_text('डॉ. प्रदीप सारंग - सामाजिक कार्यकर्ता व साहित्यकार', 'Pradeep Sarang - Social Worker & Scholar'), 'w-full h-full object-contain', '(max-width: 1024px) 100vw, 40vw', 'eager') ?>
                         </div>
                         <div class="pt-4 pb-1 px-2 flex flex-col items-center text-center">
-                            <h2 class="font-headline-sm text-headline-sm font-bold text-deep-forest mb-1"><?= e(ps_text('प्रदीप सारंग', 'Pradeep Sarang')) ?></h2>
+                            <h2 class="font-headline-sm text-headline-sm font-bold text-deep-forest mb-1"><?= e(ps_text('डॉ. प्रदीप सारंग', 'Pradeep Sarang')) ?></h2>
                             <p class="font-body-sm text-sm text-[#475467]"><?= e(ps_text('सामाजिक कार्यकर्ता • आयुर्वेद रत्न (1997) • अवधी साहित्यकार', 'Social Leader • Ayurveda Ratna (1997) • Awadhi Scholar')) ?></p>
                             <div class="mt-3 pt-3 border-t border-border-warm flex items-center justify-between font-label-sm text-xs text-text-muted w-full">
                                 <span>📍 <?= e(ps_text('बाराबंकी, अवध, उत्तर प्रदेश', 'Barabanki, Awadh, Uttar Pradesh')) ?></span>
@@ -260,7 +260,7 @@ $whatsappUrl = "https://api.whatsapp.com/send?phone=" . urlencode($phoneClean) .
                     <?= e(ps_text('परामर्श कैसे प्राप्त करें? ४ सरल व गोपनीय चरण', 'How to Seek Guidance? 4 Simple & Confidential Steps')) ?>
                 </h2>
                 <p class="font-body-md text-base text-on-surface-variant">
-                    <?= e(ps_text('आपकी गोपनीयता हमारी सर्वोच्च मर्यादा है। किसी मध्यस्थ के बिना सीधा संवाद प्रदीप सारंग जी से ही होता है।', 'Your privacy is our utmost priority. You connect directly with Pradeep Sarang without third-party involvement.')) ?>
+                    <?= e(ps_text('आपकी गोपनीयता हमारी सर्वोच्च मर्यादा है। किसी मध्यस्थ के बिना सीधा संवाद डॉ. प्रदीप सारंग जी से ही होता है।', 'Your privacy is our utmost priority. You connect directly with Pradeep Sarang without third-party involvement.')) ?>
                 </p>
             </div>
 
@@ -447,7 +447,7 @@ $whatsappUrl = "https://api.whatsapp.com/send?phone=" . urlencode($phoneClean) .
 
                         <div class="p-3 rounded-xl bg-soft-meadow text-deep-forest text-xs font-medium flex items-start gap-2 border border-border-warm/60">
                             <span class="material-symbols-outlined text-primary text-[18px] shrink-0 mt-0.5">verified_user</span>
-                            <span><?= e(ps_text('आपकी दी गई समस्त जानकारी शत-प्रतिशत सुरक्षित है और केवल प्रदीप सारंग जी के व्यक्तिगत अवलोकन हेतु ही सुरक्षित रहेगी।', 'All details provided remain strictly confidential and for Pradeep Sarang’s eyes only.')) ?></span>
+                            <span><?= e(ps_text('आपकी दी गई समस्त जानकारी शत-प्रतिशत सुरक्षित है और केवल डॉ. प्रदीप सारंग जी के व्यक्तिगत अवलोकन हेतु ही सुरक्षित रहेगी।', 'All details provided remain strictly confidential and for Pradeep Sarang’s eyes only.')) ?></span>
                         </div>
 
                         <button class="w-full inline-flex items-center justify-center gap-2 py-3.5 px-6 bg-primary-container text-on-primary font-title-md text-base font-bold rounded-xl shadow-md hover:bg-deep-forest transition-all" type="submit">
@@ -464,7 +464,7 @@ $whatsappUrl = "https://api.whatsapp.com/send?phone=" . urlencode($phoneClean) .
                         <h3 class="font-headline-md text-2xl font-bold text-deep-forest mb-2"><?= e(ps_text('अनुरोध सफलतापूर्वक प्राप्त हुआ', 'Request Received Successfully')) ?></h3>
                         <p class="font-body-md text-sm text-on-surface-variant max-w-md mb-6 leading-relaxed">
                             <?= e(ps_text(
-                                'धन्यवाद! आपकी समस्या का विवरण प्रदीप सारंग जी तक सुरक्षित पहुँच गया है। चयनित समय स्लॉट के भीतर वे स्वयं आपसे संपर्क स्थापित करेंगे।',
+                                'धन्यवाद! आपकी समस्या का विवरण डॉ. प्रदीप सारंग जी तक सुरक्षित पहुँच गया है। चयनित समय स्लॉट के भीतर वे स्वयं आपसे संपर्क स्थापित करेंगे।',
                                 'Thank you! Your request details have been securely sent to Pradeep Sarang. He will reach out during your selected time slot.'
                             )) ?>
                         </p>
@@ -508,7 +508,7 @@ $whatsappUrl = "https://api.whatsapp.com/send?phone=" . urlencode($phoneClean) .
                             <div class="flex items-start gap-2 mt-1 text-on-surface-variant">
                                 <span class="font-bold text-secondary text-sm shrink-0"><?= e(ps_text('उत्तर:', 'Answer:')) ?></span>
                                 <p class="font-body-md text-sm leading-relaxed">
-                                    <strong><?= e(ps_text('कदापि नहीं।', 'Absolutely NOT.')) ?></strong> <?= e(ps_text('यह पूर्णतः नि:स्वार्थ समाजसेवा, मानवीय सरोकार और जनकल्याण का संकल्प है। प्रदीप सारंग जी किसी भी प्रकार का परामर्श शुल्क, दक्षिणा अथवा अप्रत्यक्ष भेंट स्वीकार नहीं करते हैं।', 'This is purely a non-commercial public service initiative. Pradeep Sarang accepts no consultation fees, donations, or hidden charges.')) ?>
+                                    <strong><?= e(ps_text('कदापि नहीं।', 'Absolutely NOT.')) ?></strong> <?= e(ps_text('यह पूर्णतः नि:स्वार्थ समाजसेवा, मानवीय सरोकार और जनकल्याण का संकल्प है। डॉ. प्रदीप सारंग जी किसी भी प्रकार का परामर्श शुल्क, दक्षिणा अथवा अप्रत्यक्ष भेंट स्वीकार नहीं करते हैं।', 'This is purely a non-commercial public service initiative. Pradeep Sarang accepts no consultation fees, donations, or hidden charges.')) ?>
                                 </p>
                             </div>
                         </div>

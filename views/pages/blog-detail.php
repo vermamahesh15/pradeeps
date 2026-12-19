@@ -23,7 +23,7 @@ if ($currentIndex < 0 || $currentIndex >= $totalArticles) {
 
 $postTitle = html_entity_decode(trim($post['title'] ?? '') ?: ps_text('झरिहख', 'Jharihakh'), ENT_QUOTES | ENT_HTML5, 'UTF-8');
 $postCategory = html_entity_decode(trim($post['category_name'] ?? $post['category'] ?? '') ?: ps_text('अवधी संस्मरण', 'Awadhi Memoir'), ENT_QUOTES | ENT_HTML5, 'UTF-8');
-$postAuthor = html_entity_decode(trim(($post['author_name'] ?? '') ?: ($post['author'] ?? '')) ?: ps_text('प्रदीप सारंग', 'Pradeep Sarang'), ENT_QUOTES | ENT_HTML5, 'UTF-8');
+$postAuthor = html_entity_decode(trim(($post['author_name'] ?? '') ?: ($post['author'] ?? '')) ?: ps_text('डॉ. प्रदीप सारंग', 'Pradeep Sarang'), ENT_QUOTES | ENT_HTML5, 'UTF-8');
 $postDate = !empty($post['published_at']) ? date('d M Y', strtotime($post['published_at'])) : ps_text('मई २०२६', 'May 2026');
 $postExcerpt = html_entity_decode(trim(strip_tags($post['excerpt'] ?? '')), ENT_QUOTES | ENT_HTML5, 'UTF-8');
 $postContent = (string)($post['content'] ?? $post['body'] ?? $post['excerpt'] ?? '');
@@ -209,7 +209,7 @@ $progressPercent = (int)round((($currentIndex + 1) / max(1, $totalArticles)) * 1
         <div class="flex items-center justify-between gap-3 mb-3 text-cream-canvas font-label-sm text-label-sm px-1">
           <div class="flex items-center gap-2">
             <span class="inline-block w-2.5 h-2.5 rounded-full bg-fresh-sprout animate-pulse"></span>
-            <span class="font-bold text-surface-bright"><?= e(ps_text('प्रदीप सारंग संस्मरण ग्रंथावली', 'Pradeep Sarang Memoir Archives')) ?></span>
+            <span class="font-bold text-surface-bright"><?= e(ps_text('डॉ. प्रदीप सारंग संस्मरण ग्रंथावली', 'Pradeep Sarang Memoir Archives')) ?></span>
           </div>
           <div class="flex items-center gap-2 sm:gap-3">
             <button type="button" class="px-3 py-1.5 rounded-lg bg-deep-forest/90 hover:bg-deep-forest disabled:opacity-40 disabled:cursor-not-allowed text-pure-white flex items-center gap-1 transition-all shadow-sm active:scale-95 cursor-pointer font-semibold" id="btn-binder-prev-page" <?= $currentIndex === 0 ? 'disabled' : '' ?>>
@@ -244,7 +244,7 @@ $progressPercent = (int)round((($currentIndex + 1) / max(1, $totalArticles)) * 1
               $isActive = ($spreadIdx === $currentIndex);
               $artTitle = html_entity_decode(trim($articleItem['title'] ?? '') ?: ps_text('अध्याय', 'Story'), ENT_QUOTES | ENT_HTML5, 'UTF-8');
               $artCategory = html_entity_decode(trim($articleItem['category_name'] ?? $articleItem['category'] ?? '') ?: ps_text('आलेख', 'Article'), ENT_QUOTES | ENT_HTML5, 'UTF-8');
-              $artAuthor = html_entity_decode(trim(($articleItem['author_name'] ?? '') ?: ($articleItem['author'] ?? '')) ?: ps_text('प्रदीप सारंग', 'Pradeep Sarang'), ENT_QUOTES | ENT_HTML5, 'UTF-8');
+              $artAuthor = html_entity_decode(trim(($articleItem['author_name'] ?? '') ?: ($articleItem['author'] ?? '')) ?: ps_text('डॉ. प्रदीप सारंग', 'Pradeep Sarang'), ENT_QUOTES | ENT_HTML5, 'UTF-8');
               $artDate = !empty($articleItem['published_at']) ? date('d M Y', strtotime($articleItem['published_at'])) : ps_text('मई २०२६', 'May 2026');
               $artExcerpt = html_entity_decode(trim(strip_tags($articleItem['excerpt'] ?? '')), ENT_QUOTES | ENT_HTML5, 'UTF-8');
               $artContent = trim($articleItem['content'] ?? '');
@@ -269,7 +269,7 @@ $progressPercent = (int)round((($currentIndex + 1) / max(1, $totalArticles)) * 1
                   <!-- Archival Top Header -->
                   <header class="flex items-center justify-between pb-3 mb-6 border-b border-[#e2dacf]">
                     <span class="font-label-sm text-[11px] sm:text-xs uppercase tracking-widest text-[#795548] font-bold">
-                      <?= e(ps_text('प्रदीप सारंग संस्मरण संकलन • अध्याय ' . $chapterNumHi . ' / ' . $totHindi, 'Pradeep Sarang Memoir Collection • Story ' . ($spreadIdx + 1) . ' of ' . $totalArticles)) ?>
+                      <?= e(ps_text('डॉ. प्रदीप सारंग संस्मरण संकलन • अध्याय ' . $chapterNumHi . ' / ' . $totHindi, 'Pradeep Sarang Memoir Collection • Story ' . ($spreadIdx + 1) . ' of ' . $totalArticles)) ?>
                     </span>
                     <div class="flex items-center gap-1.5 text-on-surface-variant font-label-sm text-label-sm">
                       <span class="material-symbols-outlined text-[17px] text-secondary">menu_book</span>
@@ -329,7 +329,7 @@ $progressPercent = (int)round((($currentIndex + 1) / max(1, $totalArticles)) * 1
                     <div class="flex items-center justify-between px-3 pt-2.5 pb-1 text-xs text-[#7d6b5c] font-serif">
                       <span class="flex items-center gap-1.5">
                         <span class="material-symbols-outlined text-[15px] text-secondary">photo_camera</span>
-                        <span><?= e(ps_text('आलेख प्रमुख दृश्य • प्रदीप सारंग संग्रह', 'Featured Editorial Visual • Pradeep Sarang Archives')) ?></span>
+                        <span><?= e(ps_text('आलेख प्रमुख दृश्य • डॉ. प्रदीप सारंग संग्रह', 'Featured Editorial Visual • Pradeep Sarang Archives')) ?></span>
                       </span>
                       <span class="italic text-[11px]"><?= e(ps_text('उच्च-रिज़ॉल्यूशन मूल छायाचित्र', 'High-Resolution Archival Plate')) ?></span>
                     </div>
@@ -373,7 +373,7 @@ $progressPercent = (int)round((($currentIndex + 1) / max(1, $totalArticles)) * 1
       <div class="flex flex-wrap items-center justify-between gap-3 mt-space-md text-cream-canvas font-label-sm text-label-sm">
         <div class="flex items-center gap-2">
           <span class="inline-block w-2.5 h-2.5 rounded-full bg-fresh-sprout animate-pulse"></span>
-          <span id="book-footer-title"><?= e(ps_text('प्रदीप सारंग संस्मरण डिजिटल ग्रंथावली (संस्करण 2026)', 'Pradeep Sarang Memoir Digital Archives (2026 Edition)')) ?></span>
+          <span id="book-footer-title"><?= e(ps_text('डॉ. प्रदीप सारंग संस्मरण डिजिटल ग्रंथावली (संस्करण 2026)', 'Pradeep Sarang Memoir Digital Archives (2026 Edition)')) ?></span>
         </div>
         <div class="flex items-center gap-2 sm:gap-3">
           <button type="button" class="px-3.5 py-2 rounded-lg bg-deep-forest/90 hover:bg-deep-forest disabled:opacity-40 disabled:cursor-not-allowed text-pure-white flex items-center gap-1.5 transition-all shadow-sm active:scale-95 cursor-pointer" id="btn-prev-page" <?= $currentIndex === 0 ? 'disabled' : '' ?>>
@@ -432,7 +432,7 @@ $progressPercent = (int)round((($currentIndex + 1) / max(1, $totalArticles)) * 1
 
       <!-- TOC Footer -->
       <div class="p-4 bg-[#f3ede1] border-t border-[#dfd6c8] text-center text-xs text-stone-600 font-serif">
-        <?= e(ps_text('प्रदीप सारंग संस्मरण डिजिटल ग्रंथावली (संस्करण 2026)', 'Pradeep Sarang Memoir Archives (2026 Edition)')) ?>
+        <?= e(ps_text('डॉ. प्रदीप सारंग संस्मरण डिजिटल ग्रंथावली (संस्करण 2026)', 'Pradeep Sarang Memoir Archives (2026 Edition)')) ?>
       </div>
     </div>
   </div>
@@ -798,7 +798,7 @@ $progressPercent = (int)round((($currentIndex + 1) / max(1, $totalArticles)) * 1
             'crumbTitle' => $art['title'] ?? '',
             'slug' => $art['slug'] ?? '',
             'pagesDisplay' => to_hindi_num($idx + 1) . ' / ' . to_hindi_num($totalArticles),
-            'footerDesc' => 'प्रदीप सारंग संस्मरण डिजिटल ग्रंथावली (संस्करण 2026)',
+            'footerDesc' => 'डॉ. प्रदीप सारंग संस्मरण डिजिटल ग्रंथावली (संस्करण 2026)',
             'readingTime' => $art['reading_time'] ?? '12 min read'
         ];
     }, array_keys($allArticles), $allArticles), JSON_UNESCAPED_UNICODE) ?>;
@@ -882,7 +882,7 @@ $progressPercent = (int)round((($currentIndex + 1) / max(1, $totalArticles)) * 1
           window.history.replaceState({ spread: currentSpreadIndex }, meta.crumbTitle, newUrl);
         }
 
-        const shareText = encodeURIComponent(meta.crumbTitle + ' - प्रदीप सारंग संस्मरण\n\n' + newUrl);
+        const shareText = encodeURIComponent(meta.crumbTitle + ' - डॉ. प्रदीप सारंग संस्मरण\n\n' + newUrl);
         const waBtn = document.querySelector('a[href*="whatsapp.com"]');
         if (waBtn) waBtn.href = 'https://api.whatsapp.com/send?text=' + shareText;
 

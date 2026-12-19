@@ -60,7 +60,7 @@ $youtubeChannelUrl = (!empty($ytSetting) && $ytSetting !== '#') ? $ytSetting : '
         <div class="lg:col-span-8 space-y-5">
           <div class="inline-flex items-center gap-2 bg-emerald-900/60 text-emerald-300 px-4 py-1.5 rounded-full text-xs font-semibold border border-emerald-700/50 backdrop-blur-md shadow-inner">
             <span class="w-2.5 h-2.5 rounded-full bg-red-500 animate-pulse"></span>
-            <span class="!text-emerald-300" style="color: #6ee7b7 !important;"><?= e(ps_text('आधिकारिक यूट्यूब वीडियो आर्काइव • प्रदीप सारंग', 'Official YouTube Video Archives • Pradeep Sarang')) ?></span>
+            <span class="!text-emerald-300" style="color: #6ee7b7 !important;"><?= e(ps_text('आधिकारिक यूट्यूब वीडियो आर्काइव • डॉ. प्रदीप सारंग', 'Official YouTube Video Archives • Pradeep Sarang')) ?></span>
           </div>
 
           <h1 class="font-display-hero text-3xl sm:text-4xl md:text-5xl !text-white font-bold leading-tight tracking-tight" style="color: #ffffff !important;">
@@ -68,7 +68,7 @@ $youtubeChannelUrl = (!empty($ytSetting) && $ytSetting !== '#') ? $ytSetting : '
           </h1>
 
           <p class="text-emerald-100/90 text-base md:text-lg max-w-3xl leading-relaxed font-body-lg" style="color: #d1fae5 !important;">
-            <?= e(ps_text('प्रदीप सारंग जी के ओजस्वी भाषणों, ग्रामीण चौपालों के जीवंत संवाद, ग्रीन गैंग अभियानों, अवधी कवि सम्मेलनों और मीडिया साक्षात्कारों के आधिकारिक वीडियो देखें।', 'Explore official videos of Pradeep Sarang\'s speeches, rural chaupals, Green Gang plantation drives, Awadhi poetry sessions, and media interviews.')) ?>
+            <?= e(ps_text('डॉ. प्रदीप सारंग जी के ओजस्वी भाषणों, ग्रामीण चौपालों के जीवंत संवाद, ग्रीन गैंग अभियानों, अवधी कवि सम्मेलनों और मीडिया साक्षात्कारों के आधिकारिक वीडियो देखें।', 'Explore official videos of Pradeep Sarang\'s speeches, rural chaupals, Green Gang plantation drives, Awadhi poetry sessions, and media interviews.')) ?>
           </p>
 
           <!-- Channel Stats & Subscribe Strip -->
@@ -98,7 +98,7 @@ $youtubeChannelUrl = (!empty($ytSetting) && $ytSetting !== '#') ? $ytSetting : '
             </div>
             <div>
               <h3 class="text-lg font-bold !text-white group-hover:text-amber-300 transition-colors flex items-center gap-1.5" style="color: #ffffff !important;">
-                <span><?= e(ps_text('प्रदीप सारंग YouTube', 'Pradeep Sarang YouTube')) ?></span>
+                <span><?= e(ps_text('डॉ. प्रदीप सारंग YouTube', 'Pradeep Sarang YouTube')) ?></span>
                 <span class="material-symbols-outlined text-[16px] text-amber-400">verified</span>
               </h3>
               <span class="text-xs text-emerald-200/70" style="color: #a7f3d0 !important;">@pradeepsarang223 • official channel</span>

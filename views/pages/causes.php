@@ -276,7 +276,7 @@ if ($primaryCampaign === null && !empty($regularCampaigns)) {
           </h1>
 
           <p class="text-base sm:text-lg text-[#475467] leading-relaxed max-w-3xl font-normal">
-            <?= e(ps_text('सोशल एक्टिविस्ट प्रदीप सारंग उत्तर प्रदेश के जनपद बाराबंकी व आसपास के जनपदों की वह शख्सियत हैं जिन्होंने सम्पूर्ण जीवन सामाजिक बदलाव के लिए समर्पित कर दिया। मार्गदर्शन और प्रेरणा और सुझाव प्रदान करना इनका मुख्य कार्य है।', 'Social activist Pradeep Sarang is a prominent figure in Barabanki and nearby districts of Uttar Pradesh who has dedicated his entire life to social transformation, focusing on guidance, inspiration, and community advocacy.')) ?>
+            <?= e(ps_text('सोशल एक्टिविस्ट डॉ. प्रदीप सारंग उत्तर प्रदेश के जनपद बाराबंकी व आसपास के जनपदों की वह शख्सियत हैं जिन्होंने सम्पूर्ण जीवन सामाजिक बदलाव के लिए समर्पित कर दिया। मार्गदर्शन और प्रेरणा और सुझाव प्रदान करना इनका मुख्य कार्य है।', 'Social activist Pradeep Sarang is a prominent figure in Barabanki and nearby districts of Uttar Pradesh who has dedicated his entire life to social transformation, focusing on guidance, inspiration, and community advocacy.')) ?>
           </p>
 
           <!-- Action Buttons -->
@@ -305,7 +305,7 @@ if ($primaryCampaign === null && !empty($regularCampaigns)) {
                 "<?= e(ps_text('हारना सीखा नहीं है, जीत का मैं गीत हूँ। जुगनुओं का संग है, इंसानियत का मीत हूँ।', 'I have not learned to lose; I am a song of victory. With fireflies as companions, I am a friend to humanity.')) ?>"
               </p>
               <div class="flex items-center justify-between text-xs text-[#64748B] pt-3 border-t border-[#F1F5F9]">
-                <span class="font-bold text-[#14532D] uppercase tracking-wider">— <?= e(ps_text('प्रदीप सारंग', 'Pradeep Sarang')) ?></span>
+                <span class="font-bold text-[#14532D] uppercase tracking-wider">— <?= e(ps_text('डॉ. प्रदीप सारंग', 'Pradeep Sarang')) ?></span>
                 <span class="text-[#94A3B8]"><?= e(ps_text('कवि व पर्यावरणविद्', 'Poet & Environmentalist')) ?></span>
               </div>
             </div>
@@ -683,7 +683,7 @@ if ($primaryCampaign === null && !empty($regularCampaigns)) {
             <span class="text-xs font-bold uppercase tracking-wider text-[#C05632]"><?= e(ps_text('स्तम्भ २ • सामुदायिक संवाद', 'Pillar 2 • Community Outreach')) ?></span>
             <h3 class="text-xl font-bold text-[#14532D] mt-1 mb-3"><?= e(ps_text('गाँव / विद्यालय में \'ग्रीन चौपाल\'', 'Host a Green Chaupal')) ?></h3>
             <p class="text-sm text-[#475467] leading-relaxed mb-6">
-              <?= e(ps_text('अपने संस्थान, पंचायत या विद्यालय में प्रदीप सारंग जी को जन-संवाद, मानस विचार गोष्ठी, एकता चेतना अथवा पर्यावरण जागरूकता हेतु आमंत्रित करें।', 'Invite Pradeep Sarang to conduct environmental awareness or Awadhi literature sessions in your community.')) ?>
+              <?= e(ps_text('अपने संस्थान, पंचायत या विद्यालय में डॉ. प्रदीप सारंग जी को जन-संवाद, मानस विचार गोष्ठी, एकता चेतना अथवा पर्यावरण जागरूकता हेतु आमंत्रित करें।', 'Invite Pradeep Sarang to conduct environmental awareness or Awadhi literature sessions in your community.')) ?>
             </p>
           </div>
           <a href="<?= e(base_url('/contact')) ?>" class="inline-flex items-center gap-2 text-[#C05632] hover:text-[#A9472B] text-sm font-bold transition-colors">
@@ -721,7 +721,7 @@ if ($primaryCampaign === null && !empty($regularCampaigns)) {
       </p>
       <div class="flex items-center justify-center gap-3 mt-6">
         <div class="w-10 h-0.5 bg-[#15803D]"></div>
-        <span class="text-base font-bold text-[#14532D]"><?= e(ps_text('प्रदीप सारंग', 'Pradeep Sarang')) ?></span>
+        <span class="text-base font-bold text-[#14532D]"><?= e(ps_text('डॉ. प्रदीप सारंग', 'Pradeep Sarang')) ?></span>
         <div class="w-10 h-0.5 bg-[#15803D]"></div>
       </div>
       <span class="text-xs text-[#64748B] mt-1.5 block font-medium"><?= e(ps_text('पर्यावरणविद्, लोकसेवक एवं साहित्यकार, बाराबंकी', 'Environmentalist, Social Worker & Author, Barabanki')) ?></span>

@@ -2,7 +2,7 @@
 declare(strict_types=1);
 
 $donation_settings = $donation_settings ?? [];
-$accountName = trim($donation_settings['account_name'] ?? '') ?: ps_text('प्रदीप सारंग जनसेवा एवं पर्यावरण न्यास', 'Pradeep Sarang Trust');
+$accountName = trim($donation_settings['account_name'] ?? '') ?: ps_text('डॉ. प्रदीप सारंग जनसेवा एवं पर्यावरण न्यास', 'Pradeep Sarang Trust');
 $bankName = trim($donation_settings['bank_name'] ?? '') ?: ps_text('State Bank of India (भारतीय स्टेट बैंक)', 'State Bank of India (SBI)');
 $accountNumber = trim($donation_settings['account_number'] ?? '') ?: '38947291048';
 $ifscCode = trim($donation_settings['ifsc'] ?? '') ?: 'SBIN0005471';

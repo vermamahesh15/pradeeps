@@ -135,7 +135,7 @@ document.addEventListener('DOMContentLoaded', function () {
         trigger.addEventListener('click', function (e) {
             e.preventDefault();
             const title = this.getAttribute('data-title');
-            const author = this.getAttribute('data-author') || 'प्रदीप सारंग';
+            const author = this.getAttribute('data-author') || 'डॉ. प्रदीप सारंग';
             const category = this.getAttribute('data-category') || 'साहित्य';
             const excerpt = this.getAttribute('data-excerpt');
             const link = this.getAttribute('data-link');

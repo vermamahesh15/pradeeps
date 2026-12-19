@@ -36,7 +36,7 @@ $spotlightClip = !empty($clips) ? $clips[0] : null;
           <span><?= e(ps_text('प्रेस मान्यता एवं जन-सरोकारों की गूंज', 'Press Recognition & Public Impact')) ?></span>
         </div>
         <h1 class="font-display-hero text-headline-lg md:text-display-hero text-deep-forest leading-tight tracking-tight font-bold">
-          <?= ps_text('अखबारों के पन्नों में जनसेवा की दास्तान — <span style="color: #ef4444 !important;">मीडिया में प्रदीप सारंग</span>', 'Tales of Service in Press Pages — <span style="color: #ef4444 !important;">Pradeep Sarang in Media</span>') ?>
+          <?= ps_text('अखबारों के पन्नों में जनसेवा की दास्तान — <span style="color: #ef4444 !important;">मीडिया में डॉ. प्रदीप सारंग</span>', 'Tales of Service in Press Pages — <span style="color: #ef4444 !important;">Pradeep Sarang in Media</span>') ?>
         </h1>
         <p class="font-body-lg text-body-lg text-text-muted mt-space-sm leading-relaxed">
           <?= e(ps_text('चार दशकों से पर्यावरण, अवधी संस्कृति, गौरैया संरक्षण और सामाजिक सरोकारों को राष्ट्रीय व क्षेत्रीय समाचार पत्रों ने प्रमुखता से प्रकाशित कर जन-आंदोलन का रूप दिया।', 'For four decades, national and regional newspapers have featured environmental protection, Awadhi culture, bird conservation, and social initiatives.')) ?>
@@ -186,11 +186,11 @@ $spotlightClip = !empty($clips) ? $clips[0] : null;
             <span><?= e(ps_text('संपादकीय समीक्षा एवं सारांश', 'Editorial Overview')) ?></span>
           </div>
           <p class="font-body-lg text-body-lg text-on-surface leading-relaxed mb-4">
-            <?= e(ps_text('ग्रामीण जनजीवन में सुबह के सामान्य अभिवादन को धरती के प्रति आदर में बदलने वाले प्रदीप सारंग के ‘ग्रीन मॉर्निंग’ अभियान ने उत्तर प्रदेश के सैकड़ों गाँवों को प्रेरित किया है। रिपोर्ट में रेखांकित किया गया कि कैसे व्यक्तिगत संकल्प 50,000+ पौधों की जीवंत हरियाली में रूपांतरित हुआ।', 'Pradeep Sarang\'s Green Morning movement transformed ordinary morning greetings into ecological consciousness across hundreds of villages.')) ?>
+            <?= e(ps_text('ग्रामीण जनजीवन में सुबह के सामान्य अभिवादन को धरती के प्रति आदर में बदलने वाले डॉ. प्रदीप सारंग के ‘ग्रीन मॉर्निंग’ अभियान ने उत्तर प्रदेश के सैकड़ों गाँवों को प्रेरित किया है। रिपोर्ट में रेखांकित किया गया कि कैसे व्यक्तिगत संकल्प 50,000+ पौधों की जीवंत हरियाली में रूपांतरित हुआ।', 'Pradeep Sarang\'s Green Morning movement transformed ordinary morning greetings into ecological consciousness across hundreds of villages.')) ?>
           </p>
           <div class="bg-soft-meadow rounded-xl p-4 mb-6 border border-border-warm">
             <p class="font-quote-editorial text-body-md text-deep-forest italic">
-              <?= ps_text('"प्रदीप सारंग ने पर्यावरण संरक्षण को सरकारी फाइलों से निकाल कर जन-मानस की रोजमर्रा की बोली और संस्कृति का अभिन्न हिस्सा बना दिया।"', '"Pradeep Sarang took environmental protection out of government files into everyday culture."') ?>
+              <?= ps_text('"डॉ. प्रदीप सारंग ने पर्यावरण संरक्षण को सरकारी फाइलों से निकाल कर जन-मानस की रोजमर्रा की बोली और संस्कृति का अभिन्न हिस्सा बना दिया।"', '"Pradeep Sarang took environmental protection out of government files into everyday culture."') ?>
             </p>
             <div class="mt-2 font-label-sm text-label-sm text-text-muted">
               <?= e(ps_text('— मुख्य विकास अधिकारी (CDO) द्वारा प्रेस वक्तव्य', '— Press Statement by Chief Development Officer (CDO)')) ?>
@@ -300,7 +300,7 @@ $spotlightClip = !empty($clips) ? $clips[0] : null;
         <?= e(ps_text('दूरदर्शन, आकाशवाणी और डिजिटल मंचों पर विशेष संवाद', 'Special Broadcasts on Doordarshan & All India Radio')) ?>
       </h2>
       <p class="font-body-md text-body-md text-text-muted mt-1">
-        <?= e(ps_text('प्रसार भारती और प्रमुख संचार माध्यमों पर प्रदीप सारंग के वैचारिक उद्बोधन और वार्ताएं', 'Key addresses and discussions broadcast across Prasar Bharati networks.')) ?>
+        <?= e(ps_text('प्रसार भारती और प्रमुख संचार माध्यमों पर डॉ. प्रदीप सारंग के वैचारिक उद्बोधन और वार्ताएं', 'Key addresses and discussions broadcast across Prasar Bharati networks.')) ?>
       </p>
     </div>
 
@@ -403,7 +403,7 @@ $spotlightClip = !empty($clips) ? $clips[0] : null;
             </div>
           </div>
           <h3 class="font-title-lg text-title-lg text-deep-forest mb-2 font-bold">
-            <?= e(ps_text('"35 वर्षों की निःस्वार्थ सेवा यात्रा — प्रदीप सारंग के साथ खुला संवाद"', '"35 Years of Public Service — In Dialogue with Pradeep Sarang"')) ?>
+            <?= e(ps_text('"35 वर्षों की निःस्वार्थ सेवा यात्रा — डॉ. प्रदीप सारंग के साथ खुला संवाद"', '"35 Years of Public Service — In Dialogue with Pradeep Sarang"')) ?>
           </h3>
           <p class="font-body-sm text-body-sm text-on-surface-variant mb-4">
             <?= e(ps_text('1988 के राष्ट्रीय सेवा शिविर से 2024 की ग्रीन मॉर्निंग तक के संघर्ष, संकल्प और अवधी साहित्य सृजन का सजीव आख्यान।', 'In-depth podcast recounting struggles, tree planting campaigns & Awadhi writing.')) ?>

@@ -132,7 +132,7 @@ if (!isset($nav) || !is_array($nav)) {
                         <div class="w-10 h-10 rounded-xl bg-[#14532D] text-white flex items-center justify-center shadow-xs border border-[#15803D]/40 group-hover:bg-[#0F3D21] transition-colors">
                             <span class="material-symbols-outlined text-[22px] text-[#86EFAC]" style="font-variation-settings: 'FILL' 1;">eco</span>
                         </div>
-                        <span class="font-serif text-2xl font-bold text-[#14532D]">प्रदीप सारंग</span>
+                        <span class="font-serif text-2xl font-bold text-[#14532D]">डॉ. प्रदीप सारंग</span>
                     </div>
                 <?php endif; ?>
             </a>
