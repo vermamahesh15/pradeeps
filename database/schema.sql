@@ -39,6 +39,7 @@ CREATE TABLE blogs (
     title VARCHAR(190) NOT NULL,
     slug VARCHAR(190) NOT NULL UNIQUE,
     excerpt TEXT NULL,
+    is_doha_book TINYINT(1) NOT NULL DEFAULT 0,
     content LONGTEXT NULL,
     banner_image VARCHAR(255) NULL,
     author VARCHAR(120) NULL,

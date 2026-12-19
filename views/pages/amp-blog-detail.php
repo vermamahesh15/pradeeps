@@ -13,6 +13,12 @@ $bannerImage = $rawImg ? (preg_match('#^https?://#i', $rawImg) ? $rawImg : base_
 $contentAmp = function_exists('ps_amp_content') ? ps_amp_content($post['content'] ?? $post['excerpt'] ?? '') : ($post['content'] ?? $post['excerpt'] ?? '');
 ?>
 
+<?php if (!empty($post['is_doha_book'])):
+    $bookTitle = $postTitle;
+    $bookAuthor = $postAuthor;
+    $bookContent = trim($post['content'] ?? '') ?: ($post['excerpt'] ?? '');
+    require __DIR__ . '/../partials/doha-book.php';
+else: ?>
 <article class="amp-card">
     <div style="font-size: 12px; color: var(--secondary); font-weight: bold; text-transform: uppercase; margin-bottom: 6px;">
         <?= e($postCategory) ?>
@@ -36,6 +42,7 @@ $contentAmp = function_exists('ps_amp_content') ? ps_amp_content($post['content'
         <?= $contentAmp ?>
     </div>
 </article>
+<?php endif; ?>
 
 <?php if (!empty($related)): ?>
     <div style="margin-top: 32px;">

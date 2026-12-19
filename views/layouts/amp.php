@@ -25,6 +25,7 @@ $siteName = app_config('name', 'Pradeep Sarang');
 
     <!-- AMP Custom CSS -->
     <style amp-custom>
+        <?php if (!empty($post['is_doha_book'])) readfile(__DIR__ . '/../../assets/css/doha-book.css'); ?>
         :root {
             --primary: #14532D;
             --primary-dark: #18392B;

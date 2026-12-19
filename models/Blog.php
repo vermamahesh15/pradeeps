@@ -226,6 +226,7 @@ class Blog extends BaseModel
             ':en_title' => $data['en_title'] ?? null,
             ':slug' => $data['slug'],
             ':excerpt' => $data['excerpt'] ?? null,
+            ':is_doha_book' => (int)!empty($data['is_doha_book']),
             ':content' => $data['content'] ?? null,
             ':banner_image' => $data['banner_image'] ?? null,
             ':author' => $authorName,
@@ -243,8 +244,8 @@ class Blog extends BaseModel
 
         try {
             // Attempt standard AUTO_INCREMENT insert
-            $stmt = $this->db->prepare('INSERT INTO blogs (category_id, author_id, title, en_title, slug, excerpt, content, banner_image, author, created_by, updated_by, status, featured_image, seo_title, meta_description, meta_keywords, canonical_url, og_image, published_at) 
-                VALUES (:category_id, :author_id, :title, :en_title, :slug, :excerpt, :content, :banner_image, :author, :created_by, :updated_by, :status, :featured_image, :seo_title, :meta_description, :meta_keywords, :canonical_url, :og_image, :published_at)');
+            $stmt = $this->db->prepare('INSERT INTO blogs (category_id, author_id, title, en_title, slug, excerpt, content, is_doha_book, banner_image, author, created_by, updated_by, status, featured_image, seo_title, meta_description, meta_keywords, canonical_url, og_image, published_at)
+                VALUES (:category_id, :author_id, :title, :en_title, :slug, :excerpt, :content, :is_doha_book, :banner_image, :author, :created_by, :updated_by, :status, :featured_image, :seo_title, :meta_description, :meta_keywords, :canonical_url, :og_image, :published_at)');
             $stmt->execute($params);
             $lastId = (int) $this->db->lastInsertId();
             if ($lastId > 0) {
@@ -254,8 +255,8 @@ class Blog extends BaseModel
             // Auto-repair missing AUTO_INCREMENT constraint on id column
             try {
                 $this->db->exec('ALTER TABLE blogs MODIFY id INT NOT NULL AUTO_INCREMENT');
-                $stmt = $this->db->prepare('INSERT INTO blogs (category_id, author_id, title, en_title, slug, excerpt, content, banner_image, author, created_by, updated_by, status, featured_image, seo_title, meta_description, meta_keywords, canonical_url, og_image, published_at) 
-                    VALUES (:category_id, :author_id, :title, :en_title, :slug, :excerpt, :content, :banner_image, :author, :created_by, :updated_by, :status, :featured_image, :seo_title, :meta_description, :meta_keywords, :canonical_url, :og_image, :published_at)');
+                $stmt = $this->db->prepare('INSERT INTO blogs (category_id, author_id, title, en_title, slug, excerpt, content, is_doha_book, banner_image, author, created_by, updated_by, status, featured_image, seo_title, meta_description, meta_keywords, canonical_url, og_image, published_at)
+                    VALUES (:category_id, :author_id, :title, :en_title, :slug, :excerpt, :content, :is_doha_book, :banner_image, :author, :created_by, :updated_by, :status, :featured_image, :seo_title, :meta_description, :meta_keywords, :canonical_url, :og_image, :published_at)');
                 $stmt->execute($params);
                 $lastId = (int) $this->db->lastInsertId();
                 if ($lastId > 0) return $lastId;
@@ -266,8 +267,8 @@ class Blog extends BaseModel
             $nextId = (int) $maxStmt->fetchColumn() + 1;
 
             $params[':id'] = $nextId;
-            $stmt = $this->db->prepare('INSERT INTO blogs (id, category_id, author_id, title, en_title, slug, excerpt, content, banner_image, author, created_by, updated_by, status, featured_image, seo_title, meta_description, meta_keywords, canonical_url, og_image, published_at) 
-                VALUES (:id, :category_id, :author_id, :title, :en_title, :slug, :excerpt, :content, :banner_image, :author, :created_by, :updated_by, :status, :featured_image, :seo_title, :meta_description, :meta_keywords, :canonical_url, :og_image, :published_at)');
+            $stmt = $this->db->prepare('INSERT INTO blogs (id, category_id, author_id, title, en_title, slug, excerpt, content, is_doha_book, banner_image, author, created_by, updated_by, status, featured_image, seo_title, meta_description, meta_keywords, canonical_url, og_image, published_at)
+                VALUES (:id, :category_id, :author_id, :title, :en_title, :slug, :excerpt, :content, :is_doha_book, :banner_image, :author, :created_by, :updated_by, :status, :featured_image, :seo_title, :meta_description, :meta_keywords, :canonical_url, :og_image, :published_at)');
             $stmt->execute($params);
             if (function_exists('ps_generate_sitemap')) {
                 ps_generate_sitemap($this);
@@ -291,7 +292,7 @@ class Blog extends BaseModel
             $authorName = 'प्रदीप सारंग';
         }
         $whereSql = is_numeric($id) ? 'WHERE id = :id' : 'WHERE slug = :id';
-        $stmt = $this->db->prepare('UPDATE blogs SET category_id = :category_id, author_id = :author_id, title = :title, en_title = :en_title, slug = :slug, excerpt = :excerpt, content = :content, banner_image = :banner_image, author = :author, updated_by = :updated_by, status = :status, featured_image = :featured_image, seo_title = :seo_title, meta_description = :meta_description, meta_keywords = :meta_keywords, canonical_url = :canonical_url, og_image = :og_image, published_at = :published_at ' . $whereSql);
+        $stmt = $this->db->prepare('UPDATE blogs SET category_id = :category_id, author_id = :author_id, title = :title, en_title = :en_title, slug = :slug, excerpt = :excerpt, content = :content, is_doha_book = :is_doha_book, banner_image = :banner_image, author = :author, updated_by = :updated_by, status = :status, featured_image = :featured_image, seo_title = :seo_title, meta_description = :meta_description, meta_keywords = :meta_keywords, canonical_url = :canonical_url, og_image = :og_image, published_at = :published_at ' . $whereSql);
         $res = $stmt->execute([
             ':category_id' => $data['category_id'],
             ':author_id' => $data['author_id'] ?? null,
@@ -299,6 +300,7 @@ class Blog extends BaseModel
             ':en_title' => $data['en_title'] ?? null,
             ':slug' => $data['slug'],
             ':excerpt' => $data['excerpt'] ?? null,
+            ':is_doha_book' => (int)!empty($data['is_doha_book']),
             ':content' => $data['content'] ?? null,
             ':banner_image' => $data['banner_image'] ?? null,
             ':author' => $authorName,

@@ -256,6 +256,7 @@ if (is_post()) {
         $blogData = [
             'title' => trim($_POST['title'] ?? ''),
             'category_id' => $catId,
+            'is_doha_book' => (int)(($_POST['is_doha_book'] ?? '') === '1'),
             'excerpt' => clean_plain_text($_POST['excerpt'] ?? ''),
             'en_title' => trim($_POST['en_title'] ?? ''),
             'content' => $_POST['content'] ?? '',
@@ -2365,6 +2366,14 @@ $metrics = $content->metrics();
                                             <div class="col-12">
                                                 <label class="form-label font-semibold">Excerpt / Summary</label>
                                                 <textarea name="excerpt" class="form-control" rows="3" placeholder="Brief 2-3 sentence overview of the article..." onkeyup="updateLiveSEOPreview()"><?= e($editBlog['excerpt'] ?? '') ?></textarea>
+                                            </div>
+                                            <div class="col-12">
+                                                <div class="form-check">
+                                                    <input type="hidden" name="is_doha_book" value="0">
+                                                    <input class="form-check-input" type="checkbox" id="dohaBook" name="is_doha_book" value="1" aria-describedby="dohaBookHelp" <?= !empty($editBlog['is_doha_book']) ? 'checked' : '' ?>>
+                                                    <label class="form-check-label fw-semibold" for="dohaBook">Display as an Awadhi doha book</label>
+                                                </div>
+                                                <small class="form-text" id="dohaBookHelp">Use one paragraph per doha. Press Shift+Enter between its lines. The reader numbers the dohas and places two on each page.</small>
                                             </div>
                                             <div class="col-12">
                                                 <label class="form-label font-semibold">Full Content *</label>
