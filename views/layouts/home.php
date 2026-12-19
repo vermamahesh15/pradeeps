@@ -265,6 +265,7 @@ $isNotFoundPage = basename($viewFile) === '404.php' || http_response_code() >= 4
         <link href="<?= e(asset('css/site/home.css')) ?>" rel="stylesheet">
     <?php endif; ?>
     <script src="<?= e(asset('js/site/home.js')) ?>" defer></script>
+    <link rel="stylesheet" href="<?= e(asset('css/site/campaign-slots.css')) ?>">
 </head>
     <?php $isFullPage = $isHomePage || in_array(basename($viewFile), [
         'contact.php', 'volunteer.php', 'blog.php', 'cause-detail.php', 'causes.php', 
@@ -339,13 +340,10 @@ $isNotFoundPage = basename($viewFile) === '404.php' || http_response_code() >= 4
         </div>
     <?php endif; endforeach; ?>
 
-    <?php if ($isFullPage): ?>
-        <main id="main" class="w-full pt-[116px] bg-cream-canvas min-h-screen">
-            <?php require $viewFile; ?>
-        </main>
-    <?php else: ?>
-        <main id="main" class="pt-28"><?php require $viewFile; ?></main>
-    <?php endif; ?>
+    <?php
+    $ampLayout = false;
+    require __DIR__ . '/../partials/public-content.php';
+    ?>
 
     <?php require __DIR__ . '/../partials/home/footer.php'; ?>
 

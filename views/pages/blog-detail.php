@@ -438,6 +438,8 @@ $progressPercent = (int)round((($currentIndex + 1) / max(1, $totalArticles)) * 1
   </div>
 
   <!-- 4. POST-BOOK CONTENT AREA -->
+  <?php $renderCampaign(array_rand($articleCampaigns), true); ?>
+
   <!-- 4B. Social Share Strip -->
   <section class="max-w-container-max mx-auto px-4 sm:px-8 pb-space-2xl w-full">
     <div class="bg-pure-white border border-border-warm rounded-2xl p-5 sm:p-6 shadow-sm flex flex-col md:flex-row items-center justify-between gap-4">

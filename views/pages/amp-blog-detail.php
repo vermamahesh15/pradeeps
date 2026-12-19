@@ -45,6 +45,8 @@ else: ?>
 </article>
 <?php endif; ?>
 
+<?php $renderCampaign(array_rand($articleCampaigns), true); ?>
+
 <?php if (!empty($related)): ?>
     <div style="margin-top: 32px;">
         <h3 style="color: var(--primary-dark); border-bottom: 2px solid var(--primary); padding-bottom: 8px; margin-bottom: 16px;">संबंधित आलेख (Related Articles)</h3>

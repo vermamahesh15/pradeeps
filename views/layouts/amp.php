@@ -25,6 +25,7 @@ $siteName = app_config('name', 'Pradeep Sarang');
 
     <!-- AMP Custom CSS -->
     <style amp-custom>
+        <?php readfile(__DIR__ . '/../../assets/css/site/campaign-slots.css'); ?>
         <?php if (!empty($post['is_doha_book'])) readfile(__DIR__ . '/../../assets/css/doha-book.css'); ?>
         :root {
             --primary: #14532D;
@@ -223,14 +224,10 @@ $siteName = app_config('name', 'Pradeep Sarang');
         <a href="<?= e(base_url('/contact/amp')) ?>" class="<?= str_contains($cp, '/contact') ? 'active' : '' ?>">संपर्क</a>
     </nav>
 
-    <!-- AMP Content Container -->
-    <main class="amp-container">
-        <?php require $viewFile; ?>
-
-        <a href="<?= e($canonicalUrl) ?>" class="amp-canonical-link">
-            🌐 View Full Interactive Version on Official Site ↗
-        </a>
-    </main>
+    <?php
+    $ampLayout = true;
+    require __DIR__ . '/../partials/public-content.php';
+    ?>
 
     <!-- AMP Footer -->
     <footer class="amp-footer">
