@@ -1245,7 +1245,6 @@ $homeSeminarActive = (int)($homeSeminar['is_active'] ?? 1) === 1;
             </div>
           </div>
         <?php endforeach; ?>
-      </div>
     </div>
   </div>
 </section>

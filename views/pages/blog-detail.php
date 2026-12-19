@@ -597,6 +597,7 @@ $progressPercent = (int)round((($currentIndex + 1) / max(1, $totalArticles)) * 1
               </a>
             </div>
           </div>
+        </div>
       </div>
     </div>
   </section>

@@ -379,6 +379,7 @@ $featuredUpcoming = !empty($upcoming) ? $upcoming[0] : [
     </div>
   </div>
 </section>
+</div>
 
 <!-- Interactive RSVP Modal -->
 <div id="rsvp-modal" class="fixed inset-0 z-50 flex items-center justify-center bg-deep-forest/60 backdrop-blur-sm p-4 hidden">

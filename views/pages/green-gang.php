@@ -399,9 +399,6 @@ preg_match_all("/(?:\r?\n|^)\s*(\d+)\s*[-–]\s*([\s\S]*?)(?=(?:\r?\n\s*\d+\s*[-
           </div>
 
       </div>
-
-      </div>
-
     </div>
   </section>
 

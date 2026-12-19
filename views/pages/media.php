@@ -558,6 +558,7 @@ $spotlightClip = !empty($clips) ? $clips[0] : null;
     </div>
   </div>
 </section>
+</div>
 
 <script>
   (function() {

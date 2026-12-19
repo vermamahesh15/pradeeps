@@ -30,6 +30,7 @@
 @media screen and (min-width: 1280px) {
     .public-content {
         --rail-width: 120px;
+        --rail-ratio: 0.2;
         display: grid;
         grid-template-columns: var(--rail-width) minmax(0, 1280px) var(--rail-width);
         gap: 12px;
@@ -37,16 +38,19 @@
         padding-inline: 12px;
     }
     .public-content > .campaign-slot {
-        width: var(--rail-width);
+        position: sticky;
+        top: var(--header-space);
+        /* Reserve 44px for the label and vertical padding. */
+        width: min(var(--rail-width), calc((100vh - var(--header-space) - 44px) * var(--rail-ratio)));
         align-self: start;
     }
-    .public-content > .campaign-slot picture { height: 600px; aspect-ratio: auto; }
-    @media (min-height: 770px) {
-        .public-content > .campaign-slot { position: sticky; top: var(--header-space); }
-    }
+    .public-content > .campaign-slot picture { aspect-ratio: var(--rail-ratio); }
 }
 @media screen and (min-width: 1500px) {
-    .public-content { --rail-width: 160px; }
+    .public-content {
+        --rail-width: 160px;
+        --rail-ratio: 0.26666667;
+    }
 }
 @media print {
     .public-content { padding: 0; }
