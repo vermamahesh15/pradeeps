@@ -168,7 +168,7 @@ $flashSuccess = flash('success');
               </li>
               <li class="flex items-start gap-2.5">
                 <span class="w-5 h-5 rounded-full bg-primary/15 text-primary font-bold text-xs flex items-center justify-center shrink-0 mt-0.5">2</span>
-                <span><?= e(ps_text('फॉर्म में अपना नाम, मोबाइल नंबर, UTR नंबर और भुगतान का स्क्रीनशॉट अपलोड करें।', 'Enter your name, mobile number, UTR number, and upload the payment screenshot.')) ?></span>
+                <span><?= e(ps_text('फॉर्म में अपना नाम, मोबाइल नंबर, ईमेल पता, UTR नंबर और भुगतान का स्क्रीनशॉट अपलोड करें।', 'Enter your name, mobile number, email address, UTR number, and upload the payment screenshot.')) ?></span>
               </li>
               <li class="flex items-start gap-2.5">
                 <span class="w-5 h-5 rounded-full bg-primary/15 text-primary font-bold text-xs flex items-center justify-center shrink-0 mt-0.5">3</span>
@@ -181,7 +181,7 @@ $flashSuccess = flash('success');
               </li>
               <li class="flex items-start gap-2.5">
                 <span class="w-5 h-5 rounded-full bg-primary/15 text-primary font-bold text-xs flex items-center justify-center shrink-0 mt-0.5">2</span>
-                <span><?= e(ps_text('फॉर्म में अपना नाम और मोबाइल नंबर दर्ज कर सबमिट करें।', 'Enter your name and mobile number in the form and submit.')) ?></span>
+                <span><?= e(ps_text('फॉर्म में अपना नाम, मोबाइल नंबर और ईमेल पता दर्ज कर सबमिट करें।', 'Enter your name, mobile number, and email address in the form and submit.')) ?></span>
               </li>
               <li class="flex items-start gap-2.5">
                 <span class="w-5 h-5 rounded-full bg-primary/15 text-primary font-bold text-xs flex items-center justify-center shrink-0 mt-0.5">3</span>
@@ -227,13 +227,13 @@ $flashSuccess = flash('success');
                 </div>
               </div>
 
-              <!-- Optional Email & City/State -->
+              <!-- Email & City/State -->
               <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
                 <div>
-                  <label class="block font-label-md text-label-md text-on-surface font-semibold mb-1.5">
-                    <?= e(ps_text('ईमेल पता (वैकल्पिक)', 'Email Address (Optional)')) ?>
+                  <label for="seminar-email" class="block font-label-md text-label-md text-on-surface font-semibold mb-1.5">
+                    <?= e(ps_text('ईमेल पता *', 'Email Address *')) ?>
                   </label>
-                  <input type="email" name="email" placeholder="example@email.com" class="w-full px-4 py-3 rounded-xl bg-surface-container-low text-on-surface font-body-md text-body-md focus:outline-none focus:bg-pure-white focus:ring-2 focus:ring-primary-container border border-border-warm transition-all">
+                  <input type="email" id="seminar-email" name="email" autocomplete="email" required placeholder="example@email.com" class="w-full px-4 py-3 rounded-xl bg-surface-container-low text-on-surface font-body-md text-body-md focus:outline-none focus:bg-pure-white focus:ring-2 focus:ring-primary-container border border-border-warm transition-all">
                 </div>
                 <div>
                   <label class="block font-label-md text-label-md text-on-surface font-semibold mb-1.5">
@@ -286,9 +286,9 @@ $flashSuccess = flash('success');
                 <textarea name="notes" rows="2" placeholder="<?= e(ps_text('संगोष्ठी से जुड़ा कोई विषय या प्रश्न लिखें...', 'Any question or topic for the speaker...')) ?>" class="w-full px-4 py-3 rounded-xl bg-surface-container-low text-on-surface font-body-md text-body-md focus:outline-none focus:bg-pure-white focus:ring-2 focus:ring-primary-container border border-border-warm transition-all"></textarea>
               </div>
 
-              <button type="submit" class="w-full bg-[#14532D] hover:bg-[#0F3D21] text-white py-4 px-6 rounded-xl font-headline-sm text-headline-sm font-bold transition-all shadow-md hover:shadow-lg flex items-center justify-center gap-2 cursor-pointer">
-                <span class="material-symbols-outlined text-2xl">check_circle</span>
-                <span><?= e(ps_text('पंजीकरण पूर्ण करें व मीटिंग लिंक प्राप्त करें', 'Complete Registration & Get Meeting Link')) ?></span>
+              <button type="submit" class="w-full bg-[#14532D] hover:bg-[#0F3D21] py-4 px-6 rounded-xl font-headline-sm text-headline-sm font-bold transition-all shadow-md hover:shadow-lg flex items-center justify-center gap-2 cursor-pointer">
+                <span class="material-symbols-outlined text-2xl !text-pure-white" aria-hidden="true">check_circle</span>
+                <span class="!text-pure-white"><?= e(ps_text('पंजीकरण पूर्ण करें व मीटिंग लिंक प्राप्त करें', 'Complete Registration & Get Meeting Link')) ?></span>
               </button>
             </form>
           </div>

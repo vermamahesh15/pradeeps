@@ -1018,20 +1018,25 @@ class PageController
     {
         $fullName = trim($_POST['full_name'] ?? '');
         $phone = trim($_POST['phone'] ?? '');
-        $email = trim($_POST['email'] ?? '');
+        $email = is_string($_POST['email'] ?? null) ? trim($_POST['email']) : '';
         $cityState = trim($_POST['city_state'] ?? '');
         $occupation = trim($_POST['occupation'] ?? '');
         $transactionId = trim($_POST['transaction_id'] ?? '');
         $notes = trim($_POST['notes'] ?? '');
 
-        $seminar = $this->content->getSeminarSettings();
-        $amount = (float)($seminar['fee_amount'] ?? 0);
-        $isPaid = $amount > 0;
-
         if ($fullName === '' || $phone === '') {
             flash('error', ps_text('कृपया अपना नाम और मोबाइल नंबर अवश्य भरें।', 'Please fill in Full Name and Mobile Number.'));
             redirect('/seminar-registration');
         }
+
+        if (filter_var($email, FILTER_VALIDATE_EMAIL) === false) {
+            flash('error', ps_text('कृपया एक मान्य ईमेल पता दर्ज करें।', 'Please enter a valid email address.'));
+            redirect('/seminar-registration');
+        }
+
+        $seminar = $this->content->getSeminarSettings();
+        $amount = (float)($seminar['fee_amount'] ?? 0);
+        $isPaid = $amount > 0;
 
         $paymentScreenshot = null;
         if ($isPaid) {
