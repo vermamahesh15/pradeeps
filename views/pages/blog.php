@@ -6,45 +6,6 @@ $categories = $categories ?? [];
 ?>
 
 <div class="flex flex-col w-full">
-  <!-- Editorial Header Section -->
-  <div class="relative w-full bg-soft-meadow overflow-hidden py-10 md:py-14 border-b border-border-warm">
-    <div class="absolute -top-32 -left-20 w-96 h-96 bg-primary-fixed/40 rounded-full blur-3xl pointer-events-none"></div>
-    <div class="absolute top-10 right-0 w-80 h-80 bg-secondary-fixed/30 rounded-full blur-3xl pointer-events-none"></div>
-    
-    <div class="max-w-container-max mx-auto px-4 sm:px-8 relative z-10">
-      <!-- Breadcrumb -->
-      <nav class="flex items-center gap-2 font-label-md text-label-md text-text-muted mb-4" aria-label="Breadcrumb">
-        <a class="hover:text-primary transition-colors flex items-center gap-1" data-path="home" href="<?= e(base_url('/')) ?>">
-          <span class="material-symbols-outlined text-[16px]">home</span>
-          <span><?= e(ps_text('गृह (Home)', 'Home')) ?></span>
-        </a>
-        <span class="opacity-40">/</span>
-        <span class="text-deep-forest font-semibold"><?= e(ps_text('ब्लॉग एवं आलेख (Blog)', 'Blog & Articles')) ?></span>
-      </nav>
-      
-      <div class="flex flex-col space-y-4 max-w-4xl">
-        <div class="inline-flex items-center gap-2 self-start bg-primary-fixed/40 text-deep-forest px-3.5 py-1 rounded-full font-label-sm text-label-sm border border-border-warm font-semibold">
-          <span class="material-symbols-outlined text-[15px] text-primary-container" style="font-variation-settings: 'FILL' 1;">nature_people</span>
-          <span><?= e(ps_text('माटी की महक और वैचारिक चिंतन • डॉ. प्रदीप सारंग के आलेख', 'Fragrance of Soil & Reflections • Essays by Pradeep Sarang')) ?></span>
-        </div>
-        <h1 class="font-display-hero text-headline-lg md:text-display-hero text-deep-forest leading-tight tracking-tight font-bold">
-          <?= ps_text('गाँव की माटी, लोक-संस्कृति और पर्यावरण चेतना — <span class="text-primary-container">वैचारिक आलेख एवं संस्मरण</span>', 'Village Soil, Folk Culture & Ecological Consciousness — <span class="text-primary-container">Essays & Memoirs</span>') ?>
-        </h1>
-        <p class="font-body-lg text-body-lg text-text-muted leading-relaxed">
-          <?= e(ps_text('चार दशकों के ज़मीनी अनुभवों, अवधी लोक-जीवन की सच्चाइयों, पर्यावरण के गंभीर सवालों और मानवीय संवेदनाओं को शब्दों में पिरोता आलेख व चिंतन संकलन। यहाँ शब्द मात्र विचार नहीं, बल्कि जन-सरोकारों का जीवंत दस्तावेज हैं।', 'A collection weaving four decades of ground experience, Awadhi folk realities, environmental questions, and human empathy into living words.')) ?>
-        </p>
-
-        <!-- Search Bar -->
-        <div class="pt-2 max-w-xl">
-          <div class="relative w-full">
-            <span class="material-symbols-outlined absolute left-3.5 top-1/2 -translate-y-1/2 text-text-muted text-[20px]">search</span>
-            <input type="text" id="article-search" placeholder="<?= e(ps_text('आलेख, संस्मरण या शीर्षक खोजें...', 'Search articles, memoirs or topics...')) ?>" class="w-full pl-11 pr-4 py-3 rounded-xl border border-border-warm bg-pure-white text-on-surface font-body-md text-body-md placeholder-text-muted shadow-sm focus:outline-none focus:ring-2 focus:ring-primary-container">
-          </div>
-        </div>
-      </div>
-    </div>
-  </div>
-
   <!-- Category Filter Tabs & Blog Articles Grid -->
   <section class="max-w-container-max mx-auto px-4 sm:px-8 py-8 md:py-12 bg-cream-canvas w-full">
     <div class="flex items-center justify-between border-b border-border-warm pb-4 mb-8 overflow-x-auto">
@@ -144,27 +105,6 @@ $categories = $categories ?? [];
   (function() {
     const filterButtons = document.querySelectorAll('.cat-filter-btn');
     const articleCards = document.querySelectorAll('.article-card');
-    const searchInput = document.getElementById('article-search');
-
-    function filterArticles() {
-      const query = (searchInput ? searchInput.value.toLowerCase().trim() : '');
-      const activeBtn = document.querySelector('.cat-filter-btn.bg-deep-forest');
-      const activeCategory = activeBtn ? activeBtn.getAttribute('data-cat') : 'all';
-
-      articleCards.forEach(card => {
-        const cardCat = card.getAttribute('data-cat');
-        const cardText = card.innerText.toLowerCase();
-
-        const matchesCat = (activeCategory === 'all' || cardCat === activeCategory);
-        const matchesQuery = (!query || cardText.includes(query));
-
-        if (matchesCat && matchesQuery) {
-          card.style.display = 'flex';
-        } else {
-          card.style.display = 'none';
-        }
-      });
-    }
 
     filterButtons.forEach(btn => {
       btn.addEventListener('click', function() {
@@ -174,12 +114,12 @@ $categories = $categories ?? [];
         });
         this.classList.remove('bg-pure-white', 'text-on-surface');
         this.classList.add('bg-deep-forest', 'text-pure-white');
-        filterArticles();
+        const category = this.dataset.cat;
+        articleCards.forEach(card => {
+          card.style.display = category === 'all' || card.dataset.cat === category ? 'flex' : 'none';
+        });
       });
     });
 
-    if (searchInput) {
-      searchInput.addEventListener('input', filterArticles);
-    }
   })();
 </script>

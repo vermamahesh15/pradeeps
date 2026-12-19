@@ -655,15 +655,16 @@ $progressPercent = (int)round((($currentIndex + 1) / max(1, $totalArticles)) * 1
         ?>
         <article class="bg-pure-white border border-border-warm rounded-2xl overflow-hidden shadow-xs hover:shadow-md transition-all flex flex-col justify-between group">
           <div>
-            <div class="relative h-48 overflow-hidden bg-surface-container">
-              <img src="<?= e($relImg) ?>" alt="<?= e($relTitle) ?>" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300">
-              <span class="absolute top-3 left-3 px-2.5 py-1 rounded bg-deep-forest/90 text-pure-white font-label-sm text-label-sm shadow-sm font-semibold">
-                <?= e($relArt['category_name'] ?? ps_text('अवधी आलेख', 'Awadhi Article')) ?>
-              </span>
+            <div class="relative isolate w-full aspect-[16/10] overflow-hidden bg-surface-container">
+              <img src="<?= e($relImg) ?>" alt="" aria-hidden="true" class="absolute inset-0 w-full h-full object-cover scale-125 blur-2xl opacity-40 pointer-events-none" loading="lazy" onerror="this.hidden=true;">
+              <img src="<?= e($relImg) ?>" alt="<?= e($relTitle) ?>" class="relative block w-full h-full object-contain object-center" loading="lazy" onerror="this.onerror=null; this.src='<?= e(base_url('assets/images/slider_final_1.webp')) ?>';">
             </div>
             <div class="p-5 space-y-2">
-              <span class="font-label-sm text-label-sm text-text-muted">
+              <span class="block font-label-sm text-label-sm text-text-muted">
                 <?= !empty($relArt['published_at']) ? date('d M Y', strtotime($relArt['published_at'])) : date('d M Y') ?> • <?= e($relArt['reading_time'] ?? '8 min read') ?>
+              </span>
+              <span class="inline-block bg-soft-meadow text-deep-forest font-label-sm text-label-sm px-3 py-1 rounded-md font-bold">
+                <?= e($relArt['category_name'] ?? ps_text('अवधी आलेख', 'Awadhi Article')) ?>
               </span>
               <h3 class="font-headline-sm text-title-md text-on-surface group-hover:text-deep-forest transition-colors font-bold">
                 <?= e($relTitle) ?>
