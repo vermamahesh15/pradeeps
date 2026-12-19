@@ -17,6 +17,7 @@ $contentAmp = function_exists('ps_amp_content') ? ps_amp_content($post['content'
     $bookTitle = $postTitle;
     $bookAuthor = $postAuthor;
     $bookContent = trim($post['content'] ?? '') ?: ($post['excerpt'] ?? '');
+    $singleBookPage = max(1, (int)($_GET['book_page'] ?? 1));
     require __DIR__ . '/../partials/doha-book.php';
 else: ?>
 <article class="amp-card">

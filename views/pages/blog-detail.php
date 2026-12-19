@@ -438,46 +438,6 @@ $progressPercent = (int)round((($currentIndex + 1) / max(1, $totalArticles)) * 1
   </div>
 
   <!-- 4. POST-BOOK CONTENT AREA -->
-  <!-- 4A. Awadhi Lexicon Drawer -->
-  <section class="max-w-container-max mx-auto px-4 sm:px-8 py-space-2xl w-full">
-    <div class="bg-soft-meadow border border-border-warm rounded-2xl p-6 sm:p-8 shadow-sm relative overflow-hidden">
-      <div class="absolute top-0 right-0 w-32 h-32 bg-secondary/10 rounded-bl-full pointer-events-none"></div>
-      <div class="flex flex-col md:flex-row md:items-center justify-between gap-3 mb-6">
-        <div class="space-y-1">
-          <div class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#fdf3ef] text-secondary font-label-sm text-label-sm font-semibold">
-            <span class="material-symbols-outlined text-[15px]">translate</span>
-            <span><?= e(ps_text('अवधी लोक-शब्दावली मंजूषा (Awadhi Lexicon)', 'Awadhi Dialect Lexicon')) ?></span>
-          </div>
-          <h2 class="font-headline-md text-title-lg md:text-headline-md text-deep-forest font-bold">
-            <?= e(ps_text('इस संस्मरण में प्रयुक्त ठेठ अवधी शब्दों के अर्थ', 'Meanings of Authentic Awadhi Dialect Terms')) ?>
-          </h2>
-        </div>
-        <span class="font-label-sm text-label-sm text-text-muted">
-          <?= e(ps_text('बाराबंकी जनपद की बोलचाल से संकलित', 'Compiled from local Barabanki vernacular')) ?>
-        </span>
-      </div>
-
-      <!-- Vocabulary Grid: Dynamically Scanned & Generated for Each Approved Article -->
-      <?php foreach ($allArticles as $lexSpreadIdx => $lexArt): 
-        $lTitle = $lexArt['title'] ?? '';
-        $lContent = $lexArt['content'] ?? ($lexArt['excerpt'] ?? '');
-        $lexiconItems = get_awadhi_lexicon_for_post($lTitle, $lContent);
-      ?>
-      <div class="lexicon-deck <?= $lexSpreadIdx === $currentIndex ? 'grid' : 'hidden' ?> grid-cols-1 sm:grid-cols-2 lg:grid-cols-6 gap-3.5" data-lex-spread="<?= $lexSpreadIdx ?>">
-        <?php foreach ($lexiconItems as $idx => $lexItem): ?>
-        <div class="p-4 bg-pure-white rounded-xl shadow-xs border border-border-warm hover:shadow-md transition-shadow">
-          <span class="<?= $idx % 2 === 0 ? 'text-secondary' : 'text-deep-forest' ?> font-bold font-headline-sm text-title-md"><?= e($lexItem['word']) ?></span>
-          <span class="block text-text-muted text-[11px] font-semibold mt-0.5"><?= e($lexItem['type'] ?? 'संज्ञा • Awadhi') ?></span>
-          <p class="font-body-sm text-body-sm text-on-surface mt-2">
-            <?= e(ps_text($lexItem['meaning_hi'], $lexItem['meaning_en'] ?? $lexItem['meaning_hi'])) ?>
-          </p>
-        </div>
-        <?php endforeach; ?>
-      </div>
-      <?php endforeach; ?>
-    </div>
-  </section>
-
   <!-- 4B. Social Share Strip -->
   <section class="max-w-container-max mx-auto px-4 sm:px-8 pb-space-2xl w-full">
     <div class="bg-pure-white border border-border-warm rounded-2xl p-5 sm:p-6 shadow-sm flex flex-col md:flex-row items-center justify-between gap-4">
@@ -860,9 +820,19 @@ $progressPercent = (int)round((($currentIndex + 1) / max(1, $totalArticles)) * 1
     const hotzoneLeft = document.getElementById('hotzone-left');
     const hotzoneRight = document.getElementById('hotzone-right');
 
-    function updateControls() {
-      const isFirst = currentSpreadIndex === 0;
-      const isLast = currentSpreadIndex === totalSpreads - 1;
+    const narrowBook = window.matchMedia('(max-width: 760px)');
+    const pageNumeral = new Intl.NumberFormat('hi-IN-u-nu-deva', {useGrouping: false});
+    let firstLeaf = 0;
+    function visibleLeafCount() {
+      return narrowBook.matches ? 1 : 2;
+    }
+
+    function updatePageControls() {
+      const leaves = spreads[currentSpreadIndex].querySelectorAll('.doha-leaf');
+      const end = Math.min(firstLeaf + visibleLeafCount(), leaves.length);
+      leaves.forEach((leaf, i) => { leaf.hidden = i < firstLeaf || i >= end; });
+      const isFirst = leaves.length ? firstLeaf === 0 : currentSpreadIndex === 0;
+      const isLast = leaves.length ? end === leaves.length : currentSpreadIndex === totalSpreads - 1;
 
       if (btnPrev) btnPrev.disabled = isFirst;
       if (btnNext) btnNext.disabled = isLast;
@@ -871,10 +841,22 @@ $progressPercent = (int)round((($currentIndex + 1) / max(1, $totalArticles)) * 1
       if (btnBinderPrev) btnBinderPrev.disabled = isFirst;
       if (btnBinderNext) btnBinderNext.disabled = isLast;
 
-      const meta = spreadMetadata[currentSpreadIndex] || spreadMetadata[0];
-      if (pageBadge) pageBadge.textContent = meta.pagesDisplay;
-      if (topPageBadge) topPageBadge.textContent = meta.pagesDisplay;
-      if (binderPageBadge) binderPageBadge.textContent = meta.pagesDisplay;
+      let counter = spreadMetadata[currentSpreadIndex].pagesDisplay;
+      if (leaves.length) {
+        const startLabel = pageNumeral.format(firstLeaf + 1);
+        const range = end === firstLeaf + 1 ? startLabel : startLabel + '–' + pageNumeral.format(end);
+        counter = range + ' / ' + pageNumeral.format(leaves.length);
+      }
+      for (const badge of [pageBadge, topPageBadge, binderPageBadge]) {
+        if (badge) badge.textContent = counter;
+      }
+      const fraction = leaves.length ? end / leaves.length : (currentSpreadIndex + 1) / totalSpreads;
+      if (progressBar) progressBar.style.width = Math.round(fraction * 100) + '%';
+    }
+
+    function updateControls() {
+      updatePageControls();
+      const meta = spreadMetadata[currentSpreadIndex];
 
       if (crumbCat) crumbCat.textContent = meta.crumbCat;
       if (crumbTitle) crumbTitle.textContent = meta.crumbTitle;
@@ -891,22 +873,6 @@ $progressPercent = (int)round((($currentIndex + 1) / max(1, $totalArticles)) * 1
       if (commentStoryPrompt && meta.crumbTitle) {
         commentStoryPrompt.textContent = meta.crumbTitle;
       }
-
-      // Update active lexicon deck
-      document.querySelectorAll('[data-lex-spread]').forEach(deck => {
-        const sIdx = parseInt(deck.getAttribute('data-lex-spread'), 10);
-        if (sIdx === currentSpreadIndex) {
-          deck.classList.remove('hidden');
-          deck.classList.add('grid');
-        } else {
-          deck.classList.remove('grid');
-          deck.classList.add('hidden');
-        }
-      });
-
-      // update reading progress
-      const percent = Math.round(((currentSpreadIndex + 1) / totalSpreads) * 100);
-      if (progressBar) progressBar.style.width = percent + '%';
 
       // Update URL and social share URLs without reloading page
       if (meta.slug) {
@@ -1005,6 +971,7 @@ $progressPercent = (int)round((($currentIndex + 1) / max(1, $totalArticles)) * 1
         }, 50);
       }
 
+      firstLeaf = 0;
       currentSpreadIndex = targetIndex;
       updateControls();
 
@@ -1013,15 +980,34 @@ $progressPercent = (int)round((($currentIndex + 1) / max(1, $totalArticles)) * 1
       }, 1200);
     }
 
+    narrowBook.addEventListener('change', () => {
+      firstLeaf -= firstLeaf % visibleLeafCount();
+      updatePageControls();
+    });
+
+    function turnPage(step, shouldScroll) {
+      if (isAnimating) return;
+      const leaves = spreads[currentSpreadIndex].querySelectorAll('.doha-leaf');
+      if (leaves.length) {
+        const target = firstLeaf + step * visibleLeafCount();
+        if (target < 0 || target >= leaves.length) return;
+        firstLeaf = target;
+        updatePageControls();
+        if (shouldScroll) scrollToTopOfBook();
+      } else {
+        flipToSpread(currentSpreadIndex + step, step > 0 ? 'forward' : 'backward', shouldScroll);
+      }
+    }
+
     // Next / Prev actions
-    if (btnNext) btnNext.addEventListener('click', () => flipToSpread(currentSpreadIndex + 1, 'forward', true));
-    if (btnPrev) btnPrev.addEventListener('click', () => flipToSpread(currentSpreadIndex - 1, 'backward', true));
-    if (btnTopNext) btnTopNext.addEventListener('click', () => flipToSpread(currentSpreadIndex + 1, 'forward', false));
-    if (btnTopPrev) btnTopPrev.addEventListener('click', () => flipToSpread(currentSpreadIndex - 1, 'backward', false));
-    if (btnBinderNext) btnBinderNext.addEventListener('click', () => flipToSpread(currentSpreadIndex + 1, 'forward', false));
-    if (btnBinderPrev) btnBinderPrev.addEventListener('click', () => flipToSpread(currentSpreadIndex - 1, 'backward', false));
-    if (hotzoneRight) hotzoneRight.addEventListener('click', () => flipToSpread(currentSpreadIndex + 1, 'forward', true));
-    if (hotzoneLeft) hotzoneLeft.addEventListener('click', () => flipToSpread(currentSpreadIndex - 1, 'backward', true));
+    if (btnNext) btnNext.addEventListener('click', () => turnPage(1, true));
+    if (btnPrev) btnPrev.addEventListener('click', () => turnPage(-1, true));
+    if (btnTopNext) btnTopNext.addEventListener('click', () => turnPage(1, false));
+    if (btnTopPrev) btnTopPrev.addEventListener('click', () => turnPage(-1, false));
+    if (btnBinderNext) btnBinderNext.addEventListener('click', () => turnPage(1, false));
+    if (btnBinderPrev) btnBinderPrev.addEventListener('click', () => turnPage(-1, false));
+    if (hotzoneRight) hotzoneRight.addEventListener('click', () => turnPage(1, true));
+    if (hotzoneLeft) hotzoneLeft.addEventListener('click', () => turnPage(-1, true));
 
     // Table of Contents Drawer Modal interactions
     const tocModal = document.getElementById('toc-modal');
@@ -1066,9 +1052,9 @@ $progressPercent = (int)round((($currentIndex + 1) / max(1, $totalArticles)) * 1
     window.addEventListener('keydown', (e) => {
       if (['INPUT', 'TEXTAREA'].includes(document.activeElement?.tagName)) return;
       if (e.key === 'ArrowRight') {
-        flipToSpread(currentSpreadIndex + 1, 'forward', true);
+        turnPage(1, true);
       } else if (e.key === 'ArrowLeft') {
-        flipToSpread(currentSpreadIndex - 1, 'backward', true);
+        turnPage(-1, true);
       } else if (e.key === 'Escape') {
         closeToc();
       }

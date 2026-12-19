@@ -2373,7 +2373,7 @@ $metrics = $content->metrics();
                                                     <input class="form-check-input" type="checkbox" id="dohaBook" name="is_doha_book" value="1" aria-describedby="dohaBookHelp" <?= !empty($editBlog['is_doha_book']) ? 'checked' : '' ?>>
                                                     <label class="form-check-label fw-semibold" for="dohaBook">Display as an Awadhi doha book</label>
                                                 </div>
-                                                <small class="form-text" id="dohaBookHelp">Use one paragraph per doha. Press Shift+Enter between its lines. The reader numbers the dohas and places two on each page.</small>
+                                                <small class="form-text" id="dohaBookHelp">For numbered verses, enter (1), (2), etc. before each complete verse. Its lines can span several paragraphs. For unnumbered verses, use one paragraph per verse and Shift+Enter between lines.</small>
                                             </div>
                                             <div class="col-12">
                                                 <label class="form-label font-semibold">Full Content *</label>
