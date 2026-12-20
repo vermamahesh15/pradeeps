@@ -49,8 +49,14 @@ $override = strtoupper($_POST['_method'] ?? '') ?: $method;
 
 if ($path === '/sitemap.xml') {
     header('Content-Type: application/xml; charset=utf-8');
-    if (file_exists(__DIR__ . '/sitemap.xml')) {
-        echo file_get_contents(__DIR__ . '/sitemap.xml');
+    $sitemapFile = __DIR__ . '/sitemap.xml';
+    // Refresh at most once per day when crawlers or visitors request the sitemap.
+    // Blog create/update/delete also regenerates it immediately through Blog.php.
+    if (!is_file($sitemapFile) || filemtime($sitemapFile) < time() - 86400) {
+        ps_generate_sitemap($blogModel, $contentModel);
+    }
+    if (is_file($sitemapFile)) {
+        readfile($sitemapFile);
     } else {
         echo '<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"><url><loc>' . htmlspecialchars(base_url('/')) . '</loc></url></urlset>';
     }

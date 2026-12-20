@@ -1,8 +1,34 @@
 <?php
 declare(strict_types=1);
 
+// Preserve supplied introductory page breaks. The explicit Main Content marker
+// starts the original doha-only layout on a fresh page.
+$plainContent = preg_replace('~</?(?:p|div|li|h[1-6]|blockquote)\b[^>]*>~i', "\n", $bookContent);
+$plainContent = preg_replace('~<br\b[^>]*>~i', "\n", $plainContent);
+$plainContent = str_replace(["\r\n", "\r", "\u{00a0}"], ["\n", "\n", ' '], html_entity_decode(strip_tags($plainContent), ENT_QUOTES | ENT_HTML5, 'UTF-8'));
+$pageMarker = '/^\h*=+\h*पृष्ठ\h*([0-9०-९]+)\h*=+\h*$/mu';
+$introPages = [];
+$mainContent = $bookContent;
+$mainMarker = '/^\h*=+\h*Main\h+Content\h*=+\h*$/mi';
+$mainMarkerFound = preg_match($mainMarker, $plainContent, $mainMatch, PREG_OFFSET_CAPTURE) === 1;
+if ($mainMarkerFound) {
+    $mainOffset = $mainMatch[0][1];
+    $introText = trim(substr($plainContent, 0, $mainOffset));
+    $mainContent = trim(substr($plainContent, $mainOffset + strlen($mainMatch[0][0])));
+    if (preg_match($pageMarker, $introText)) {
+        $pageParts = preg_split($pageMarker, $introText, -1, PREG_SPLIT_DELIM_CAPTURE);
+        if (trim($pageParts[0]) !== '') $introPages[] = ['number' => null, 'text' => trim($pageParts[0])];
+        for ($i = 1; $i < count($pageParts); $i += 2) {
+            $pageText = trim($pageParts[$i + 1] ?? '');
+            if ($pageText !== '') $introPages[] = ['number' => $pageParts[$i], 'text' => $pageText];
+        }
+    } elseif ($introText !== '') {
+        $introPages[] = ['number' => null, 'text' => $introText];
+    }
+}
+
 // Keep editor paragraphs and line breaks until the printed verse markers are grouped.
-$verseText = preg_replace('~</?(?:p|div|li|h[1-6]|blockquote)\b[^>]*>~i', "\n\n", $bookContent);
+$verseText = $mainMarkerFound ? $mainContent : preg_replace('~</?(?:p|div|li|h[1-6]|blockquote)\b[^>]*>~i', "\n\n", $bookContent);
 $verseText = preg_replace('~<br\b[^>]*>~i', "\n", $verseText);
 $verseText = str_replace(["\r\n", "\r", "\u{00a0}"], ["\n", "\n", ' '], html_entity_decode(strip_tags($verseText), ENT_QUOTES | ENT_HTML5, 'UTF-8'));
 $numerals = ['०','१','२','३','४','५','६','७','८','९'];
@@ -28,10 +54,16 @@ if (preg_match($marker, $verseText)) {
     }
 }
 $leaves = array_chunk($verses, 2) ?: [[]];
-$pageCount = count($leaves);
+$bookPages = [];
+foreach ($introPages as $page) $bookPages[] = ['type' => 'intro', 'page' => $page];
+foreach ($leaves as $leaf) $bookPages[] = ['type' => 'doha', 'page' => $leaf];
+$pageCount = count($bookPages);
 if (isset($singleBookPage)) {
-    $singleBookPage = min($singleBookPage, $pageCount);
-    $leaves = array_slice($leaves, $singleBookPage - 1, 1, true);
+    $singleBookPage = min(max(1, $singleBookPage), max(1, $pageCount));
+    $selectedBookPage = $singleBookPage - 1;
+    $bookPages = array_slice($bookPages, $selectedBookPage, 1);
+} else {
+    $selectedBookPage = null;
 }
 ?>
 <article class="doha-book<?= isset($singleBookPage) ? ' doha-book-single' : '' ?>" lang="awa">
@@ -40,11 +72,15 @@ if (isset($singleBookPage)) {
         <p><?= e($bookAuthor) ?></p>
     </header>
     <div class="doha-leaves">
-        <?php foreach ($leaves as $pageIndex => $leaf): ?>
+        <?php foreach ($bookPages as $pageIndex => $bookPage): ?>
             <section class="doha-leaf">
                 <div class="doha-running-title"><?= e($bookTitle) ?></div>
+                <?php if ($bookPage['type'] === 'intro'): ?>
+                    <div class="doha-frame prose-book font-headline-sm doha-page-copy"><?= nl2br(e($bookPage['page']['text']), false) ?></div>
+                    <div class="doha-folio"><?= e($bookPage['page']['number'] ?? strtr((string)(($selectedBookPage ?? $pageIndex) + 1), $numerals)) ?></div>
+                <?php else: ?>
                 <div class="doha-frame prose-book font-headline-sm">
-                    <?php foreach ($leaf as $verse): ?>
+                    <?php foreach ($bookPage['page'] as $verse): ?>
                         <div class="doha-stanza">
                             <?php if ($verse['number'] !== null): ?>
                                 <span class="doha-number">(<?= e($verse['number']) ?>)</span>
@@ -53,7 +89,8 @@ if (isset($singleBookPage)) {
                         </div>
                     <?php endforeach; ?>
                 </div>
-                <div class="doha-folio"><?= strtr((string)($pageIndex + 1), $numerals) ?></div>
+                <div class="doha-folio"><?= strtr((string)(($selectedBookPage ?? $pageIndex) + 1), $numerals) ?></div>
+                <?php endif; ?>
             </section>
         <?php endforeach; ?>
     </div>

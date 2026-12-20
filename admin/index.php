@@ -2373,7 +2373,7 @@ $metrics = $content->metrics();
                                                     <input class="form-check-input" type="checkbox" id="dohaBook" name="is_doha_book" value="1" aria-describedby="dohaBookHelp" <?= !empty($editBlog['is_doha_book']) ? 'checked' : '' ?>>
                                                     <label class="form-check-label fw-semibold" for="dohaBook">Display as an Awadhi doha book</label>
                                                 </div>
-                                                <small class="form-text" id="dohaBookHelp">For numbered verses, enter (1), (2), etc. before each complete verse. Its lines can span several paragraphs. For unnumbered verses, use one paragraph per verse and Shift+Enter between lines.</small>
+                                                <small class="form-text" id="dohaBookHelp">For introductory pages, place a marker such as <code>===== पृष्ठ 3 =====</code> at the start of each supplied page. After the introduction, add <code>===== Main Content =====</code> on its own line. The doha-only section then starts on a new page and keeps the existing two-dohas-per-page layout. Number each doha as (1), (2), etc.</small>
                                             </div>
                                             <div class="col-12">
                                                 <label class="form-label font-semibold">Full Content *</label>
