@@ -1,31 +1,65 @@
 <?php
 declare(strict_types=1);
 
-// Preserve supplied introductory page breaks. The explicit Main Content marker
-// starts the original doha-only layout on a fresh page.
-$plainContent = preg_replace('~</?(?:p|div|li|h[1-6]|blockquote)\b[^>]*>~i', "\n", $bookContent);
-$plainContent = preg_replace('~<br\b[^>]*>~i', "\n", $plainContent);
-$plainContent = str_replace(["\r\n", "\r", "\u{00a0}"], ["\n", "\n", ' '], html_entity_decode(strip_tags($plainContent), ENT_QUOTES | ENT_HTML5, 'UTF-8'));
-$pageMarker = '/^\h*=+\h*पृष्ठ\h*([0-9०-९]+)\h*=+\h*$/mu';
+// Preserve supplied introductory page breaks and rich text. The Main Content
+// marker hands off to the original plain text doha renderer on a fresh page.
+$pageMarker = '~(?:<p\b[^>]*>\s*)?=+\s*पृष्ठ\s*([0-9०-९]+)\s*=+\s*(?:</p>)?~u';
+$mainMarker = '~(?:<p\b[^>]*>\s*)?=+\s*Main\s+Content\s*=+\s*(?:</p>)?~i';
 $introPages = [];
 $mainContent = $bookContent;
-$mainMarker = '/^\h*=+\h*Main\h+Content\h*=+\h*$/mi';
-$mainMarkerFound = preg_match($mainMarker, $plainContent, $mainMatch, PREG_OFFSET_CAPTURE) === 1;
+$mainMarkerFound = preg_match($mainMarker, $bookContent, $mainMatch, PREG_OFFSET_CAPTURE) === 1;
 if ($mainMarkerFound) {
     $mainOffset = $mainMatch[0][1];
-    $introText = trim(substr($plainContent, 0, $mainOffset));
-    $mainContent = trim(substr($plainContent, $mainOffset + strlen($mainMatch[0][0])));
-    if (preg_match($pageMarker, $introText)) {
-        $pageParts = preg_split($pageMarker, $introText, -1, PREG_SPLIT_DELIM_CAPTURE);
-        if (trim($pageParts[0]) !== '') $introPages[] = ['number' => null, 'text' => trim($pageParts[0])];
-        for ($i = 1; $i < count($pageParts); $i += 2) {
-            $pageText = trim($pageParts[$i + 1] ?? '');
-            if ($pageText !== '') $introPages[] = ['number' => $pageParts[$i], 'text' => $pageText];
+    $introText = trim(substr($bookContent, 0, $mainOffset));
+    $mainContent = trim(substr($bookContent, $mainOffset + strlen($mainMatch[0][0])));
+    if (preg_match_all($pageMarker, $introText, $pageMatches, PREG_OFFSET_CAPTURE)) {
+        $firstPageOffset = $pageMatches[0][0][1];
+        if (trim(substr($introText, 0, $firstPageOffset)) !== '') {
+            $introPages[] = ['number' => null, 'html' => trim(substr($introText, 0, $firstPageOffset))];
+        }
+        foreach ($pageMatches[0] as $index => [$matchedMarker, $markerOffset]) {
+            $pageStart = $markerOffset + strlen($matchedMarker);
+            $pageEnd = $pageMatches[0][$index + 1][1] ?? strlen($introText);
+            $pageHtml = trim(substr($introText, $pageStart, $pageEnd - $pageStart));
+            if ($pageHtml !== '') $introPages[] = ['number' => $pageMatches[1][$index][0], 'html' => $pageHtml];
         }
     } elseif ($introText !== '') {
-        $introPages[] = ['number' => null, 'text' => $introText];
+        $introPages[] = ['number' => null, 'html' => $introText];
     }
 }
+
+// Keep only editorial formatting needed for the book pages; discard scripts,
+// event handlers, links, and arbitrary CSS from the stored rich text.
+$formatIntroHtml = static function (string $html): string {
+    $html = strip_tags($html, '<p><div><br><strong><b><em><i><u><span><h1><h2><h3><h4><h5><h6><blockquote><ul><ol><li>');
+    return preg_replace_callback('~<([a-z][a-z0-9]*)(\s[^>]*)?>~i', static function (array $tagMatch): string {
+        $tag = strtolower($tagMatch[1]);
+        $attributes = $tagMatch[2] ?? '';
+        $styles = [];
+        if (preg_match('~\bstyle\s*=\s*(["\'])(.*?)\1~is', $attributes, $styleMatch)) {
+            foreach (explode(';', $styleMatch[2]) as $declaration) {
+                if (!str_contains($declaration, ':')) continue;
+                [$property, $value] = array_map('trim', explode(':', $declaration, 2));
+                $property = strtolower($property);
+                $value = strtolower($value);
+                if ($property === 'text-align' && in_array($value, ['left', 'right', 'center', 'justify', 'start', 'end'], true)) {
+                    $styles[] = 'text-align:' . $value;
+                } elseif ($property === 'font-weight' && in_array($value, ['normal', 'bold', '600', '700', '800', '900'], true)) {
+                    $styles[] = 'font-weight:' . $value;
+                } elseif ($property === 'font-style' && in_array($value, ['normal', 'italic'], true)) {
+                    $styles[] = 'font-style:' . $value;
+                } elseif ($property === 'text-decoration' && in_array($value, ['none', 'underline', 'line-through'], true)) {
+                    $styles[] = 'text-decoration:' . $value;
+                }
+            }
+        }
+        if (preg_match('~\balign\s*=\s*(["\']?)(left|right|center|justify)\1~i', $attributes, $alignMatch)) {
+            $styles[] = 'text-align:' . strtolower($alignMatch[2]);
+        }
+        $styleAttribute = $styles ? ' style="' . e(implode(';', array_unique($styles))) . '"' : '';
+        return '<' . $tag . $styleAttribute . '>';
+    }, $html) ?? '';
+};
 
 // Keep editor paragraphs and line breaks until the printed verse markers are grouped.
 $verseText = $mainMarkerFound ? $mainContent : preg_replace('~</?(?:p|div|li|h[1-6]|blockquote)\b[^>]*>~i', "\n\n", $bookContent);
@@ -76,7 +110,7 @@ if (isset($singleBookPage)) {
             <section class="doha-leaf">
                 <div class="doha-running-title"><?= e($bookTitle) ?></div>
                 <?php if ($bookPage['type'] === 'intro'): ?>
-                    <div class="doha-frame prose-book font-headline-sm doha-page-copy"><?= nl2br(e($bookPage['page']['text']), false) ?></div>
+                    <div class="doha-frame prose-book font-headline-sm doha-page-copy"><?= $formatIntroHtml($bookPage['page']['html']) ?></div>
                     <div class="doha-folio"><?= e($bookPage['page']['number'] ?? strtr((string)(($selectedBookPage ?? $pageIndex) + 1), $numerals)) ?></div>
                 <?php else: ?>
                 <div class="doha-frame prose-book font-headline-sm">
