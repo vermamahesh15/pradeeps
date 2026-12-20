@@ -189,7 +189,7 @@ class BlogController
     private function sanitizeBlogData(array $input): array
     {
         $author = trim((string) ($input['author'] ?? ''));
-        if (is_role('super_admin') || ($_SESSION['user_role'] ?? '') === 'super_admin' || $author === 'Super Admin' || $author === '') {
+        if ($author === 'Super Admin' || $author === '') {
             $author = 'डॉ. प्रदीप सारंग';
         }
 

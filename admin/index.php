@@ -294,12 +294,12 @@ if (is_post()) {
                 $blogData['slug'] = $blogModel->normalizeSlug($slugBase, $isEdit ? $id : null);
             }
 
-            // Articles generated/created by Super Admin or titled Super Admin default to डॉ. प्रदीप सारंग
+            // Keep an explicitly entered display name even when no user profile exists.
             $authorInput = trim($_POST['author'] ?? '');
-            if (is_role('super_admin') || ($_SESSION['user_role'] ?? '') === 'super_admin' || $authorInput === 'Super Admin') {
-                $blogData['author'] = 'डॉ. प्रदीप सारंग';
-            } elseif (!empty($authorInput)) {
+            if ($authorInput !== '' && $authorInput !== 'Super Admin') {
                 $blogData['author'] = ps_decode_entities($authorInput);
+            } elseif (is_role('super_admin') || ($_SESSION['user_role'] ?? '') === 'super_admin' || $authorInput === 'Super Admin') {
+                $blogData['author'] = 'डॉ. प्रदीप सारंग';
             } elseif ($isEdit && !empty($existing['author']) && $existing['author'] !== 'Super Admin') {
                 $blogData['author'] = $existing['author'];
             } else {
@@ -2461,7 +2461,7 @@ $metrics = $content->metrics();
                                         </div>
                                         <div class="mb-3">
                                             <label class="form-label font-semibold">Author Name</label>
-                                            <input type="text" name="author" class="form-control" value="<?= e(is_role('super_admin') ? 'डॉ. प्रदीप सारंग' : (($editBlog && !empty($editBlog['author']) && $editBlog['author'] !== 'Super Admin') ? $editBlog['author'] : (($_SESSION['user_name'] ?? '') === 'Super Admin' ? 'डॉ. प्रदीप सारंग' : ($_SESSION['user_name'] ?? 'डॉ. प्रदीप सारंग')))) ?>" placeholder="Author Name">
+                                            <input type="text" name="author" class="form-control" value="<?= e(($editBlog && !empty($editBlog['author']) && $editBlog['author'] !== 'Super Admin') ? $editBlog['author'] : 'डॉ. प्रदीप सारंग') ?>" placeholder="Author Name">
                                             <small class="text-muted">Display name of the author writing this article.</small>
                                         </div>
                                         <div class="d-grid gap-2">

@@ -42,7 +42,7 @@ class Blog extends BaseModel
         $items = $stmt->fetchAll();
         foreach ($items as &$item) {
             $authorName = !empty($item['author']) ? $item['author'] : (!empty($item['author_name']) ? $item['author_name'] : 'डॉ. प्रदीप सारंग');
-            if ($authorName === 'Super Admin' || (isset($item['author_id']) && (int)$item['author_id'] === 1)) {
+            if ($authorName === 'Super Admin') {
                 $authorName = 'डॉ. प्रदीप सारंग';
             }
             $item['author'] = $authorName;
@@ -215,7 +215,7 @@ class Blog extends BaseModel
     {
         if (!$this->db) return 0;
         $authorName = !empty($data['author']) ? $data['author'] : (!empty($data['author_name']) ? $data['author_name'] : ($_SESSION['user_name'] ?? 'डॉ. प्रदीप सारंग'));
-        if ($authorName === 'Super Admin' || ($_SESSION['user_role'] ?? '') === 'super_admin' || (isset($data['author_id']) && (int)$data['author_id'] === 1)) {
+        if ($authorName === 'Super Admin') {
             $authorName = 'डॉ. प्रदीप सारंग';
         }
         
@@ -288,7 +288,7 @@ class Blog extends BaseModel
     {
         if (!$this->db) return false;
         $authorName = !empty($data['author']) ? $data['author'] : (!empty($data['author_name']) ? $data['author_name'] : ($_SESSION['user_name'] ?? 'डॉ. प्रदीप सारंग'));
-        if ($authorName === 'Super Admin' || ($_SESSION['user_role'] ?? '') === 'super_admin' || (isset($data['author_id']) && (int)$data['author_id'] === 1)) {
+        if ($authorName === 'Super Admin') {
             $authorName = 'डॉ. प्रदीप सारंग';
         }
         $whereSql = is_numeric($id) ? 'WHERE id = :id' : 'WHERE slug = :id';
