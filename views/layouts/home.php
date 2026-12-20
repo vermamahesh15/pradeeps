@@ -81,7 +81,7 @@ $isNotFoundPage = basename($viewFile) === '404.php' || http_response_code() >= 4
     <noscript><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css"></noscript>
 
     <?php if ($isHomePage): ?>
-        <link rel="preload" as="image" href="<?= e(base_url('uploads/69eddd34de768_pradeepsarang.webp')) ?>" fetchpriority="high">
+        <link rel="preload" as="image" href="<?= e(base_url('assets/images/slider_final_1.webp')) ?>" fetchpriority="high">
     <?php endif; ?>
 
     <!-- Tailwind CSS with custom Design Tokens (suppress console warning for Best Practices) -->
@@ -94,7 +94,7 @@ $isNotFoundPage = basename($viewFile) === '404.php' || http_response_code() >= 4
       };
     })();
     </script>
-    <script src="https://cdn.tailwindcss.com" defer></script>
+    <script src="https://cdn.tailwindcss.com"></script>
     <script id="tailwind-config">
     tailwind.config = {
         darkMode: "class",
