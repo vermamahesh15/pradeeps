@@ -308,6 +308,80 @@ if (!function_exists('setting')) {
     }
 }
 
+if (!function_exists('ps_ads_page_type')) {
+    function ps_ads_page_type(?array $post = null): ?string
+    {
+        $path = strtolower(rtrim(current_path(), '/') ?: '/');
+        if (http_response_code() >= 400 || preg_match('#^/(admin|api)(/|$)#', $path)) return null;
+        if ($path === '/') return 'home';
+        if (in_array($path, ['/blog', '/blog-and-thoughts'], true)) return 'literature_listing';
+        if (preg_match('#^/blog/[^/]+$#', $path)) {
+            if (!empty($post['id']) && !empty($post['is_doha_book'])) return 'book_reader';
+            $languages = json_decode((string)setting('ads_article_languages', '{}'), true);
+            $language = !empty($post['id']) && is_array($languages) ? ($languages[(string)$post['id']] ?? '') : '';
+            if ($language === '' && preg_match('/awadhi|अवधी/iu', (string)($post['category_name'] ?? ''))) $language = 'Awadhi';
+            return strtolower((string)$language) === 'awadhi' ? 'awadhi' : 'hindi_articles';
+        }
+        if (preg_match('#^/campaigns/[^/]+$#', $path)) return 'campaign_detail';
+        if (in_array($path, ['/portfolio', '/gallery', '/photo-gallery'], true)) return 'gallery';
+        if (in_array($path, ['/videos', '/video-gallery', '/youtube-videos'], true) || preg_match('#^/(videos|video)/[^/]+$#', $path)) return 'video_details';
+        if (preg_match('#^/(donation|donate|donate-now)(/|$)#', $path)) return null;
+        if (preg_match('#^/(volunteer|membership|membership-registration|member-registration|join)(/|$)#', $path)) return null;
+        if (in_array($path, ['/seminar-registration', '/online-seminar', '/seminar'], true)) return null;
+        if (preg_match('#^/(cookie-policy|cookies|editorial-policy|privacy-policy|privacy|terms-and-conditions|terms|terms-of-service|disclaimer)(/|$)#', $path)) return null;
+        return null;
+    }
+}
+
+if (!function_exists('ps_ads_article_allowed')) {
+    function ps_ads_article_allowed(?array $post = null): bool
+    {
+        if ($post === null) return true;
+        $languages = json_decode((string)setting('ads_article_languages', '{}'), true);
+        $language = !empty($post['id']) && is_array($languages) ? ($languages[(string)$post['id']] ?? '') : '';
+        if ($language === '' && (!empty($post['is_doha_book']) || preg_match('/awadhi|अवधी/iu', (string)($post['category_name'] ?? '')))) $language = 'Awadhi';
+        if (strtolower((string)$language) === 'awadhi') return false;
+        $disabledIds = array_filter(array_map('intval', explode(',', (string)setting('ads_article_disabled_ids', ''))));
+        if (!empty($post['id']) && in_array((int)$post['id'], $disabledIds, true)) return false;
+        if ((string)setting('ads_sensitive_exclusion', '1') !== '1') return true;
+        $content = (string)($post['title'] ?? '') . ' ' . (string)($post['excerpt'] ?? '') . ' ' . strip_tags((string)($post['content'] ?? ''));
+        return !preg_match('/\b(violence|sexual|adult|gambling|drugs|weapon|suicide|hate|abuse)\b|हिंसा|यौन|अश्लील|जुआ|नशा|आत्महत्या|घृणा|दुर्व्यवहार/iu', $content);
+    }
+}
+
+if (!function_exists('ps_ads_allowed')) {
+    function ps_ads_allowed(string $slot, ?array $post = null): bool
+    {
+        if ((string)setting('ads_enabled', '0') !== '1') return false;
+        $pageType = ps_ads_page_type($post);
+        if ($pageType === null || (string)setting('ads_page_' . $pageType, '0') !== '1') return false;
+        $slotFlag = [
+            'header' => 'ads_header_enabled', 'footer' => 'ads_footer_enabled',
+            'left' => 'ads_left_gutter_enabled', 'right' => 'ads_right_gutter_enabled',
+            'in_article' => 'ads_in_article_enabled',
+        ][$slot] ?? '';
+        if ($slotFlag === '' || (string)setting($slotFlag, '0') !== '1') return false;
+        if (!ps_ads_article_allowed($post)) return false;
+        return true;
+    }
+}
+
+if (!function_exists('ps_render_ad')) {
+    function ps_render_ad(string $slot, ?array $post = null): void
+    {
+        if (!ps_ads_allowed($slot, $post)) return;
+        $slotKey = ['header' => 'ads_header_slot', 'footer' => 'ads_footer_slot', 'left' => 'ads_left_slot', 'right' => 'ads_right_slot', 'in_article' => 'ads_in_article_slot'][$slot] ?? '';
+        $publisher = preg_replace('/^ca-/', '', trim((string)setting('ads_publisher_id', '')));
+        $slotId = trim((string)setting($slotKey, ''));
+        if (!preg_match('/^pub-\d{10,30}$/', $publisher) || !preg_match('/^\d{4,20}$/', $slotId)) return;
+        $gutter = in_array($slot, ['left', 'right'], true);
+        $mobileClass = (string)setting('ads_mobile_enabled', '1') === '1' ? '' : ' hidden md:block';
+        echo '<div class="ps-ad ps-ad-' . e($slot) . ($gutter ? ' hidden xl:block' : '') . $mobileClass . '" aria-label="Advertisement">';
+        echo '<ins class="adsbygoogle" style="display:block" data-ad-client="ca-' . e($publisher) . '" data-ad-slot="' . e($slotId) . '" data-ad-format="auto" data-full-width-responsive="true"></ins>';
+        echo '</div>';
+    }
+}
+
 if (!function_exists('ps_responsive_img')) {
     /**
      * Renders a production-grade responsive HTML5 <picture> element with WebP fallback,

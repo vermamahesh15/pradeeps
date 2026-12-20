@@ -240,15 +240,16 @@ $progressPercent = (int)round((($currentIndex + 1) / max(1, $totalArticles)) * 1
             </div>
 
             <!-- ================= DYNAMIC ARTICLES BOOK SPREADS ================= -->
-            <?php foreach ($allArticles as $spreadIdx => $articleItem): 
-              $isActive = ($spreadIdx === $currentIndex);
+            <?php foreach ([$currentIndex => $post] as $spreadIdx => $articleItem):
+              $isActive = true;
               $artTitle = html_entity_decode(trim($articleItem['title'] ?? '') ?: ps_text('अध्याय', 'Story'), ENT_QUOTES | ENT_HTML5, 'UTF-8');
               $artCategory = html_entity_decode(trim($articleItem['category_name'] ?? $articleItem['category'] ?? '') ?: ps_text('आलेख', 'Article'), ENT_QUOTES | ENT_HTML5, 'UTF-8');
               $artAuthor = html_entity_decode(trim(($articleItem['author_name'] ?? '') ?: ($articleItem['author'] ?? '')) ?: ps_text('डॉ. प्रदीप सारंग', 'Pradeep Sarang'), ENT_QUOTES | ENT_HTML5, 'UTF-8');
               $artDate = !empty($articleItem['published_at']) ? date('d M Y', strtotime($articleItem['published_at'])) : ps_text('मई २०२६', 'May 2026');
+              $artDateIso = !empty($articleItem['published_at']) && strtotime($articleItem['published_at']) !== false ? date(DATE_ATOM, strtotime($articleItem['published_at'])) : '';
               $artExcerpt = html_entity_decode(trim(strip_tags($articleItem['excerpt'] ?? '')), ENT_QUOTES | ENT_HTML5, 'UTF-8');
               $artContent = trim($articleItem['content'] ?? '');
-              $artReading = $articleItem['reading_time'] ?? '12 min read';
+              $artReading = $articleItem['reading_time'] ?? '1 min read';
               
               $artImg = !empty($articleItem['featured_image']) ? $articleItem['featured_image'] : (!empty($articleItem['banner_image']) ? $articleItem['banner_image'] : (!empty($articleItem['image']) ? $articleItem['image'] : ''));
               if ($artImg && !preg_match('#^https?://#i', $artImg)) {
@@ -257,7 +258,7 @@ $progressPercent = (int)round((($currentIndex + 1) / max(1, $totalArticles)) * 1
               
               $chapterNumHi = to_hindi_num($spreadIdx + 1);
             ?>
-            <div class="spread-slide <?= $isActive ? 'active' : 'hidden' ?> min-h-full" data-spread="<?= $spreadIdx ?>" data-slug="<?= e($articleItem['slug'] ?? '') ?>">
+            <div class="spread-slide active min-h-full" data-spread="<?= $spreadIdx ?>" data-slug="<?= e($articleItem['slug'] ?? '') ?>" data-reading-time="<?= e($artReading) ?>">
               <?php if (!empty($articleItem['is_doha_book'])):
                   $bookTitle = $artTitle;
                   $bookAuthor = $artAuthor;
@@ -300,7 +301,7 @@ $progressPercent = (int)round((($currentIndex + 1) / max(1, $totalArticles)) * 1
                     </div>
                     <div class="flex items-center gap-1.5">
                       <span class="material-symbols-outlined text-secondary text-[18px]">event</span>
-                      <span><?= e($artDate) ?></span>
+                      <?php if ($artDateIso): ?><time datetime="<?= e($artDateIso) ?>"><?= e($artDate) ?></time><?php else: ?><span><?= e($artDate) ?></span><?php endif; ?>
                     </div>
                     <div class="flex items-center gap-1.5">
                       <span class="material-symbols-outlined text-deep-forest text-[18px]">pin_drop</span>
@@ -390,6 +391,8 @@ $progressPercent = (int)round((($currentIndex + 1) / max(1, $totalArticles)) * 1
     </div>
   </section>
 
+  <?php ps_render_ad('in_article', $post); ?>
+
   <!-- Table of Contents Slide-Over Drawer Modal -->
   <div id="toc-modal" class="fixed inset-0 z-50 flex justify-end bg-black/60 backdrop-blur-xs opacity-0 pointer-events-none transition-opacity duration-300">
     <div id="toc-drawer" class="w-full max-w-md bg-[#faf8f2] h-full shadow-2xl flex flex-col transform translate-x-full transition-transform duration-300 border-l border-[#dfd6c8]">
@@ -418,12 +421,12 @@ $progressPercent = (int)round((($currentIndex + 1) / max(1, $totalArticles)) * 1
             <?= to_hindi_num($tocIdx + 1) ?>
           </span>
           <?php if ($tocImg): ?>
-          <img src="<?= e($tocImg) ?>" alt="" class="w-14 h-14 rounded-lg object-cover border border-[#e2dacf] shrink-0" />
+          <img src="<?= e($tocImg) ?>" alt="" loading="lazy" decoding="async" class="w-14 h-14 rounded-lg object-cover border border-[#e2dacf] shrink-0" />
           <?php endif; ?>
           <div class="flex-1 min-w-0">
             <span class="text-[10px] font-bold text-stone-500 uppercase tracking-wider block mb-0.5"><?= e($tocArt['category_name'] ?? $tocArt['category'] ?? 'आलेख') ?></span>
             <h4 class="font-serif font-bold text-deep-forest text-sm line-clamp-1 group-hover:text-secondary transition-colors"><?= e($tocArt['title']) ?></h4>
-            <span class="text-[11px] text-stone-400 mt-0.5 block"><?= e($tocArt['reading_time'] ?? '10 min read') ?></span>
+            <?php if (!empty($tocArt['reading_time'])): ?><span class="text-[11px] text-stone-400 mt-0.5 block"><?= e($tocArt['reading_time']) ?></span><?php endif; ?>
           </div>
           <span class="material-symbols-outlined text-stone-400 group-hover:text-secondary group-hover:translate-x-1 transition-all text-[18px]">chevron_right</span>
         </div>
@@ -664,7 +667,7 @@ $progressPercent = (int)round((($currentIndex + 1) / max(1, $totalArticles)) * 1
             </div>
             <div class="p-5 space-y-2">
               <span class="block font-label-sm text-label-sm text-text-muted">
-                <?= !empty($relArt['published_at']) ? date('d M Y', strtotime($relArt['published_at'])) : date('d M Y') ?> • <?= e($relArt['reading_time'] ?? '8 min read') ?>
+                <?= !empty($relArt['published_at']) ? date('d M Y', strtotime($relArt['published_at'])) : date('d M Y') ?>
               </span>
               <span class="inline-block bg-soft-meadow text-deep-forest font-label-sm text-label-sm px-3 py-1 rounded-md font-bold">
                 <?= e($relArt['category_name'] ?? ps_text('अवधी आलेख', 'Awadhi Article')) ?>
@@ -790,8 +793,7 @@ $progressPercent = (int)round((($currentIndex + 1) / max(1, $totalArticles)) * 1
 <script>
   (function() {
     // 1. Spreads data and state
-    const spreads = document.querySelectorAll('.spread-slide');
-    const totalSpreads = spreads.length;
+    const totalSpreads = <?= (int)$totalArticles ?>;
     let currentSpreadIndex = <?= (int)$currentIndex ?>;
     let isAnimating = false;
 
@@ -801,11 +803,13 @@ $progressPercent = (int)round((($currentIndex + 1) / max(1, $totalArticles)) * 1
             'crumbCat' => $art['category_name'] ?? $art['category'] ?? 'आलेख',
             'crumbTitle' => $art['title'] ?? '',
             'slug' => $art['slug'] ?? '',
+            'seoTitle' => $art['seo_title'] ?? '',
+            'description' => $art['meta_description'] ?? $art['excerpt'] ?? '',
             'pagesDisplay' => to_hindi_num($idx + 1) . ' / ' . to_hindi_num($totalArticles),
             'footerDesc' => 'डॉ. प्रदीप सारंग संस्मरण डिजिटल ग्रंथावली (संस्करण 2026)',
-            'readingTime' => $art['reading_time'] ?? '12 min read'
+            'readingTime' => ($art['slug'] ?? '') === ($post['slug'] ?? '') ? ($post['reading_time'] ?? '') : ''
         ];
-    }, array_keys($allArticles), $allArticles), JSON_UNESCAPED_UNICODE) ?>;
+    }, array_keys($allArticles), $allArticles), JSON_UNESCAPED_UNICODE | JSON_HEX_TAG | JSON_HEX_AMP | JSON_HEX_APOS | JSON_HEX_QUOT) ?>;
 
     const btnPrev = document.getElementById('btn-prev-page');
     const btnNext = document.getElementById('btn-next-page');
@@ -832,11 +836,12 @@ $progressPercent = (int)round((($currentIndex + 1) / max(1, $totalArticles)) * 1
     }
 
     function updatePageControls() {
-      const leaves = spreads[currentSpreadIndex].querySelectorAll('.doha-leaf');
+      const currentSpread = document.querySelector('.spread-slide.active');
+      const leaves = currentSpread ? currentSpread.querySelectorAll('.doha-leaf') : [];
       const end = Math.min(firstLeaf + visibleLeafCount(), leaves.length);
       leaves.forEach((leaf, i) => { leaf.hidden = i < firstLeaf || i >= end; });
-      const isFirst = leaves.length ? firstLeaf === 0 : currentSpreadIndex === 0;
-      const isLast = leaves.length ? end === leaves.length : currentSpreadIndex === totalSpreads - 1;
+      const isFirst = leaves.length ? firstLeaf === 0 && currentSpreadIndex === 0 : currentSpreadIndex === 0;
+      const isLast = leaves.length ? end === leaves.length && currentSpreadIndex === totalSpreads - 1 : currentSpreadIndex === totalSpreads - 1;
 
       if (btnPrev) btnPrev.disabled = isFirst;
       if (btnNext) btnNext.disabled = isLast;
@@ -858,18 +863,19 @@ $progressPercent = (int)round((($currentIndex + 1) / max(1, $totalArticles)) * 1
       if (progressBar) progressBar.style.width = Math.round(fraction * 100) + '%';
     }
 
-    function updateControls() {
+    function updateControls(pushUrl = true) {
       updatePageControls();
       const meta = spreadMetadata[currentSpreadIndex];
+      const currentSpread = document.querySelector('.spread-slide.active');
 
       if (crumbCat) crumbCat.textContent = meta.crumbCat;
       if (crumbTitle) crumbTitle.textContent = meta.crumbTitle;
       if (footerTitle) footerTitle.textContent = meta.footerDesc;
-      if (readingBadge) readingBadge.textContent = meta.readingTime;
+      if (readingBadge) readingBadge.textContent = currentSpread?.dataset.readingTime || meta.readingTime || '';
 
       // Update document title
       if (meta.crumbTitle) {
-        document.title = meta.crumbTitle + ' | <?= e(app_config('name')) ?>';
+        document.title = meta.seoTitle || (meta.crumbTitle + ' | <?= e(app_config('name')) ?>');
       }
 
       // Update comment prompt
@@ -882,8 +888,8 @@ $progressPercent = (int)round((($currentIndex + 1) / max(1, $totalArticles)) * 1
       if (meta.slug) {
         const baseBlogUrl = '<?= base_url('/blog/') ?>';
         const newUrl = baseBlogUrl + meta.slug;
-        if (window.history.replaceState) {
-          window.history.replaceState({ spread: currentSpreadIndex }, meta.crumbTitle, newUrl);
+        if (pushUrl && window.history.pushState) {
+          window.history.pushState({ spread: currentSpreadIndex }, meta.crumbTitle, newUrl);
         }
 
         const shareText = encodeURIComponent(meta.crumbTitle + ' - डॉ. प्रदीप सारंग संस्मरण\n\n' + newUrl);
@@ -921,7 +927,7 @@ $progressPercent = (int)round((($currentIndex + 1) / max(1, $totalArticles)) * 1
       }
     }
 
-    function flipToSpread(targetIndex, direction, shouldScroll = false) {
+    async function flipToSpread(targetIndex, direction, shouldScroll = false, pushUrl = true) {
       if (isAnimating || targetIndex < 0 || targetIndex >= totalSpreads || targetIndex === currentSpreadIndex) return;
       isAnimating = true;
 
@@ -929,60 +935,83 @@ $progressPercent = (int)round((($currentIndex + 1) / max(1, $totalArticles)) * 1
         scrollToTopOfBook();
       }
 
-      const currentSpread = spreads[currentSpreadIndex];
-      const nextSpread = spreads[targetIndex];
-
-      // Animate out current page slowly like opening a book
-      if (direction === 'forward') {
-        currentSpread.style.transformOrigin = 'left center';
-        nextSpread.style.transformOrigin = 'left center';
-
+      const meta = spreadMetadata[targetIndex];
+      const storyUrl = '<?= e(base_url('/blog/')) ?>' + encodeURIComponent(meta.slug);
+      let nextSpread;
+      try {
+        const response = await fetch(storyUrl, { headers: { 'X-Requested-With': 'fetch' } });
+        if (!response.ok) throw new Error('Story request failed');
+        const responseDocument = new DOMParser().parseFromString(await response.text(), 'text/html');
+        nextSpread = responseDocument.querySelector('.spread-slide.active');
+        if (!nextSpread) throw new Error('Story content was not found');
+        nextSpread = nextSpread.cloneNode(true);
+        nextSpread.classList.remove('active', 'flip-next', 'flip-prev');
+        nextSpread.classList.add('hidden');
+        const currentSpread = document.querySelector('.spread-slide.active');
+        if (!currentSpread) throw new Error('Current story content was not found');
+        const spreadParent = currentSpread.parentElement;
+        spreadParent.appendChild(nextSpread);
+        currentSpread.style.transformOrigin = direction === 'forward' ? 'left center' : 'right center';
         currentSpread.classList.remove('active');
-        currentSpread.classList.add('flip-next');
-        
-        setTimeout(() => {
-          currentSpread.classList.add('hidden');
-          currentSpread.classList.remove('flip-next');
-        }, 1100);
-
-        // Animate in target page
+        currentSpread.classList.add(direction === 'forward' ? 'flip-next' : 'flip-prev');
+        nextSpread.style.transformOrigin = direction === 'forward' ? 'left center' : 'right center';
         nextSpread.classList.remove('hidden');
-        nextSpread.classList.add('flip-prev');
-        void nextSpread.offsetWidth; // force reflow
-        setTimeout(() => {
-          nextSpread.classList.remove('flip-prev');
-          nextSpread.classList.add('active');
-        }, 50);
-      } else {
-        currentSpread.style.transformOrigin = 'right center';
-        nextSpread.style.transformOrigin = 'right center';
-
-        // Backward slow flip
-        currentSpread.classList.remove('active');
-        currentSpread.classList.add('flip-prev');
-        
-        setTimeout(() => {
-          currentSpread.classList.add('hidden');
-          currentSpread.classList.remove('flip-prev');
-        }, 1100);
-
-        nextSpread.classList.remove('hidden');
-        nextSpread.classList.add('flip-next');
+        nextSpread.classList.add(direction === 'forward' ? 'flip-prev' : 'flip-next');
         void nextSpread.offsetWidth;
+        currentSpreadIndex = targetIndex;
+        firstLeaf = 0;
         setTimeout(() => {
-          nextSpread.classList.remove('flip-next');
+          nextSpread.classList.remove('flip-next', 'flip-prev');
           nextSpread.classList.add('active');
+          updateControls(pushUrl);
+          const newDescription = responseDocument.querySelector('meta[name="description"]')?.content;
+          const descriptionTag = document.querySelector('meta[name="description"]');
+          if (newDescription && descriptionTag) descriptionTag.content = newDescription;
+          const newCanonical = responseDocument.querySelector('link[rel="canonical"]')?.href;
+          const canonicalTag = document.querySelector('link[rel="canonical"]');
+          if (newCanonical && canonicalTag) canonicalTag.href = newCanonical;
+          const newOgImage = responseDocument.querySelector('meta[property="og:image"]')?.content;
+          const ogImageTag = document.querySelector('meta[property="og:image"]');
+          if (newOgImage && ogImageTag) ogImageTag.content = newOgImage;
+          const newOgUrl = responseDocument.querySelector('meta[property="og:url"]')?.content;
+          const ogUrlTag = document.querySelector('meta[property="og:url"]');
+          if (newOgUrl && ogUrlTag) ogUrlTag.content = newOgUrl;
+          const newOgTitle = responseDocument.querySelector('meta[property="og:title"]')?.content;
+          const ogTitleTag = document.querySelector('meta[property="og:title"]');
+          if (newOgTitle && ogTitleTag) ogTitleTag.content = newOgTitle;
+          const newOgDescription = responseDocument.querySelector('meta[property="og:description"]')?.content;
+          const ogDescriptionTag = document.querySelector('meta[property="og:description"]');
+          if (newOgDescription && ogDescriptionTag) ogDescriptionTag.content = newOgDescription;
+          const newTwitterTitle = responseDocument.querySelector('meta[name="twitter:title"]')?.content;
+          const twitterTitleTag = document.querySelector('meta[name="twitter:title"]');
+          if (newTwitterTitle && twitterTitleTag) twitterTitleTag.content = newTwitterTitle;
+          const newTwitterDescription = responseDocument.querySelector('meta[name="twitter:description"]')?.content;
+          const twitterDescriptionTag = document.querySelector('meta[name="twitter:description"]');
+          if (newTwitterDescription && twitterDescriptionTag) twitterDescriptionTag.content = newTwitterDescription;
+          const newTwitterImage = responseDocument.querySelector('meta[name="twitter:image"]')?.content;
+          const twitterImageTag = document.querySelector('meta[name="twitter:image"]');
+          if (newTwitterImage && twitterImageTag) twitterImageTag.content = newTwitterImage;
+          const currentSchema = responseDocument.querySelector('script[type="application/ld+json"]');
+          const schemaTag = document.querySelector('script[type="application/ld+json"]');
+          if (currentSchema && schemaTag) schemaTag.textContent = currentSchema.textContent;
+          setTimeout(() => {
+            currentSpread.remove();
+            isAnimating = false;
+          }, 1150);
         }, 50);
-      }
-
-      firstLeaf = 0;
-      currentSpreadIndex = targetIndex;
-      updateControls();
-
-      setTimeout(() => {
+      } catch (error) {
         isAnimating = false;
-      }, 1200);
+        window.location.assign(storyUrl);
+      }
     }
+
+    window.addEventListener('popstate', () => {
+      const slug = decodeURIComponent(window.location.pathname.replace(/\/$/, '').split('/').pop() || '');
+      const targetIndex = spreadMetadata.findIndex(item => item.slug === slug);
+      if (targetIndex >= 0 && targetIndex !== currentSpreadIndex) {
+        flipToSpread(targetIndex, targetIndex > currentSpreadIndex ? 'forward' : 'backward', false, false);
+      }
+    });
 
     narrowBook.addEventListener('change', () => {
       firstLeaf -= firstLeaf % visibleLeafCount();
@@ -991,10 +1020,18 @@ $progressPercent = (int)round((($currentIndex + 1) / max(1, $totalArticles)) * 1
 
     function turnPage(step, shouldScroll) {
       if (isAnimating) return;
-      const leaves = spreads[currentSpreadIndex].querySelectorAll('.doha-leaf');
+      const currentSpread = document.querySelector('.spread-slide.active');
+      const leaves = currentSpread ? currentSpread.querySelectorAll('.doha-leaf') : [];
       if (leaves.length) {
         const target = firstLeaf + step * visibleLeafCount();
-        if (target < 0 || target >= leaves.length) return;
+        if (target < 0) {
+          if (currentSpreadIndex > 0) flipToSpread(currentSpreadIndex - 1, 'backward', shouldScroll);
+          return;
+        }
+        if (target >= leaves.length) {
+          if (currentSpreadIndex < totalSpreads - 1) flipToSpread(currentSpreadIndex + 1, 'forward', shouldScroll);
+          return;
+        }
         firstLeaf = target;
         updatePageControls();
         if (shouldScroll) scrollToTopOfBook();
@@ -1065,7 +1102,6 @@ $progressPercent = (int)round((($currentIndex + 1) / max(1, $totalArticles)) * 1
     });
 
     // 2. Font size adjustment for all book spreads
-    const proseElements = document.querySelectorAll('.prose-book');
     const btnInc = document.getElementById('btn-font-inc');
     const btnDec = document.getElementById('btn-font-dec');
     let currentSize = 17;
@@ -1074,13 +1110,13 @@ $progressPercent = (int)round((($currentIndex + 1) / max(1, $totalArticles)) * 1
       btnInc.addEventListener('click', () => {
         if (currentSize < 22) {
           currentSize += 1;
-          proseElements.forEach(el => el.style.fontSize = currentSize + 'px');
+          document.querySelectorAll('.spread-slide.active .prose-book').forEach(el => el.style.fontSize = currentSize + 'px');
         }
       });
       btnDec.addEventListener('click', () => {
         if (currentSize > 14) {
           currentSize -= 1;
-          proseElements.forEach(el => el.style.fontSize = currentSize + 'px');
+          document.querySelectorAll('.spread-slide.active .prose-book').forEach(el => el.style.fontSize = currentSize + 'px');
         }
       });
     }
@@ -1090,7 +1126,7 @@ $progressPercent = (int)round((($currentIndex + 1) / max(1, $totalArticles)) * 1
     const btnSans = document.getElementById('btn-font-sans');
     if (btnSerif && btnSans) {
       btnSerif.addEventListener('click', () => {
-        proseElements.forEach(el => {
+        document.querySelectorAll('.spread-slide.active .prose-book').forEach(el => {
           el.classList.remove('font-body-md');
           el.classList.add('font-headline-sm');
         });
@@ -1101,7 +1137,7 @@ $progressPercent = (int)round((($currentIndex + 1) / max(1, $totalArticles)) * 1
       });
 
       btnSans.addEventListener('click', () => {
-        proseElements.forEach(el => {
+        document.querySelectorAll('.spread-slide.active .prose-book').forEach(el => {
           el.classList.remove('font-headline-sm');
           el.classList.add('font-body-md');
         });

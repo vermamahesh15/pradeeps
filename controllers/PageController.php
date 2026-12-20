@@ -343,53 +343,41 @@ class PageController
 
     public function blogDetail(string $slug): void
     {
-        // 1. Gather all approved published articles from database
-        $allArticles = $this->blogModel->allPublished(500);
-
-        // 2. Resolve current requested article
         $slugClean = trim(strtolower($slug));
-        $currentIndex = -1;
-
-        // Direct slug match
-        foreach ($allArticles as $idx => $art) {
-            if (strtolower(trim($art['slug'] ?? '')) === $slugClean) {
-                $currentIndex = $idx;
-                break;
-            }
+        $post = $this->blogModel->findBySlug($slugClean, true);
+        if ($post === null) {
+            $aliasMap = ['sughari' => 'sughagri', 'jharihakh' => 'jharihakh'];
+            $targetSlug = $aliasMap[$slugClean] ?? '';
+            if ($targetSlug !== '') $post = $this->blogModel->findBySlug($targetSlug, true);
         }
 
-        // Aliases match if not found
-        if ($currentIndex === -1) {
-            $aliasMap = [
-                'sughari' => 'sughagri',
-                'jharihakh' => 'jharihakh',
-            ];
-            $targetSlug = $aliasMap[$slugClean] ?? '';
-            if ($targetSlug !== '') {
-                foreach ($allArticles as $idx => $art) {
-                    if (strtolower(trim($art['slug'] ?? '')) === $targetSlug) {
-                        $currentIndex = $idx;
-                        break;
-                    }
+        // Keep demo mode working while production requests load only the requested body.
+        if ($post === null) {
+            foreach ($this->blogModel->allPublished(500) as $demoPost) {
+                if (strtolower(trim($demoPost['slug'] ?? '')) === $slugClean) {
+                    $post = $demoPost;
+                    $post['reading_time'] = $this->blogModel->calculateReadingTime((string)($post['content'] ?? ''));
+                    break;
                 }
             }
         }
-
-        // Check if individual published DB post exists
-        if ($currentIndex === -1) {
-            $individualPost = $this->blogModel->findBySlug($slug, true);
-            if ($individualPost !== null) {
-                array_unshift($allArticles, $individualPost);
-                $currentIndex = 0;
-            }
-        }
-
-        if ($currentIndex === -1) {
+        if ($post === null) {
             $this->render('404');
             return;
         }
 
-        $post = $allArticles[$currentIndex];
+        $allArticles = $this->blogModel->publishedNavigation();
+        $currentIndex = -1;
+        foreach ($allArticles as $idx => $article) {
+            if (strtolower(trim($article['slug'] ?? '')) === strtolower(trim($post['slug'] ?? ''))) {
+                $currentIndex = $idx;
+                break;
+            }
+        }
+        if ($currentIndex === -1) {
+            array_unshift($allArticles, array_intersect_key($post, array_flip(['id', 'title', 'slug', 'excerpt', 'author', 'author_name', 'category_id', 'category_name', 'featured_image', 'banner_image', 'published_at'])));
+            $currentIndex = 0;
+        }
         $totalArticles = count($allArticles);
         $prevArticle = $currentIndex > 0 ? $allArticles[$currentIndex - 1] : null;
         $nextArticle = $currentIndex < $totalArticles - 1 ? $allArticles[$currentIndex + 1] : null;
@@ -405,53 +393,34 @@ class PageController
             'prevArticle' => $prevArticle,
             'nextArticle' => $nextArticle,
             'related' => array_slice($related, 0, 3),
+            'canonicalUrl' => base_url('/blog/' . ($post['slug'] ?? $slugClean)),
         ]);
     }
 
     public function ampBlogDetail(string $slug): void
     {
-        $allArticles = $this->blogModel->allPublished(500);
-
         $slugClean = trim(strtolower($slug));
-        $currentIndex = -1;
-        foreach ($allArticles as $idx => $art) {
-            if (strtolower(trim($art['slug'] ?? '')) === $slugClean) {
-                $currentIndex = $idx;
-                break;
-            }
-        }
-
-        if ($currentIndex === -1) {
-            $aliasMap = [
-                'sughari' => 'sughagri',
-                'jharihakh' => 'jharihakh',
-            ];
+        $post = $this->blogModel->findBySlug($slugClean, true);
+        if ($post === null) {
+            $aliasMap = ['sughari' => 'sughagri', 'jharihakh' => 'jharihakh'];
             $targetSlug = $aliasMap[$slugClean] ?? '';
-            if ($targetSlug !== '') {
-                foreach ($allArticles as $idx => $art) {
-                    if (strtolower(trim($art['slug'] ?? '')) === $targetSlug) {
-                        $currentIndex = $idx;
-                        break;
-                    }
+            if ($targetSlug !== '') $post = $this->blogModel->findBySlug($targetSlug, true);
+        }
+        if ($post === null) {
+            foreach ($this->blogModel->allPublished(500) as $demoPost) {
+                if (strtolower(trim($demoPost['slug'] ?? '')) === $slugClean) {
+                    $post = $demoPost;
+                    $post['reading_time'] = $this->blogModel->calculateReadingTime((string)($post['content'] ?? ''));
+                    break;
                 }
             }
         }
-
-        if ($currentIndex === -1) {
-            $individualPost = $this->blogModel->findBySlug($slug, true);
-            if ($individualPost !== null) {
-                array_unshift($allArticles, $individualPost);
-                $currentIndex = 0;
-            }
-        }
-
-        if ($currentIndex === -1) {
+        if ($post === null) {
             $this->renderAmp('amp-page', ['title' => 'Article Not Found', 'canonicalUrl' => base_url('/blog/' . $slug)]);
             return;
         }
 
-        $post = $allArticles[$currentIndex];
-        $totalArticles = count($allArticles);
+        $allArticles = $this->blogModel->publishedNavigation();
         $related = array_values(array_filter($allArticles, fn ($blog) => ($blog['slug'] ?? '') !== ($post['slug'] ?? '')));
 
         $this->renderAmp('amp-blog-detail', [

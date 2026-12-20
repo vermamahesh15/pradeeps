@@ -14,6 +14,15 @@ return [
         'linkedin' => '#',
         'youtube' => '#',
         'footer_text' => 'Building brighter futures with volunteers, donors, and changemakers.',
+        'ads_enabled' => '1',
+        'ads_page_home' => '1', 'ads_page_literature_listing' => '1', 'ads_page_hindi_articles' => '1', 'ads_page_campaign_detail' => '1',
+        'ads_page_book_reader' => '0', 'ads_page_gallery' => '0', 'ads_page_video_details' => '0',
+        'ads_header_enabled' => '0', 'ads_footer_enabled' => '0', 'ads_left_gutter_enabled' => '0', 'ads_right_gutter_enabled' => '0', 'ads_in_article_enabled' => '0',
+        'ads_mobile_enabled' => '1', 'ads_sensitive_exclusion' => '1', 'ads_publisher_id' => 'pub-5149941446062796',
+        'ads_header_slot' => '', 'ads_footer_slot' => '', 'ads_left_slot' => '', 'ads_right_slot' => '', 'ads_in_article_slot' => '',
+        'ads_txt_content' => 'google.com, pub-5149941446062796, DIRECT, f08c47fec0942fa0',
+        'ads_article_disabled_ids' => '',
+        'ads_article_languages' => '{}',
     ],
     'sliders' => [
         [

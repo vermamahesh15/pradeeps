@@ -4,13 +4,16 @@ declare(strict_types=1);
 $currentLang = current_lang();
 $canonicalUrl = $canonicalUrl ?? base_url(preg_replace('#/amp$#i', '', current_path()));
 $siteName = app_config('name', 'Pradeep Sarang');
+$ampTitle = !empty($post['seo_title']) ? $post['seo_title'] : ($title . ' | ' . $siteName . ' AMP');
+$ampDescription = !empty($post['meta_description']) ? $post['meta_description'] : (isset($post) ? ps_excerpt($post['excerpt'] ?? $post['content'] ?? $title, 157) : '');
 ?>
 <!doctype html>
 <html ⚡ lang="<?= e($currentLang) ?>" translate="no">
 <head>
     <meta charset="utf-8">
     <meta name="google" content="notranslate">
-    <title><?= e($title) ?> | <?= e($siteName) ?> AMP</title>
+    <title><?= e($ampTitle) ?></title>
+    <?php if ($ampDescription !== ''): ?><meta name="description" content="<?= e($ampDescription) ?>"><?php endif; ?>
     <?php if (http_response_code() >= 400): ?>
     <meta name="robots" content="noindex, nofollow">
     <?php else: ?>

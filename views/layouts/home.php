@@ -2,8 +2,11 @@
 declare(strict_types=1);
 require_once __DIR__ . '/../partials/home/presentation.php';
 $canonicalPath = preg_replace('#^/pradeep(?=/|$)#i', '', current_path()) ?: '/';
+$pageCanonical = $canonicalUrl ?? base_url($canonicalPath);
+$pageTitle = !empty($post['seo_title']) ? $post['seo_title'] : ($title . ' | ' . app_config('name'));
 $isHomePage = basename($viewFile) === 'home.php';
 $isNotFoundPage = basename($viewFile) === '404.php' || http_response_code() >= 400;
+$siteVerification = trim((string)(getenv('GOOGLE_SITE_VERIFICATION') ?: app_config('google_site_verification', '')));
 ?>
 <!doctype html>
 <html lang="<?= e(current_lang()) ?>" class="scroll-smooth" translate="no">
@@ -12,16 +15,17 @@ $isNotFoundPage = basename($viewFile) === '404.php' || http_response_code() >= 4
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="google" content="notranslate">
     <meta name="theme-color" content="#14532D">
+    <style>.ps-ad{max-width:100%;min-width:0;margin:1rem auto;text-align:center}.ps-ad-left,.ps-ad-right{position:fixed;top:25vh;z-index:20;width:160px;margin:0}.ps-ad-left{left:8px}.ps-ad-right{right:8px}.ps-ad-header,.ps-ad-footer,.ps-ad-in_article{max-width:970px;padding:0 1rem}@media(max-width:1279px){.ps-ad-left,.ps-ad-right{display:none}}</style>
     <meta name="author" content="<?= e(ps_text('डॉ. प्रदीप सारंग', 'Pradeep Sarang')) ?>">
     
-    <title><?= e($title) ?> | <?= e(app_config('name')) ?></title>
+    <title><?= e($pageTitle) ?></title>
     
     <?php
     $pageDesc = !empty($metaDescription) 
         ? $metaDescription 
         : (isset($post['meta_description']) && !empty($post['meta_description']) 
             ? $post['meta_description'] 
-            : ps_text('डॉ. प्रदीप सारंग की जनसेवा, हरियाली अभियान, ग्रीन गैंग, अवधी साहित्य और सामुदायिक कार्यों की आधिकारिक वेबसाइट।', 'Official website of Pradeep Sarang: community service, Green Gang environmental initiative, Awadhi literature and cultural heritage.'));
+            : (isset($post) ? ps_excerpt($post['excerpt'] ?? $post['content'] ?? $title, 157) : ps_text('डॉ. प्रदीप सारंग की जनसेवा, हरियाली अभियान, ग्रीन गैंग, अवधी साहित्य और सामुदायिक कार्यों की आधिकारिक वेबसाइट।', 'Official website of Pradeep Sarang: community service, Green Gang environmental initiative, Awadhi literature and cultural heritage.')));
     
     $pageKeywords = !empty($metaKeywords) 
         ? $metaKeywords 
@@ -34,16 +38,23 @@ $isNotFoundPage = basename($viewFile) === '404.php' || http_response_code() >= 4
         : (isset($post['og_image']) && !empty($post['og_image']) 
             ? base_url($post['og_image']) 
             : base_url('assets/images/slider_final_1.webp'));
+    if (isset($post)) {
+        $articleImageForSocial = $post['og_image'] ?? $post['featured_image'] ?? $post['banner_image'] ?? '';
+        if ($articleImageForSocial !== '') {
+            $ogImg = preg_match('#^https?://#i', $articleImageForSocial) ? $articleImageForSocial : base_url($articleImageForSocial);
+        }
+    }
     ?>
     
     <meta name="description" content="<?= e($pageDesc) ?>">
+    <?php if ($siteVerification !== ''): ?><meta name="google-site-verification" content="<?= e($siteVerification) ?>"><?php endif; ?>
     <meta name="keywords" content="<?= e($pageKeywords) ?>">
     
     <?php if ($isNotFoundPage): ?>
     <meta name="robots" content="noindex, nofollow">
     <?php else: ?>
     <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
-    <link rel="canonical" href="<?= e(base_url($canonicalPath)) ?>">
+    <link rel="canonical" href="<?= e($pageCanonical) ?>">
     <link rel="amphtml" href="<?= e(base_url(($canonicalPath === '/' ? '/amp' : rtrim($canonicalPath, '/') . '/amp'))) ?>">
     <?php endif; ?>
     
@@ -51,16 +62,85 @@ $isNotFoundPage = basename($viewFile) === '404.php' || http_response_code() >= 4
     <meta property="og:locale" content="<?= current_lang() === 'hi' ? 'hi_IN' : 'en_US' ?>">
     <meta property="og:type" content="<?= isset($post) ? 'article' : 'website' ?>">
     <meta property="og:site_name" content="<?= e(app_config('name')) ?>">
-    <meta property="og:title" content="<?= e($title) ?> | <?= e(app_config('name')) ?>">
+    <meta property="og:title" content="<?= e($pageTitle) ?>">
     <meta property="og:description" content="<?= e($pageDesc) ?>">
-    <meta property="og:url" content="<?= e(base_url($canonicalPath)) ?>">
+    <meta property="og:url" content="<?= e($pageCanonical) ?>">
     <meta property="og:image" content="<?= e($ogImg) ?>">
     
     <!-- Twitter Card -->
     <meta name="twitter:card" content="summary_large_image">
-    <meta name="twitter:title" content="<?= e($title) ?> | <?= e(app_config('name')) ?>">
+    <meta name="twitter:title" content="<?= e($pageTitle) ?>">
     <meta name="twitter:description" content="<?= e($pageDesc) ?>">
     <meta name="twitter:image" content="<?= e($ogImg) ?>">
+
+    <?php if (isset($post) && !empty($post['title'])):
+        $articleSchema = [
+            '@context' => 'https://schema.org',
+            '@type' => 'BlogPosting',
+            'mainEntityOfPage' => ['@type' => 'WebPage', '@id' => $pageCanonical],
+            'headline' => html_entity_decode((string)$post['title'], ENT_QUOTES | ENT_HTML5, 'UTF-8'),
+            'description' => $pageDesc,
+            'author' => ['@type' => 'Person', 'name' => html_entity_decode((string)($post['author'] ?? $post['author_name'] ?? 'डॉ. प्रदीप सारंग'), ENT_QUOTES | ENT_HTML5, 'UTF-8')],
+        ];
+        if (!empty($post['published_at']) && strtotime($post['published_at']) !== false) {
+            $articleSchema['datePublished'] = date(DATE_ATOM, strtotime($post['published_at']));
+        }
+        if (!empty($post['updated_at']) && strtotime($post['updated_at']) !== false) {
+            $articleSchema['dateModified'] = date(DATE_ATOM, strtotime($post['updated_at']));
+        }
+        if (!empty($post['reading_time'])) $articleSchema['timeRequired'] = 'PT' . max(1, (int)$post['reading_time']) . 'M';
+        $articleImage = !empty($post['featured_image']) ? $post['featured_image'] : (!empty($post['banner_image']) ? $post['banner_image'] : ($post['og_image'] ?? ''));
+        if ($articleImage !== '') {
+            $articleSchema['image'] = preg_match('#^https?://#i', $articleImage) ? $articleImage : base_url($articleImage);
+        }
+    ?>
+    <?php if (!empty($post['is_doha_book'])):
+        $articleSchema['@type'] = 'Book';
+        $articleSchema['name'] = $articleSchema['headline'];
+        unset($articleSchema['headline'], $articleSchema['mainEntityOfPage'], $articleSchema['dateModified'], $articleSchema['timeRequired']);
+        $articleSchema['bookFormat'] = 'https://schema.org/EBook';
+        $articleSchema['author'] = ['@type' => 'Person', 'name' => html_entity_decode((string)($post['author'] ?? $post['author_name'] ?? 'डॉ. प्रदीप सारंग'), ENT_QUOTES | ENT_HTML5, 'UTF-8')];
+        $articleSchema['inLanguage'] = 'awa';
+    endif; ?>
+    <script type="application/ld+json"><?= json_encode($articleSchema, JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES | JSON_HEX_TAG | JSON_HEX_AMP | JSON_HEX_APOS | JSON_HEX_QUOT) ?></script>
+    <?php endif; ?>
+
+    <?php
+    $pageSchema = null;
+    if (basename($viewFile) === 'event-detail.php' && !empty($item['title'])) {
+        $eventSchema = [
+            '@context' => 'https://schema.org', '@type' => 'Event',
+            'name' => html_entity_decode((string)$item['title'], ENT_QUOTES | ENT_HTML5, 'UTF-8'),
+            'description' => trim(strip_tags((string)($item['excerpt'] ?? ''))),
+            'url' => $pageCanonical,
+            'eventStatus' => 'https://schema.org/' . (!empty($item['event_date']) && strtotime($item['event_date']) < strtotime('today') ? 'EventCompleted' : 'EventScheduled'),
+            'location' => ['@type' => 'Place', 'name' => (string)($item['location'] ?? 'Barabanki, Uttar Pradesh')],
+            'organizer' => ['@type' => 'Organization', 'name' => app_config('name'), 'url' => base_url('/')],
+        ];
+        if (!empty($item['event_date']) && strtotime($item['event_date']) !== false) {
+            $eventSchema['startDate'] = date('c', strtotime($item['event_date']));
+        }
+        if (!empty($item['image'])) $eventSchema['image'] = ps_resolve_img($item['image']);
+        $pageSchema = $eventSchema;
+    } elseif (basename($viewFile) === 'about.php') {
+        $pageSchema = [
+            '@context' => 'https://schema.org', '@type' => 'Person',
+            '@id' => base_url('/about#person'),
+            'name' => 'डॉ. प्रदीप सारंग', 'alternateName' => 'Pradeep Sarang',
+            'url' => base_url('/about'),
+            'description' => ps_text('सामाजिक कार्यकर्ता, पर्यावरण संरक्षक एवं अवधी साहित्यकार।', 'Social worker, environmental conservationist, and Awadhi writer.'),
+        ];
+    }
+    if (!$isNotFoundPage) {
+        $crumbs = [['name' => ps_text('मुख्य पृष्ठ', 'Home'), 'item' => base_url('/')]];
+        if (!$isHomePage) $crumbs[] = ['name' => html_entity_decode(strip_tags((string)$title), ENT_QUOTES | ENT_HTML5, 'UTF-8'), 'item' => $pageCanonical];
+        $breadcrumbItems = [];
+        foreach ($crumbs as $i => $crumb) $breadcrumbItems[] = ['@type' => 'ListItem', 'position' => $i + 1, 'name' => $crumb['name'], 'item' => $crumb['item']];
+        $breadcrumbSchema = ['@context' => 'https://schema.org', '@type' => 'BreadcrumbList', 'itemListElement' => $breadcrumbItems];
+    ?>
+    <script type="application/ld+json"><?= json_encode($breadcrumbSchema, JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES | JSON_HEX_TAG | JSON_HEX_AMP | JSON_HEX_APOS | JSON_HEX_QUOT) ?></script>
+    <?php if ($pageSchema): ?><script type="application/ld+json"><?= json_encode($pageSchema, JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES | JSON_HEX_TAG | JSON_HEX_AMP | JSON_HEX_APOS | JSON_HEX_QUOT) ?></script><?php endif; ?>
+    <?php } ?>
 
     <link rel="icon" href="<?= e(asset('images/home/icon.svg')) ?>" type="image/svg+xml">
     
@@ -331,6 +411,9 @@ $isNotFoundPage = basename($viewFile) === '404.php' || http_response_code() >= 4
     <a href="#main" class="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-[100] focus:bg-primary focus:text-on-primary focus:px-4 focus:py-2 focus:rounded-md"><?= e(ps_text('मुख्य सामग्री पर जाएं','Skip to content')) ?></a>
     
     <?php require __DIR__ . '/../partials/home/header.php'; ?>
+    <?php ps_render_ad('header', $post ?? null); ?>
+    <?php ps_render_ad('left', $post ?? null); ?>
+    <?php ps_render_ad('right', $post ?? null); ?>
 
     <?php foreach (['success', 'error'] as $flashType): if ($message = flash($flashType)): ?>
         <div class="fixed top-24 right-4 z-50 max-w-md bg-emerald-800 text-white px-5 py-3.5 rounded-xl shadow-2xl flex items-center gap-3 border border-emerald-600" role="status">
@@ -346,6 +429,7 @@ $isNotFoundPage = basename($viewFile) === '404.php' || http_response_code() >= 4
     ?>
 
     <?php require __DIR__ . '/../partials/home/footer.php'; ?>
+    <?php ps_render_ad('footer', $post ?? null); ?>
 
     <!-- Image Lightbox Modal for Gallery & Media -->
     <dialog class="ps-lightbox backdrop:bg-black/80 rounded-2xl p-4 bg-pure-white max-w-4xl w-[92vw] shadow-2xl z-[100]" id="ps-lightbox" aria-labelledby="ps-lightbox-caption">

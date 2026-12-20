@@ -47,9 +47,50 @@ class Blog extends BaseModel
             }
             $item['author'] = $authorName;
             $item['author_name'] = $authorName;
+            $item['reading_time'] = $this->calculateReadingTime((string)($item['content'] ?? ''));
         }
         unset($item);
         return $items;
+    }
+
+    /** Lightweight published-story index for navigation without loading every story body. */
+    public function publishedNavigation(): array
+    {
+        if (!$this->db) {
+            return array_map(static function (array $item): array {
+                unset($item['content']);
+                return $item;
+            }, $this->allFromDemo('blogs'));
+        }
+
+        $sql = 'SELECT b.id, b.title, b.slug, b.excerpt, b.author, b.author_id,
+                       b.category_id, b.featured_image, b.banner_image, b.published_at,
+                       b.seo_title, b.meta_description,
+                       c.name AS category_name, c.slug AS category_slug
+                FROM blogs b
+                LEFT JOIN blog_categories c ON b.category_id = c.id
+                WHERE b.status = \'published\'
+                  AND b.published_at IS NOT NULL
+                  AND b.published_at <= NOW()
+                ORDER BY b.published_at DESC, b.created_at DESC
+                LIMIT 500';
+        $items = $this->db->query($sql)->fetchAll();
+        foreach ($items as &$item) {
+            if (empty($item['author']) || $item['author'] === 'Super Admin') {
+                $item['author'] = 'डॉ. प्रदीप सारंग';
+            }
+            $item['author_name'] = $item['author'];
+        }
+        unset($item);
+        return $items;
+    }
+
+    public function calculateReadingTime(string $content): string
+    {
+        $plain = html_entity_decode(strip_tags($content), ENT_QUOTES | ENT_HTML5, 'UTF-8');
+        preg_match_all('/[\p{L}\p{M}\p{N}]+/u', $plain, $matches);
+        $minutes = max(1, (int) ceil(count($matches[0] ?? []) / 200));
+        return $minutes . ' min read';
     }
 
     public function all(int $limit = 100, int $offset = 0, ?int $authorId = null, ?string $status = null): array
@@ -170,6 +211,7 @@ class Blog extends BaseModel
             $authorName = !empty($result['author']) ? $result['author'] : (!empty($result['author_name']) ? $result['author_name'] : 'डॉ. प्रदीप सारंग');
             $result['author'] = $authorName;
             $result['author_name'] = $authorName;
+            $result['reading_time'] = $this->calculateReadingTime((string)($result['content'] ?? ''));
         }
 
         return $result === false ? null : $result;

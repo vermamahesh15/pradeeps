@@ -276,6 +276,11 @@ if (is_post()) {
         if (empty($blogData['title'])) $errors[] = 'Title (Hindi) is required.';
         if (empty($blogData['content'])) $errors[] = 'Full Content is required.';
         if (empty($blogData['category_id']) && $blogData['category_id'] !== 0 && $blogData['category_id'] !== '0') $errors[] = 'Category is required. Please select a valid category from the dropdown.';
+        $requestedBlogStatus = $_POST['status'] ?? 'pending';
+        $hasFeaturedImage = !empty($_POST['existing_banner']) || !empty($_POST['featured_image']) || (!empty($_FILES['banner_image']) && ($_FILES['banner_image']['error'] ?? UPLOAD_ERR_NO_FILE) === UPLOAD_ERR_OK);
+        if (is_role('admin') && $requestedBlogStatus === 'published' && !$hasFeaturedImage) {
+            $errors[] = 'A featured image is required before publishing a blog story.';
+        }
         if ($isEdit && empty($id) && $id !== 0 && $id !== '0') $errors[] = 'Invalid blog ID.';
 
         if (empty($errors)) {
@@ -399,6 +404,23 @@ if (is_post()) {
                     }
                     // Auto update sitemap.xml
                     ps_generate_sitemap($blogModel, $content);
+                }
+                if (is_role('admin', 'super_admin')) {
+                    $settingsForAds = $content->getSettings();
+                    $disabledArticleIds = array_values(array_filter(array_map('intval', explode(',', (string)($settingsForAds['ads_article_disabled_ids'] ?? '')))));
+                    $articleLanguages = json_decode((string)($settingsForAds['ads_article_languages'] ?? '{}'), true);
+                    if (!is_array($articleLanguages)) $articleLanguages = [];
+                    $savedBlogId = (int)($isEdit ? $id : ($newBlogId ?? 0));
+                    if ($savedBlogId > 0) {
+                        $disabledArticleIds = array_values(array_diff($disabledArticleIds, [$savedBlogId]));
+                        if (($_POST['article_ads_enabled'] ?? '1') !== '1') $disabledArticleIds[] = $savedBlogId;
+                        $articleLanguage = in_array($_POST['ad_content_language'] ?? '', ['Hindi', 'Awadhi', 'Other'], true) ? $_POST['ad_content_language'] : (!empty($blogData['is_doha_book']) ? 'Awadhi' : 'Hindi');
+                        $articleLanguages[(string)$savedBlogId] = $articleLanguage;
+                        $content->updateSettings([
+                            'ads_article_disabled_ids' => implode(',', array_unique($disabledArticleIds)),
+                            'ads_article_languages' => json_encode($articleLanguages, JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES),
+                        ]);
+                    }
                 }
             } catch (Throwable $e) {
                 $_SESSION['blog_form_draft'] = $_POST;
@@ -892,6 +914,15 @@ if (is_post()) {
             'author_quote' => trim($_POST['author_quote'] ?? ''),
             'author_badges_list' => trim($_POST['author_badges_list'] ?? '40+ वर्ष साहित्य सेवा, ग्रीन गैंग संस्थापक'),
         ];
+        foreach (['ads_enabled','ads_page_home','ads_page_literature_listing','ads_page_hindi_articles','ads_page_campaign_detail','ads_page_book_reader','ads_page_gallery','ads_page_video_details','ads_header_enabled','ads_footer_enabled','ads_left_gutter_enabled','ads_right_gutter_enabled','ads_in_article_enabled','ads_mobile_enabled','ads_sensitive_exclusion'] as $adToggle) {
+            $data[$adToggle] = (($_POST[$adToggle] ?? '0') === '1') ? '1' : '0';
+        }
+        foreach (['ads_publisher_id','ads_header_slot','ads_footer_slot','ads_left_slot','ads_right_slot','ads_in_article_slot'] as $adText) {
+            $data[$adText] = trim((string)($_POST[$adText] ?? ''));
+        }
+        $data['ads_publisher_id'] = preg_replace('/^ca-/', '', $data['ads_publisher_id']);
+        $adsTxtContent = trim((string)($_POST['ads_txt_content'] ?? ''));
+        $data['ads_txt_content'] = $adsTxtContent;
 
         $logoPath = $_POST['existing_logo'] ?? '';
         if (isset($_FILES['logo']) && $_FILES['logo']['error'] === UPLOAD_ERR_OK) {
@@ -918,7 +949,12 @@ if (is_post()) {
         $data['author_image'] = $authorImgPath;
 
         try {
+            if (!preg_match('/^pub-\d{10,30}$/', $data['ads_publisher_id'])) {
+                throw new RuntimeException('AdSense publisher ID must look like pub-1234567890123456.');
+            }
             $content->updateSettings($data);
+            if (preg_match('/[<>]/', $adsTxtContent)) throw new RuntimeException('ads.txt may contain plain text lines only.');
+            if (file_put_contents(__DIR__ . '/../ads.txt', $adsTxtContent === '' ? '' : rtrim($adsTxtContent) . "\n", LOCK_EX) === false) throw new RuntimeException('Could not write ads.txt; check file permissions.');
             flash('admin_success', 'Website settings updated successfully.');
         } catch (Throwable $e) {
             flash('admin_error', 'Update failed: ' . $e->getMessage());
@@ -2370,11 +2406,19 @@ $metrics = $content->metrics();
                                             <div class="col-12">
                                                 <div class="form-check">
                                                     <input type="hidden" name="is_doha_book" value="0">
-                                                    <input class="form-check-input" type="checkbox" id="dohaBook" name="is_doha_book" value="1" aria-describedby="dohaBookHelp" <?= !empty($editBlog['is_doha_book']) ? 'checked' : '' ?>>
+                                                    <input class="form-check-input" type="checkbox" id="dohaBook" name="is_doha_book" value="1" aria-describedby="dohaBookHelp" onchange="const l=document.getElementById('adContentLanguage');if(l){l.value=this.checked?'Awadhi':'Hindi';l.dispatchEvent(new Event('change'))}" <?= !empty($editBlog['is_doha_book']) ? 'checked' : '' ?>>
                                                     <label class="form-check-label fw-semibold" for="dohaBook">Display as an Awadhi doha book</label>
                                                 </div>
                                                 <small class="form-text" id="dohaBookHelp">For introductory pages, place a marker such as <code>===== पृष्ठ 3 =====</code> at the start of each supplied page. After the introduction, add <code>===== Main Content =====</code> on its own line. The doha-only section then starts on a new page and keeps the existing two-dohas-per-page layout. Number each doha as (1), (2), etc.</small>
                                             </div>
+                                            <?php if (is_role('admin', 'super_admin')): $articleAdsSettings = $content->getSettings(); $disabledArticleAds = array_filter(array_map('intval', explode(',', (string)($articleAdsSettings['ads_article_disabled_ids'] ?? '')))); $articleLanguageMap = json_decode((string)($articleAdsSettings['ads_article_languages'] ?? '{}'), true); if (!is_array($articleLanguageMap)) $articleLanguageMap = []; $articleLanguage = !empty($editBlog['id']) ? ($articleLanguageMap[(string)$editBlog['id']] ?? (!empty($editBlog['is_doha_book']) ? 'Awadhi' : 'Hindi')) : (!empty($editBlog['is_doha_book']) ? 'Awadhi' : 'Hindi'); ?>
+                                            <div class="col-md-6"><label class="form-label fw-semibold" for="adContentLanguage">Article language for ad eligibility</label><select class="form-select" id="adContentLanguage" name="ad_content_language" onchange="const a=document.getElementById('articleAdsEnabled');if(a){a.disabled=this.value==='Awadhi';if(a.disabled)a.checked=false;else a.checked=true}" ><option value="Hindi" <?= $articleLanguage === 'Hindi' ? 'selected' : '' ?>>Hindi commentary / explanation</option><option value="Awadhi" <?= $articleLanguage === 'Awadhi' ? 'selected' : '' ?>>Awadhi composition (ads disabled)</option><option value="Other" <?= $articleLanguage === 'Other' ? 'selected' : '' ?>>Other / review before enabling</option></select><small class="text-muted">Awadhi compositions remain ad-free. Select Hindi only for Hindi commentary or explanatory content.</small></div>
+                                            <div class="col-12"><div class="form-check form-switch">
+                                                <input type="hidden" name="article_ads_enabled" value="0">
+                                                <input class="form-check-input" type="checkbox" role="switch" id="articleAdsEnabled" name="article_ads_enabled" value="1" <?= $articleLanguage !== 'Awadhi' && (empty($editBlog['id']) || !in_array((int)$editBlog['id'], $disabledArticleAds, true)) ? 'checked' : '' ?> <?= $articleLanguage === 'Awadhi' ? 'disabled' : '' ?>>
+                                                <label class="form-check-label fw-semibold" for="articleAdsEnabled">Allow advertisements on this article</label>
+                                            </div></div>
+                                            <?php endif; ?>
                                             <div class="col-12">
                                                 <label class="form-label font-semibold">Full Content *</label>
                                                 <textarea name="content" id="blogContentEditor" class="form-control" rows="12"><?= e($editBlog['content'] ?? '') ?></textarea>
@@ -5292,6 +5336,51 @@ $metrics = $content->metrics();
                             </div>
 
                             <hr>
+
+                            <!-- Footer Text -->
+                            <hr>
+                            <div class="col-12" id="advertisement-settings">
+                                <h4 class="mb-1 text-primary"><i class="fa-solid fa-rectangle-ad me-2"></i>Advertisement Settings</h4>
+                                <p class="text-muted small mb-2">Ad units render only when the global switch, page type, slot, publisher ID, and that slot’s AdSense unit ID are enabled.</p>
+                            </div>
+                            <div class="col-12"><div class="table-responsive"><table class="table table-sm align-middle mb-2"><thead><tr><th>Page type</th><th>Advertisement status</th><th>Control</th></tr></thead><tbody>
+                            <?php
+                            $pageAdRows = [
+                                ['Homepage','ads_page_home','Enable'],
+                                ['Literature listing','ads_page_literature_listing','Enable'],
+                                ['Hindi literary articles','ads_page_hindi_articles','Enable'],
+                                ['Detailed campaign pages','ads_page_campaign_detail','Enable'],
+                                ['Book reader','ads_page_book_reader','Conditional'],
+                                ['Photo gallery','ads_page_gallery','Conditional'],
+                                ['Video details','ads_page_video_details','Conditional'],
+                                ['Primarily Awadhi compositions',null,'Disable'],
+                                ['Donation pages',null,'Disable'],
+                                ['Membership registration',null,'Disable'],
+                                ['Seminar registration',null,'Disable'],
+                                ['Policy pages',null,'Disable'],
+                                ['Login and administration',null,'Disable'],
+                                ['Empty and error pages',null,'Disable'],
+                            ];
+                            foreach ($pageAdRows as $i => [$pageLabel, $pageKey, $defaultStatus]):
+                                $pageOn = $pageKey !== null && (string)($settings[$pageKey] ?? ($defaultStatus === 'Enable' ? '1' : '0')) === '1';
+                                $pageStatus = $pageKey === null ? 'Disabled' : ($pageOn ? 'Enabled' : ($defaultStatus === 'Conditional' ? 'Conditional · currently off' : 'Disabled'));
+                            ?>
+                                <tr><td><?= e($pageLabel) ?></td><td><?= e($pageStatus) ?></td><td>
+                                    <?php if ($pageKey !== null): ?>
+                                        <input type="hidden" name="<?= e($pageKey) ?>" value="0">
+                                        <div class="form-check form-switch mb-0"><input class="form-check-input" type="checkbox" role="switch" id="<?= e($pageKey) ?>" name="<?= e($pageKey) ?>" value="1" <?= $pageOn ? 'checked' : '' ?>><label class="form-check-label" for="<?= e($pageKey) ?>"><?= $defaultStatus === 'Conditional' ? 'Allow when suitable' : 'Enable' ?></label></div>
+                                    <?php else: ?><span class="text-muted">Fixed off</span><?php endif; ?>
+                                </td></tr>
+                            <?php endforeach; ?>
+                            </tbody></table></div></div>
+                            <?php foreach (['ads_enabled' => 'Enable ads globally', 'ads_header_enabled' => 'Header ad', 'ads_footer_enabled' => 'Footer ad', 'ads_left_gutter_enabled' => 'Left desktop gutter', 'ads_right_gutter_enabled' => 'Right desktop gutter', 'ads_in_article_enabled' => 'In-article ad', 'ads_mobile_enabled' => 'Allow ads on mobile', 'ads_sensitive_exclusion' => 'Exclude sensitive articles'] as $adKey => $adLabel): ?>
+                                <div class="col-md-4"><div class="form-check form-switch"><input type="hidden" name="<?= e($adKey) ?>" value="0"><input class="form-check-input" type="checkbox" role="switch" id="<?= e($adKey) ?>" name="<?= e($adKey) ?>" value="1" <?= (string)($settings[$adKey] ?? (in_array($adKey, ['ads_enabled','ads_mobile_enabled','ads_sensitive_exclusion'], true) ? '1' : '0')) === '1' ? 'checked' : '' ?>><label class="form-check-label" for="<?= e($adKey) ?>"><?= e($adLabel) ?></label></div></div>
+                            <?php endforeach; ?>
+                            <div class="col-md-6"><label class="form-label fw-bold">AdSense publisher ID</label><input type="text" name="ads_publisher_id" class="form-control" value="<?= e($settings['ads_publisher_id'] ?? 'pub-5149941446062796') ?>" placeholder="pub-1234567890123456"></div>
+                            <?php foreach (['header'=>'Header','footer'=>'Footer','left'=>'Left gutter','right'=>'Right gutter','in_article'=>'In-article'] as $adSlotKey=>$adSlotLabel): ?>
+                                <div class="col-md-6"><label class="form-label fw-bold"><?= e($adSlotLabel) ?> AdSense unit ID</label><input type="text" name="ads_<?= e($adSlotKey) ?>_slot" class="form-control" inputmode="numeric" pattern="[0-9]{4,20}" value="<?= e($settings['ads_' . $adSlotKey . '_slot'] ?? '') ?>" placeholder="Ad unit ID"></div>
+                            <?php endforeach; ?>
+                            <div class="col-12"><label class="form-label fw-bold">ads.txt contents</label><textarea name="ads_txt_content" class="form-control font-monospace" rows="3"><?= e($settings['ads_txt_content'] ?? (is_file(__DIR__ . '/../ads.txt') ? file_get_contents(__DIR__ . '/../ads.txt') : '')) ?></textarea><small class="text-muted">Saved to the site root as <code>/ads.txt</code>.</small></div>
 
                             <!-- Footer Text -->
                             <div class="col-12 mt-2">

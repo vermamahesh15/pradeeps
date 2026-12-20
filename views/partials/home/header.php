@@ -5,6 +5,10 @@ $phone = !empty($contact['phone']) ? $contact['phone'] : '+91 9919007190';
 $phoneClean = preg_replace('/[^+0-9]/', '', $phone);
 $email = !empty($contact['email']) ? $contact['email'] : 'contact@pradeepsarang.in';
 $currPath = current_path();
+$adsPageType = ps_ads_page_type($post ?? null);
+$adsAllowedOnPage = $adsPageType !== null && (string)setting('ads_enabled', '0') === '1' && (string)setting('ads_page_' . $adsPageType, '0') === '1' && ps_ads_article_allowed($post ?? null);
+$adsMobileAllowed = (string)setting('ads_mobile_enabled', '1') === '1';
+$adsPublisher = preg_replace('/^ca-/', '', trim((string)setting('ads_publisher_id', 'pub-5149941446062796')));
 
 if (!isset($nav) || !is_array($nav)) {
     $nav = [
@@ -79,10 +83,17 @@ if (!isset($nav) || !is_array($nav)) {
         gtag('js', new Date());
         gtag('config', 'G-0YJRF6JN7F');
 
+        if (!<?= $adsAllowedOnPage ? 'true' : 'false' ?> || (!<?= $adsMobileAllowed ? 'true' : 'false' ?> && window.matchMedia('(max-width: 767px)').matches)) return;
         var adsScript = document.createElement('script');
         adsScript.async = true;
-        adsScript.src = 'https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-5149941446062796';
+        adsScript.src = 'https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-<?= e($adsPublisher) ?>';
         adsScript.crossOrigin = 'anonymous';
+        adsScript.onload = function() {
+            document.querySelectorAll('.ps-ad ins.adsbygoogle:not([data-ps-ads-loaded])').forEach(function(unit) {
+                unit.setAttribute('data-ps-ads-loaded', '1');
+                try { (window.adsbygoogle = window.adsbygoogle || []).push({}); } catch (e) {}
+            });
+        };
         document.head.appendChild(adsScript);
     }
 
