@@ -35,9 +35,6 @@ $badgeDisplay = $currHindi . ' / ' . $totHindi;
 $progressPercent = (int)round((($currentIndex + 1) / max(1, $totalArticles)) * 100);
 ?>
 
-<?php if (array_filter(array_column($allArticles, 'is_doha_book'))): ?>
-<link rel="stylesheet" href="<?= e(base_url('assets/css/doha-book.css')) ?>">
-<?php endif; ?>
 <style>
   /* 3D Slow Book Page Flip Animation */
   .book-viewport {
@@ -263,7 +260,9 @@ $progressPercent = (int)round((($currentIndex + 1) / max(1, $totalArticles)) * 1
                   $bookTitle = $artTitle;
                   $bookAuthor = $artAuthor;
                   $bookContent = $artContent !== '' ? $artContent : $artExcerpt;
+                  $singleBookPage = max(1, (int)($_GET['book_page'] ?? 1));
                   require __DIR__ . '/../partials/doha-book.php';
+                  unset($singleBookPage);
               else: ?>
               <article class="p-6 sm:p-10 md:p-12 lg:p-14 max-w-4xl mx-auto flex flex-col justify-between min-h-full bg-[#faf8f2] book-page-content">
                 <div>

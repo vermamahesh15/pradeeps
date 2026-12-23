@@ -346,6 +346,9 @@ $siteVerification = trim((string)(getenv('GOOGLE_SITE_VERIFICATION') ?: app_conf
     <?php endif; ?>
     <script src="<?= e(asset('js/site/home.js')) ?>" defer></script>
     <link rel="stylesheet" href="<?= e(asset('css/site/campaign-slots.css')) ?>">
+    <?php if (basename($viewFile) === 'blog-detail.php' && !empty($post['is_doha_book'])): ?>
+        <link rel="stylesheet" href="<?= e(asset('css/doha-book.css')) ?>">
+    <?php endif; ?>
 </head>
     <?php $isFullPage = $isHomePage || in_array(basename($viewFile), [
         'contact.php', 'volunteer.php', 'blog.php', 'cause-detail.php', 'causes.php', 
