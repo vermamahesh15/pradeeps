@@ -10,7 +10,7 @@ $books = $books ?? [];
     <?php if (!$books): ?>
         <p><?= e(ps_text('अभी कोई पुस्तक उपलब्ध नहीं है।', 'No books are available yet.')) ?></p>
     <?php else: ?>
-        <div class="row row-cols-1 row-cols-md-2 g-4">
+        <div class="books-grid">
             <?php foreach ($books as $book): ?>
                 <?php
                     $bookImage = trim((string)(($book['featured_image'] ?? '') ?: ($book['banner_image'] ?? '')));
@@ -35,3 +35,7 @@ $books = $books ?? [];
         </div>
     <?php endif; ?>
 </main>
+<style>
+    .books-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.5rem; }
+    @media (max-width: 640px) { .books-grid { grid-template-columns: 1fr; } }
+</style>
