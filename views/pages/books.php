@@ -10,14 +10,25 @@ $books = $books ?? [];
     <?php if (!$books): ?>
         <p><?= e(ps_text('अभी कोई पुस्तक उपलब्ध नहीं है।', 'No books are available yet.')) ?></p>
     <?php else: ?>
-        <div class="row g-4">
+        <div class="row row-cols-1 row-cols-md-2 g-4">
             <?php foreach ($books as $book): ?>
-                <div class="col-sm-6 col-lg-4">
-                    <article class="h-100 rounded-3 border bg-white p-4 shadow-sm">
-                        <h2 class="h4"><a href="<?= e(base_url('/blog/' . $book['slug'])) ?>"><?= e($book['title']) ?></a></h2>
-                        <p class="text-muted mb-3"><?= e($book['author'] ?? 'डॉ. प्रदीप सारंग') ?></p>
-                        <?php if (!empty($book['excerpt'])): ?><p><?= e(ps_excerpt($book['excerpt'], 180)) ?></p><?php endif; ?>
-                        <a class="btn btn-success" href="<?= e(base_url('/blog/' . $book['slug'])) ?>"><?= e(ps_text('पुस्तक पढ़ें', 'Read book')) ?> →</a>
+                <?php
+                    $bookImage = trim((string)(($book['featured_image'] ?? '') ?: ($book['banner_image'] ?? '')));
+                    $bookUrl = base_url('/blog/' . ($book['slug'] ?? ''));
+                ?>
+                <div class="col">
+                    <article class="h-100 overflow-hidden rounded-3 border bg-white shadow-sm">
+                        <?php if ($bookImage !== ''): ?>
+                            <a href="<?= e($bookUrl) ?>" class="d-flex align-items-center justify-content-center bg-light p-3" style="height: 260px" aria-label="<?= e($book['title']) ?>">
+                                <img src="<?= e(ps_resolve_img($bookImage)) ?>" alt="<?= e($book['title']) ?>" class="mw-100 h-100 object-fit-contain" loading="lazy">
+                            </a>
+                        <?php endif; ?>
+                        <div class="p-4">
+                            <h2 class="h4"><a href="<?= e($bookUrl) ?>" class="text-decoration-none"><?= e($book['title']) ?></a></h2>
+                            <p class="text-muted mb-3"><?= e($book['author'] ?? 'डॉ. प्रदीप सारंग') ?></p>
+                            <?php if (!empty($book['excerpt'])): ?><p><?= e(ps_excerpt($book['excerpt'], 180)) ?></p><?php endif; ?>
+                            <a class="btn btn-success" href="<?= e($bookUrl) ?>"><?= e(ps_text('पुस्तक पढ़ें', 'Read book')) ?> →</a>
+                        </div>
                     </article>
                 </div>
             <?php endforeach; ?>
