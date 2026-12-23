@@ -144,7 +144,10 @@ class PageController
         }
 
         if ($slug === '/blog' || $slug === '/blog-and-thoughts') {
-            $items = $this->blogModel->allPublished(500);
+            $items = array_values(array_filter(
+                $this->blogModel->allPublished(500),
+                static fn (array $item): bool => empty($item['is_doha_book'])
+            ));
 
             $this->render('blog', [
                 'title' => ps_text('साहित्य व विचार', 'Blog'),
@@ -366,7 +369,19 @@ class PageController
             return;
         }
 
-        $allArticles = $this->blogModel->publishedNavigation();
+        if (!empty($post['is_doha_book'])) {
+            $this->render('book-detail', [
+                'title' => $post['title'],
+                'post' => $post,
+                'canonicalUrl' => base_url('/blog/' . ($post['slug'] ?? $slugClean)),
+            ]);
+            return;
+        }
+
+        $allArticles = array_values(array_filter(
+            $this->blogModel->publishedNavigation(),
+            static fn (array $article): bool => empty($article['is_doha_book'])
+        ));
         $currentIndex = -1;
         foreach ($allArticles as $idx => $article) {
             if (strtolower(trim($article['slug'] ?? '')) === strtolower(trim($post['slug'] ?? ''))) {
@@ -394,6 +409,19 @@ class PageController
             'nextArticle' => $nextArticle,
             'related' => array_slice($related, 0, 3),
             'canonicalUrl' => base_url('/blog/' . ($post['slug'] ?? $slugClean)),
+        ]);
+    }
+
+    public function books(): void
+    {
+        $books = array_values(array_filter(
+            $this->blogModel->publishedNavigation(),
+            static fn (array $article): bool => !empty($article['is_doha_book'])
+        ));
+        $this->render('books', [
+            'title' => ps_text('अवधी पुस्तकें', 'Awadhi Books'),
+            'books' => $books,
+            'canonicalUrl' => base_url('/books'),
         ]);
     }
 
@@ -606,7 +634,11 @@ class PageController
 
         // 5. Blog / Thoughts
         if ($cleanSlug === '/blog' || $cleanSlug === '/blog-and-thoughts') {
-            $blogs = $this->blogModel->allPublished(25);
+            $blogs = array_values(array_filter(
+                $this->blogModel->allPublished(500),
+                static fn (array $item): bool => empty($item['is_doha_book'])
+            ));
+            $blogs = array_slice($blogs, 0, 25);
             $items = array_map(function ($b) {
                 return [
                     'title' => $b['title'] ?? '',

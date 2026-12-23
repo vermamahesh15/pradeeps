@@ -63,7 +63,7 @@ class Blog extends BaseModel
             }, $this->allFromDemo('blogs'));
         }
 
-        $sql = 'SELECT b.id, b.title, b.slug, b.excerpt, b.author, b.author_id,
+        $sql = 'SELECT b.id, b.title, b.slug, b.excerpt, b.author, b.author_id, b.is_doha_book,
                        b.category_id, b.featured_image, b.banner_image, b.published_at,
                        b.seo_title, b.meta_description,
                        c.name AS category_name, c.slug AS category_slug

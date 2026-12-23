@@ -160,6 +160,11 @@ if (preg_match('#^/blog/([^/]+)/amp$#', $path, $matches) || preg_match('#^/amp/b
     return;
 }
 
+if ($path === '/books') {
+    $controller->books();
+    return;
+}
+
 if (preg_match('#^/amp/(.+)$#', $path, $matches) || preg_match('#^(.+)/amp$#', $path, $matches)) {
     $rawSlug = '/' . ltrim($matches[1], '/');
     $controller->ampPage($rawSlug);
