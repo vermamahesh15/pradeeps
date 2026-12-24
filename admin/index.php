@@ -61,6 +61,88 @@ if ($loggedIn) {
     }
 }
 
+if ($loggedIn && $module === 'seminar' && isset($_GET['export'])) {
+    $seminarId = max(1, (int)($_GET['seminar_id'] ?? 1));
+    $seminarExport = $content->getSeminarById($seminarId);
+    if (!$seminarExport) {
+        http_response_code(404);
+        exit('Seminar not found.');
+    }
+    $registrationRows = $content->allSeminarRegistrations($seminarId);
+    $headers = ['Registration Code', 'Full Name', 'Mobile', 'Email', 'City / State', 'Occupation', 'Fee', 'Transaction ID', 'Status', 'Registered At', 'Notes', 'Payment Screenshot'];
+    $exportRows = [$headers];
+    foreach ($registrationRows as $row) {
+        $exportRows[] = [
+            (string)($row['registration_code'] ?? ''), (string)($row['full_name'] ?? ''), (string)($row['phone'] ?? ''),
+            (string)($row['email'] ?? ''), (string)($row['city_state'] ?? ''), (string)($row['occupation'] ?? ''),
+            number_format((float)($row['amount'] ?? 0), 2, '.', ''), (string)($row['transaction_id'] ?? ''),
+            (string)($row['status'] ?? ''), (string)($row['created_at'] ?? ''),
+            (string)($row['notes'] ?? ''), (string)($row['payment_screenshot'] ?? ''),
+        ];
+    }
+
+    if ($_GET['export'] === 'xlsx') {
+        if (!class_exists(ZipArchive::class)) {
+            http_response_code(500);
+            exit('XLSX export requires the PHP Zip extension.');
+        }
+        $xmlEscape = static fn($value) => htmlspecialchars((string)$value, ENT_XML1 | ENT_QUOTES, 'UTF-8');
+        $columnName = static function (int $number): string {
+            $name = '';
+            while ($number > 0) { $number--; $name = chr(65 + ($number % 26)) . $name; $number = intdiv($number, 26); }
+            return $name;
+        };
+        $sheetRows = '';
+        foreach ($exportRows as $rowIndex => $rowValues) {
+            $cells = '';
+            foreach ($rowValues as $columnIndex => $value) {
+                $reference = $columnName($columnIndex + 1) . ($rowIndex + 1);
+                $cells .= '<c r="' . $reference . '" t="inlineStr"><is><t xml:space="preserve">' . $xmlEscape($value) . '</t></is></c>';
+            }
+            $sheetRows .= '<row r="' . ($rowIndex + 1) . '">' . $cells . '</row>';
+        }
+        $sheetXml = '<?xml version="1.0" encoding="UTF-8" standalone="yes"?><worksheet xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main"><sheetData>' . $sheetRows . '</sheetData></worksheet>';
+        $bookXml = '<?xml version="1.0" encoding="UTF-8" standalone="yes"?><workbook xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main" xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships"><sheets><sheet name="Registrations" sheetId="1" r:id="rId1"/></sheets></workbook>';
+        $typesXml = '<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types"><Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/><Default Extension="xml" ContentType="application/xml"/><Override PartName="/xl/workbook.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.sheet.main+xml"/><Override PartName="/xl/worksheets/sheet1.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.worksheet+xml"/></Types>';
+        $rootRels = '<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships"><Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/officeDocument" Target="xl/workbook.xml"/></Relationships>';
+        $bookRels = '<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships"><Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/worksheet" Target="worksheets/sheet1.xml"/></Relationships>';
+        $tempXlsx = tempnam(sys_get_temp_dir(), 'seminar-xlsx-');
+        $zip = new ZipArchive();
+        if ($tempXlsx === false || $zip->open($tempXlsx, ZipArchive::CREATE | ZipArchive::OVERWRITE) !== true) {
+            http_response_code(500);
+            exit('Could not build the Excel file.');
+        }
+        $zip->addFromString('[Content_Types].xml', $typesXml);
+        $zip->addFromString('_rels/.rels', $rootRels);
+        $zip->addFromString('xl/workbook.xml', $bookXml);
+        $zip->addFromString('xl/_rels/workbook.xml.rels', $bookRels);
+        $zip->addFromString('xl/worksheets/sheet1.xml', $sheetXml);
+        $zip->close();
+        $filename = 'seminar-' . $seminarId . '-registrations.xlsx';
+        header('Content-Type: application/vnd.openxmlformats-officedocument.spreadsheetml.sheet');
+        header('Content-Disposition: attachment; filename="' . $filename . '"');
+        header('Content-Length: ' . filesize($tempXlsx));
+        readfile($tempXlsx);
+        unlink($tempXlsx);
+        exit;
+    }
+
+    if ($_GET['export'] === 'pdf') {
+        header('Content-Type: text/html; charset=utf-8');
+        echo '<!doctype html><html lang="en"><meta charset="utf-8"><title>Seminar registrations</title><style>@page{size:landscape;margin:10mm}body{font:11px Arial,sans-serif;color:#183b30;margin:24px}h1{font-size:22px}p{color:#555}.actions{margin:16px 0}button{padding:9px 16px;background:#176b50;color:white;border:0;border-radius:5px;font-weight:bold}table{width:100%;border-collapse:collapse}th,td{border:1px solid #ccd5ce;padding:7px;text-align:left;vertical-align:top}th{background:#e9f0e9}@media print{.actions{display:none}body{margin:10mm}tr{break-inside:avoid}}</style>';
+        echo '<h1>' . e($seminarExport['title'] ?? 'Seminar') . '</h1><p>' . e(($seminarExport['seminar_date'] ?? '') . ' ' . ($seminarExport['seminar_time'] ?? '')) . ' · ' . count($registrationRows) . ' registrations</p><div class="actions"><button onclick="window.print()">Print / Save as PDF</button></div><table><thead><tr>';
+        foreach ($headers as $headerText) echo '<th>' . e($headerText) . '</th>';
+        echo '</tr></thead><tbody>';
+        foreach (array_slice($exportRows, 1) as $rowValues) {
+            echo '<tr>';
+            foreach ($rowValues as $value) echo '<td>' . e($value) . '</td>';
+            echo '</tr>';
+        }
+        echo '</tbody></table><script>window.addEventListener("load",()=>window.print());</script></html>';
+        exit;
+    }
+}
+
 if (is_post()) {
     // Check if POST data was wiped due to exceeding post_max_size
     $contentLength = (int)($_SERVER['CONTENT_LENGTH'] ?? 0);
@@ -829,7 +911,7 @@ if (is_post()) {
         redirect('/admin/index.php?module=donation_settings');
     }
 
-    if ($loggedIn && ($_POST['action'] ?? '') === 'update_seminar_settings') {
+    if ($loggedIn && in_array(($_POST['action'] ?? ''), ['update_seminar_settings', 'save_seminar'], true)) {
         $qrPath = $_POST['existing_seminar_qr'] ?? '';
         if (isset($_FILES['qr_code']) && $_FILES['qr_code']['error'] === UPLOAD_ERR_OK) {
             $errorUpload = '';
@@ -855,12 +937,14 @@ if (is_post()) {
         ];
 
         try {
-            $content->updateSeminarSettings($data);
-            flash('admin_success', 'Online seminar settings & meeting link updated.');
+            $seminarId = (int)($_POST['seminar_id'] ?? 0);
+            $savedId = $content->saveSeminar($data, $seminarId > 0 ? $seminarId : null);
+            if ($savedId === false) throw new RuntimeException('Could not save seminar.');
+            flash('admin_success', $seminarId > 0 ? 'Seminar updated.' : 'Seminar created.');
         } catch (Throwable $e) {
             flash('admin_error', 'Update failed: ' . $e->getMessage());
         }
-        redirect('/admin/index.php?module=seminar');
+        redirect('/admin/index.php?module=seminar' . (!empty($savedId) ? '&seminar_id=' . (int)$savedId : ''));
     }
 
     if ($loggedIn && ($_POST['action'] ?? '') === 'update_seminar_registration_status') {
@@ -871,7 +955,7 @@ if (is_post()) {
         } else {
             flash('admin_error', 'Could not update registration status.');
         }
-        redirect('/admin/index.php?module=seminar');
+        redirect('/admin/index.php?module=seminar&seminar_id=' . (int)($_POST['seminar_id'] ?? 1));
     }
 
     if ($loggedIn && ($_POST['action'] ?? '') === 'delete_seminar_registration') {
@@ -881,7 +965,7 @@ if (is_post()) {
         } else {
             flash('admin_error', 'Could not delete registration.');
         }
-        redirect('/admin/index.php?module=seminar');
+        redirect('/admin/index.php?module=seminar&seminar_id=' . (int)($_POST['seminar_id'] ?? 1));
     }
 
     if ($loggedIn && ($_POST['action'] ?? '') === 'update_settings') {
@@ -4552,8 +4636,17 @@ $metrics = $content->metrics();
                 </div>
             <?php elseif ($module === 'seminar'): ?>
                 <?php
-                $seminar = $content->getSeminarSettings();
-                $seminarRegs = $content->allSeminarRegistrations();
+                $allSeminars = $content->allSeminars();
+                $seminarId = max(0, (int)($_GET['seminar_id'] ?? ($allSeminars[0]['id'] ?? 0)));
+                $isNewSeminar = isset($_GET['new']);
+                $seminar = $isNewSeminar ? [] : $content->getSeminarById($seminarId);
+                $seminar = array_merge([
+                    'id' => 0, 'title' => '', 'subtitle' => '', 'seminar_date' => '', 'seminar_time' => '',
+                    'fee_amount' => '0', 'meeting_link' => '', 'meeting_platform' => 'Google Meet / Zoom',
+                    'upi_id' => '', 'qr_code' => '', 'is_active' => 1,
+                ], $seminar);
+                $seminarId = (int)$seminar['id'];
+                $seminarRegs = $seminarId > 0 ? $content->allSeminarRegistrations($seminarId) : [];
                 $success = flash('admin_success');
                 $error = flash('admin_error');
                 ?>
@@ -4565,14 +4658,30 @@ $metrics = $content->metrics();
                             <h2 class="mb-1"><i class="fa-solid fa-video text-success me-2"></i>Online Seminar &amp; Meeting Link Settings</h2>
                             <small class="text-muted">Configure the seminar details, fee, UPI QR, and the Meeting Link shown in the popup after registration.</small>
                         </div>
-                        <a href="<?= e(base_url('/seminar-registration')) ?>" target="_blank" class="btn btn-outline-success btn-sm">
+                        <a href="<?= e(base_url('/seminar-registration?seminar_id=' . max(1, $seminarId))) ?>" target="_blank" class="btn btn-outline-success btn-sm">
                             <i class="fa-solid fa-arrow-up-right-from-square me-1"></i> Open Registration Form
                         </a>
+                        <a href="?module=seminar&new=1" class="btn btn-success btn-sm"><i class="fa-solid fa-plus me-1"></i> New Seminar</a>
                     </div>
+
+                    <?php if ($allSeminars): ?>
+                        <form method="get" class="row g-2 align-items-end mb-4">
+                            <input type="hidden" name="module" value="seminar">
+                            <div class="col-md-6">
+                                <label for="seminarSelector" class="form-label fw-semibold">Select seminar to edit and view registrations</label>
+                                <select id="seminarSelector" name="seminar_id" class="form-select" onchange="this.form.submit()">
+                                    <?php foreach ($allSeminars as $availableSeminar): ?>
+                                        <option value="<?= (int)$availableSeminar['id'] ?>" <?= (int)$availableSeminar['id'] === $seminarId && !$isNewSeminar ? 'selected' : '' ?>><?= e($availableSeminar['title']) ?> · <?= e($availableSeminar['seminar_date'] ?? '') ?><?= (int)($availableSeminar['is_active'] ?? 0) ? ' · Open' : ' · Closed' ?></option>
+                                    <?php endforeach; ?>
+                                </select>
+                            </div>
+                        </form>
+                    <?php endif; ?>
 
                     <form method="post" enctype="multipart/form-data">
                         <?= csrf_field() ?>
-                        <input type="hidden" name="action" value="update_seminar_settings">
+                        <input type="hidden" name="action" value="save_seminar">
+                        <input type="hidden" name="seminar_id" value="<?= $seminarId ?>">
                         <input type="hidden" name="existing_seminar_qr" value="<?= e($seminar['qr_code'] ?? '') ?>">
 
                         <div class="row g-3">
@@ -4632,7 +4741,7 @@ $metrics = $content->metrics();
 
                             <div class="col-12">
                                 <button type="submit" class="btn btn-success px-4">
-                                    <i class="fa-solid fa-floppy-disk me-1"></i> Save Seminar &amp; Meeting Link
+                                    <i class="fa-solid fa-floppy-disk me-1"></i> <?= $seminarId > 0 ? 'Save Seminar &amp; Meeting Link' : 'Create Seminar' ?>
                                 </button>
                             </div>
                         </div>
@@ -4640,8 +4749,14 @@ $metrics = $content->metrics();
                 </div>
 
                 <div class="admin-card">
-                    <div class="d-flex justify-content-between align-items-center mb-3">
-                        <h3 class="mb-0">Seminar Registrations (<?= count($seminarRegs) ?>)</h3>
+                    <div class="d-flex flex-wrap justify-content-between align-items-center mb-3 gap-2">
+                        <h3 class="mb-0">Registrations: <?= e($seminar['title'] ?: 'New seminar') ?> (<?= count($seminarRegs) ?>)</h3>
+                        <?php if ($seminarId > 0): ?>
+                            <div class="d-flex gap-2">
+                                <a class="btn btn-outline-success btn-sm" href="?module=seminar&amp;seminar_id=<?= $seminarId ?>&amp;export=xlsx"><i class="fa-solid fa-file-excel me-1"></i> Download Excel</a>
+                                <a class="btn btn-outline-danger btn-sm" target="_blank" href="?module=seminar&amp;seminar_id=<?= $seminarId ?>&amp;export=pdf"><i class="fa-solid fa-file-pdf me-1"></i> Print / Save PDF</a>
+                            </div>
+                        <?php endif; ?>
                     </div>
                     <div class="table-responsive">
                         <table class="table align-middle">
@@ -4695,6 +4810,7 @@ $metrics = $content->metrics();
                                                 <?= csrf_field() ?>
                                                 <input type="hidden" name="action" value="update_seminar_registration_status">
                                                 <input type="hidden" name="id" value="<?= (int)$sr['id'] ?>">
+                                                <input type="hidden" name="seminar_id" value="<?= $seminarId ?>">
                                                 <select name="status" class="form-select form-select-sm d-inline-block w-auto" onchange="this.form.submit()">
                                                     <option value="Pending" <?= $st === 'pending' ? 'selected' : '' ?>>Pending</option>
                                                     <option value="Verified" <?= $st === 'verified' ? 'selected' : '' ?>>Verified</option>
@@ -4705,6 +4821,7 @@ $metrics = $content->metrics();
                                                 <?= csrf_field() ?>
                                                 <input type="hidden" name="action" value="delete_seminar_registration">
                                                 <input type="hidden" name="id" value="<?= (int)$sr['id'] ?>">
+                                                <input type="hidden" name="seminar_id" value="<?= $seminarId ?>">
                                                 <button type="submit" class="btn btn-sm btn-outline-danger"><i class="fa-solid fa-trash"></i></button>
                                             </form>
                                         </td>

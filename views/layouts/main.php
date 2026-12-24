@@ -220,6 +220,8 @@ $route = current_path();
                     <p class="text-white-50 small mb-3">नवीनतम गतिविधियों एवं साहित्य संकलन के लिए हमारे साथ जुड़ें।</p>
                     <form method="post" action="<?= e(base_url('/')) ?>" class="newsletter-form">
                         <?= csrf_field() ?>
+                        <?= captcha_field() ?>
+                        <?= csrf_field() ?>
                         <input type="hidden" name="form_type" value="newsletter">
                         <div class="input-group mb-2">
                             <input class="form-control" type="email" name="email" required>

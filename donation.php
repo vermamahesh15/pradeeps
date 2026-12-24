@@ -1,5 +1,9 @@
 <?php
 require_once 'db.php';
+require_once __DIR__ . '/includes/helpers.php';
+if (session_status() === PHP_SESSION_NONE) {
+    session_start();
+}
 $query = mysqli_query($conn, "SELECT * FROM donation_settings WHERE id = 1");
 $settings = mysqli_fetch_assoc($query);
 ?>
@@ -53,6 +57,7 @@ $settings = mysqli_fetch_assoc($query);
             <div class="card donation-card p-4">
                 <h4 class="mb-4">Submit Donation Details</h4>
                 <form id="donationForm" enctype="multipart/form-data">
+                    <?= captcha_field() ?>
                     <div id="formMessage"></div>
                     <div class="row g-3">
                         <div class="col-md-6">
@@ -136,8 +141,9 @@ $(document).ready(function() {
                 $('#submitBtn').attr('disabled', false);
                 $('#loader').addClass('d-none');
             },
-            error: function() {
-                $('#formMessage').html('<div class="alert alert-danger">Server error occurred.</div>');
+            error: function(xhr) {
+                const message = (xhr.responseJSON && xhr.responseJSON.message) || 'Security check failed. Please try again.';
+                $('#formMessage').html('<div class="alert alert-danger">'+message+'</div>');
                 $('#submitBtn').attr('disabled', false);
                 $('#loader').addClass('d-none');
             }

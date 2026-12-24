@@ -297,6 +297,8 @@ $contentHtml = !empty($item['content']) ? ps_rich_text($item['content']) : null;
               <p class="text-xs text-text-muted mb-4"><?= e(ps_text('कार्यक्रम में उपस्थिति या जानकारी हेतु अपना विवरण दर्ज करें:', 'Fill your details to register or ask questions:')) ?></p>
 
               <form action="<?= e(base_url('/contact')) ?>" method="post" class="space-y-3">
+                <?= csrf_field() ?>
+                <?= captcha_field() ?>
                 <input type="hidden" name="form_type" value="contact">
                 <input type="hidden" name="subject" value="Event RSVP: <?= e($title) ?>">
 

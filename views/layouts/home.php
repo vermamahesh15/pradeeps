@@ -535,6 +535,7 @@ $siteVerification = trim((string)(getenv('GOOGLE_SITE_VERIFICATION') ?: app_conf
 
                 <form id="modalVolunteerForm" method="post" action="<?= e(base_url('/volunteer')) ?>" enctype="multipart/form-data" class="space-y-6">
                     <?= csrf_field() ?>
+                    <?= captcha_field() ?>
                     <input type="hidden" name="form_type" value="volunteer">
 
                     <!-- Type Selection: Green Volunteer (One-time ₹500) vs Volunteer (1 Year ₹50) -->
@@ -973,6 +974,7 @@ $siteVerification = trim((string)(getenv('GOOGLE_SITE_VERIFICATION') ?: app_conf
                 <!-- Donation Registry Form -->
                 <form id="modalDonationForm" onsubmit="handleModalDonationSubmit(event)" enctype="multipart/form-data" class="space-y-5">
                     <?= csrf_field() ?>
+                    <?= captcha_field() ?>
                     <!-- Row 1: Name & Mobile -->
                     <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
                         <div>

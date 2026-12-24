@@ -138,6 +138,7 @@ $qrVolunteer = 'https://api.qrserver.com/v1/create-qr-code/?size=260x260&data=' 
       <!-- Form Body -->
       <form id="volunteerForm" method="post" action="<?= e(base_url('/volunteer')) ?>" enctype="multipart/form-data" class="space-y-6">
         <?= csrf_field() ?>
+        <?= captcha_field() ?>
         <input type="hidden" name="form_type" value="volunteer">
 
         <!-- Type Selection: Green Volunteer (One-time ₹500) vs Volunteer (1 Year ₹50) -->

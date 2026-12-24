@@ -134,6 +134,7 @@ $contactEmail = trim($settings['email'] ?? 'contact@pradeepsarang.in');
             </div>
 
             <form id="donation-form" onsubmit="handleDonationSubmit(event)" class="space-y-5">
+              <?= captcha_field() ?>
               
               <!-- Quick Amount Select Chips -->
               <div>
@@ -277,6 +278,10 @@ $contactEmail = trim($settings['email'] ?? 'contact@pradeepsarang.in');
     })
     .then(r => r.json())
     .then(j => {
+      if (j.status !== 'success') {
+        alert(j.message || 'Security check failed. Please try again.');
+        return;
+      }
       if (feedback) {
         feedback.classList.remove('hidden');
         feedback.scrollIntoView({ behavior: 'smooth', block: 'nearest' });

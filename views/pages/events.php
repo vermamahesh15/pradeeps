@@ -395,6 +395,7 @@ $featuredUpcoming = !empty($upcoming) ? $upcoming[0] : [
     <p class="font-body-sm text-body-sm text-text-muted mb-6"><?= e($featuredUpcoming['title']) ?></p>
     <form method="post" action="<?= e(base_url('/contact')) ?>" class="space-y-4" onsubmit="alert('<?= e(ps_text('धन्यवाद! आपका स्थान आरक्षित कर लिया गया है।', 'Thank you! Attendance confirmed.')) ?>'); document.getElementById('rsvp-modal').classList.add('hidden');">
       <?= csrf_field() ?>
+      <?= captcha_field() ?>
       <input type="hidden" name="form_type" value="contact">
       <input type="hidden" name="subject" value="RSVP for <?= e($featuredUpcoming['title']) ?>">
       <div>

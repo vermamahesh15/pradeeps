@@ -5,6 +5,18 @@ $contactPhone = $settings['phone'] ?? '+91 9919007190';
 $phone = !empty($contactPhone) ? $contactPhone : '+91 9919007190';
 $phoneClean = preg_replace('/[^+0-9]/', '', $phone);
 $whatsappUrl = "https://api.whatsapp.com/send?phone=" . urlencode($phoneClean) . "&text=" . urlencode(ps_text('नमस्ते श्री सारंग जी, मुझे मार्गदर्शन व सलाह की आवश्यकता है।', 'Hello Shri Sarang ji, I need guidance and counselling.'));
+$seminar = $seminar ?? [];
+$seminars = $seminars ?? [];
+$seminarId = (int)($seminar['id'] ?? 1);
+$seminarFee = (float)($seminar['fee_amount'] ?? 0);
+$seminarIsPaid = $seminarFee > 0;
+$seminarIsActive = (int)($seminar['is_active'] ?? 1) === 1;
+$seminarDate = trim((string)($seminar['seminar_date'] ?? ''));
+$seminarTime = trim((string)($seminar['seminar_time'] ?? ''));
+$seminarTitle = trim((string)($seminar['title'] ?? '')) ?: ps_text('ऑनलाइन संगोष्ठी एवं विचार विमर्श', 'Online Seminar & Interactive Session');
+$seminarUpiId = trim((string)($seminar['upi_id'] ?? '')) ?: (trim((string)($donation_settings['upi_id'] ?? '')) ?: 'pradeepsarang@upi');
+$seminarQrCode = trim((string)($seminar['qr_code'] ?? '')) ?: trim((string)($donation_settings['qr_code'] ?? ''));
+$seminarAccountName = trim((string)($donation_settings['account_name'] ?? '')) ?: 'Pradeep Sarang';
 ?>
 
 <style>
@@ -178,6 +190,119 @@ $whatsappUrl = "https://api.whatsapp.com/send?phone=" . urlencode($phoneClean) .
         </div>
     </section>
 
+    <!-- Seminar Registration -->
+    <section id="seminar-registration" class="w-full bg-soft-meadow py-10 md:py-14 border-b border-border-warm/60">
+        <div class="max-w-container-max mx-auto px-4 sm:px-8">
+            <div class="max-w-3xl mx-auto text-center mb-7">
+                <span class="inline-flex items-center gap-1.5 rounded-full bg-pure-white px-3 py-1 text-xs font-bold uppercase tracking-wider text-primary border border-border-warm">
+                    <span class="material-symbols-outlined text-[16px]">videocam</span>
+                    <?= e(ps_text('ऑनलाइन संवाद', 'Live online session')) ?>
+                </span>
+                <h2 class="font-headline-lg text-3xl sm:text-4xl text-deep-forest font-bold mt-3 mb-2"><?= e($seminarTitle) ?></h2>
+                <?php if (!empty($seminar['subtitle'])): ?>
+                    <p class="font-body-md text-base text-on-surface-variant"><?= e($seminar['subtitle']) ?></p>
+                <?php endif; ?>
+                <div class="flex flex-wrap justify-center gap-2 mt-4 text-sm">
+                    <?php if ($seminarDate !== ''): ?><span class="rounded-full bg-pure-white px-3 py-1.5 border border-border-warm text-deep-forest"><?= e($seminarDate) ?></span><?php endif; ?>
+                    <?php if ($seminarTime !== ''): ?><span class="rounded-full bg-pure-white px-3 py-1.5 border border-border-warm text-deep-forest"><?= e($seminarTime) ?></span><?php endif; ?>
+                    <span class="rounded-full bg-pure-white px-3 py-1.5 border border-border-warm text-deep-forest font-bold"><?= $seminarIsPaid ? '₹' . number_format($seminarFee, 0) : e(ps_text('निःशुल्क', 'Free')) ?></span>
+                </div>
+                <?php if (count($seminars) > 1): ?>
+                    <form method="get" action="<?= e(base_url('/salahkaar')) ?>" class="mt-3 max-w-md mx-auto">
+                        <label for="salahkaar-seminar-choice" class="sr-only"><?= e(ps_text('संगोष्ठी चुनें', 'Choose a seminar')) ?></label>
+                        <select id="salahkaar-seminar-choice" name="seminar_id" onchange="this.form.submit()" class="w-full rounded-xl border border-border-warm bg-pure-white px-4 py-2.5 text-deep-forest">
+                            <?php foreach ($seminars as $availableSeminar): ?>
+                                <option value="<?= (int)$availableSeminar['id'] ?>" <?= (int)$availableSeminar['id'] === $seminarId ? 'selected' : '' ?>><?= e($availableSeminar['title']) ?> — <?= e($availableSeminar['seminar_date'] ?? '') ?></option>
+                            <?php endforeach; ?>
+                        </select>
+                    </form>
+                <?php endif; ?>
+            </div>
+
+            <?php if (!empty($seminarSuccess)): ?>
+                <div class="max-w-3xl mx-auto mb-6 rounded-2xl border border-emerald-200 bg-emerald-50 p-5 text-emerald-900" role="status">
+                    <h3 class="font-bold text-lg"><?= e(ps_text('पंजीकरण सफल!', 'Registration successful!')) ?> <?= e($seminarSuccess['registration_code'] ?? '') ?></h3>
+                    <p class="mt-1"><?= e(ps_text('धन्यवाद, ', 'Thank you, ')) ?><?= e($seminarSuccess['full_name'] ?? '') ?>. <?= e(ps_text('आपका विवरण प्राप्त हो गया है।', 'Your registration details have been received.')) ?></p>
+                    <?php if (!empty($seminarSuccess['meeting_link'])): ?>
+                        <a class="inline-flex items-center gap-2 mt-3 rounded-lg bg-deep-forest px-4 py-2 font-semibold text-white" href="<?= e($seminarSuccess['meeting_link']) ?>" target="_blank" rel="noopener noreferrer">
+                            <span class="material-symbols-outlined text-[18px]">video_call</span><?= e(ps_text('संगोष्ठी में शामिल हों', 'Join the seminar')) ?>
+                        </a>
+                    <?php endif; ?>
+                </div>
+            <?php endif; ?>
+
+            <?php if (!$seminarIsActive): ?>
+                <div class="max-w-3xl mx-auto rounded-2xl border border-border-warm bg-pure-white p-6 text-center">
+                    <h3 class="font-title-lg text-xl font-bold text-deep-forest"><?= e(ps_text('पंजीकरण अभी बंद है', 'Registration is currently closed')) ?></h3>
+                    <p class="mt-2 text-on-surface-variant"><?= e(ps_text('आगामी संगोष्ठी की घोषणा होने पर पंजीकरण फिर शुरू होगा।', 'Registration will reopen when the next seminar is announced.')) ?></p>
+                </div>
+            <?php else: ?>
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-start">
+                    <?php if ($seminarIsPaid): ?>
+                        <div class="lg:col-span-4 rounded-2xl border border-border-warm bg-pure-white p-5 text-center shadow-sm">
+                            <div class="font-label-md text-sm font-bold text-deep-forest mb-3"><?= e(ps_text('चरण 1 · UPI से भुगतान करें', 'Step 1 · Pay by UPI')) ?></div>
+                            <?php if ($seminarQrCode !== ''): ?>
+                                <img src="<?= e(base_url($seminarQrCode)) ?>" alt="<?= e(ps_text('संगोष्ठी भुगतान UPI QR कोड', 'Seminar payment UPI QR code')) ?>" class="w-44 h-44 mx-auto rounded-xl border border-border-warm bg-white p-2 object-contain">
+                            <?php else:
+                                $seminarUpiParams = ['pa' => $seminarUpiId, 'pn' => $seminarAccountName, 'cu' => 'INR', 'tn' => 'Online Seminar Registration', 'am' => number_format($seminarFee, 2, '.', '')];
+                                $seminarQrUrl = 'https://api.qrserver.com/v1/create-qr-code/?size=260x260&data=' . urlencode('upi://pay?' . http_build_query($seminarUpiParams));
+                            ?>
+                                <img src="<?= e($seminarQrUrl) ?>" alt="<?= e(ps_text('संगोष्ठी भुगतान UPI QR कोड', 'Seminar payment UPI QR code')) ?>" class="w-44 h-44 mx-auto rounded-xl border border-border-warm bg-white p-2 object-contain">
+                            <?php endif; ?>
+                            <p class="mt-3 text-sm text-on-surface-variant"><?= e(ps_text('भुगतान राशि', 'Amount')) ?>: <strong class="text-deep-forest">₹<?= number_format($seminarFee, 0) ?></strong></p>
+                            <p class="mt-1 text-xs text-text-muted"><?= e($seminarUpiId) ?></p>
+                        </div>
+                    <?php endif; ?>
+
+                    <div class="<?= $seminarIsPaid ? 'lg:col-span-8' : 'lg:col-span-12 max-w-4xl mx-auto w-full' ?> rounded-2xl border border-border-warm bg-pure-white p-5 sm:p-7 shadow-sm">
+                        <h3 class="font-headline-sm text-2xl font-bold text-deep-forest mb-1"><?= e(ps_text('संगोष्ठी पंजीकरण', 'Seminar registration')) ?></h3>
+                        <p class="text-sm text-text-muted mb-5"><?= e($seminarIsPaid ? ps_text('भुगतान के बाद UTR नंबर और स्क्रीनशॉट जोड़ें।', 'After payment, add the UTR number and payment screenshot.') : ps_text('अपना विवरण भरें और मीटिंग लिंक प्राप्त करें।', 'Enter your details to receive the meeting link.')) ?></p>
+                        <form method="post" action="<?= e(base_url('/seminar-registration')) ?>" enctype="multipart/form-data" class="space-y-4">
+                            <?= csrf_field() ?>
+                            <?= captcha_field() ?>
+                            <input type="hidden" name="form_type" value="seminar_registration">
+                            <input type="hidden" name="return_to" value="salahkaar">
+                            <input type="hidden" name="seminar_id" value="<?= $seminarId ?>">
+                            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                                <label class="block text-sm font-semibold text-deep-forest"><?= e(ps_text('पूरा नाम *', 'Full Name *')) ?>
+                                    <input type="text" name="full_name" required autocomplete="name" class="mt-1 w-full rounded-xl border border-border-warm bg-surface-container-low px-3 py-2.5 font-normal text-on-surface">
+                                </label>
+                                <label class="block text-sm font-semibold text-deep-forest"><?= e(ps_text('मोबाइल / WhatsApp *', 'Mobile / WhatsApp *')) ?>
+                                    <input type="tel" name="phone" required autocomplete="tel" class="mt-1 w-full rounded-xl border border-border-warm bg-surface-container-low px-3 py-2.5 font-normal text-on-surface">
+                                </label>
+                                <label class="block text-sm font-semibold text-deep-forest"><?= e(ps_text('ईमेल पता *', 'Email Address *')) ?>
+                                    <input type="email" name="email" required autocomplete="email" class="mt-1 w-full rounded-xl border border-border-warm bg-surface-container-low px-3 py-2.5 font-normal text-on-surface">
+                                </label>
+                                <label class="block text-sm font-semibold text-deep-forest"><?= e(ps_text('शहर / ज़िला एवं राज्य', 'City / District & State')) ?>
+                                    <input type="text" name="city_state" class="mt-1 w-full rounded-xl border border-border-warm bg-surface-container-low px-3 py-2.5 font-normal text-on-surface">
+                                </label>
+                            </div>
+                            <label class="block text-sm font-semibold text-deep-forest"><?= e(ps_text('पेशा / संस्था (वैकल्पिक)', 'Profession / Organization (Optional)')) ?>
+                                <input type="text" name="occupation" class="mt-1 w-full rounded-xl border border-border-warm bg-surface-container-low px-3 py-2.5 font-normal text-on-surface">
+                            </label>
+                            <?php if ($seminarIsPaid): ?>
+                                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 rounded-xl bg-soft-meadow p-4">
+                                    <label class="block text-sm font-semibold text-deep-forest"><?= e(ps_text('UPI संदर्भ / UTR नंबर *', 'UPI Reference / UTR Number *')) ?>
+                                        <input type="text" name="transaction_id" required class="mt-1 w-full rounded-xl border border-border-warm bg-pure-white px-3 py-2.5 font-normal text-on-surface">
+                                    </label>
+                                    <label class="block text-sm font-semibold text-deep-forest"><?= e(ps_text('भुगतान स्क्रीनशॉट *', 'Payment Screenshot *')) ?>
+                                        <input type="file" name="payment_screenshot" accept="image/*" required class="mt-1 block w-full text-sm font-normal text-on-surface">
+                                    </label>
+                                </div>
+                            <?php endif; ?>
+                            <label class="block text-sm font-semibold text-deep-forest"><?= e(ps_text('प्रश्न या संदेश (वैकल्पिक)', 'Question or message (Optional)')) ?>
+                                <textarea name="notes" rows="2" class="mt-1 w-full rounded-xl border border-border-warm bg-surface-container-low px-3 py-2.5 font-normal text-on-surface"></textarea>
+                            </label>
+                            <button type="submit" class="inline-flex w-full sm:w-auto items-center justify-center gap-2 rounded-xl bg-primary-container px-6 py-3 font-bold text-on-primary shadow-sm hover:bg-deep-forest transition-colors">
+                                <span class="material-symbols-outlined text-[20px]">how_to_reg</span><?= e(ps_text('पंजीकरण करें', 'Register for the seminar')) ?>
+                            </button>
+                        </form>
+                    </div>
+                </div>
+            <?php endif; ?>
+        </div>
+    </section>
+
     <!-- Core Clarification & Ethical Manifesto -->
     <section class="w-full bg-soft-meadow py-12 md:py-16 border-b border-border-warm/60">
         <div class="max-w-container-editorial mx-auto px-4 sm:px-8">
@@ -203,128 +328,6 @@ $whatsappUrl = "https://api.whatsapp.com/send?phone=" . urlencode($phoneClean) .
                             <span><?= e(ps_text('“सुनना ही आधी समस्या का समाधान है — धैर्य, शुचिता और आत्मीयता से समाधान की ओर।”', '“Listening is half the solution — patience and compassion lead the way.”')) ?></span>
                         </div>
                     </div>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- 8 Comprehensive Pillars of Guidance -->
-    <section class="w-full bg-cream-canvas py-14 md:py-20 border-b border-border-warm/60">
-        <div class="max-w-container-max mx-auto px-4 sm:px-8">
-            <div class="flex flex-col md:flex-row md:items-end justify-between mb-12">
-                <div class="max-w-2xl">
-                    <div class="inline-flex items-center gap-1.5 text-secondary font-label-md text-xs font-bold uppercase tracking-wider mb-2">
-                        <span class="material-symbols-outlined text-[18px]">tune</span>
-                        <span><?= e(ps_text('सहयोग व मार्गदर्शन के क्षेत्र (Spheres of Guidance)', 'Spheres of Guidance')) ?></span>
-                    </div>
-                    <h2 class="font-headline-lg text-3xl sm:text-4xl text-deep-forest font-bold">
-                        <?= e(ps_text('किन विषयों पर आप श्री सारंग जी से निःसंकोच सलाह ले सकते हैं?', 'What Areas Can You Seek Guidance On?')) ?>
-                    </h2>
-                </div>
-                <p class="font-body-md text-base text-text-muted mt-3 md:mt-0 max-w-md">
-                    <?= e(ps_text(
-                        'व्यक्तिगत, मानसिक, सामाजिक अथवा पारिवारिक जीवन में उठने वाले द्वंद्वों को समझने व सुलझाने के लिए ४० वर्षों का व्यावहारिक अनुभव आपके साथ है।',
-                        '40+ years of social wisdom available to help resolve personal, emotional, family, or community dilemmas.'
-                    )) ?>
-                </p>
-            </div>
-
-            <!-- 8-Card Grid -->
-            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
-                <!-- 1. Mental Clarity -->
-                <div class="flex flex-col bg-pure-white p-6 rounded-2xl shadow-xs hover:shadow-md transition-all border border-border-warm group">
-                    <div class="w-12 h-12 rounded-xl bg-surface-container-high flex items-center justify-center text-primary mb-4 group-hover:bg-primary group-hover:text-on-primary transition-colors">
-                        <span class="material-symbols-outlined text-[28px]">self_improvement</span>
-                    </div>
-                    <span class="font-label-sm text-xs text-secondary uppercase font-bold mb-1"><?= e(ps_text('०१ • मानसिक स्पष्टता', '01 • Mental Clarity')) ?></span>
-                    <h3 class="font-title-md text-xl text-deep-forest font-bold mb-2"><?= e(ps_text('मानसिक व वैचारिक उलझन', 'Mental & Emotional Confusion')) ?></h3>
-                    <p class="font-body-sm text-sm text-on-surface-variant leading-relaxed">
-                        <?= e(ps_text('अनिर्णय की स्थिति, अत्यधिक तनाव, अंतर्द्वंद्व और जीवन के उद्देश्य व सही दिशा को लेकर उपजा भारी असमंजस।', 'Overcoming indecision, severe stress, inner conflicts, and discovering clarity regarding life goals.')) ?>
-                    </p>
-                </div>
-
-                <!-- 2. Family Harmony -->
-                <div class="flex flex-col bg-pure-white p-6 rounded-2xl shadow-xs hover:shadow-md transition-all border border-border-warm group">
-                    <div class="w-12 h-12 rounded-xl bg-surface-container-high flex items-center justify-center text-primary mb-4 group-hover:bg-primary group-hover:text-on-primary transition-colors">
-                        <span class="material-symbols-outlined text-[28px]">diversity_1</span>
-                    </div>
-                    <span class="font-label-sm text-xs text-secondary uppercase font-bold mb-1"><?= e(ps_text('०२ • पारिवारिक सद्भाव', '02 • Family Harmony')) ?></span>
-                    <h3 class="font-title-md text-xl text-deep-forest font-bold mb-2"><?= e(ps_text('पारिवारिक एवं वैवाहिक समन्वय', 'Family & Marital Reconciliation')) ?></h3>
-                    <p class="font-body-sm text-sm text-on-surface-variant leading-relaxed">
-                        <?= e(ps_text('आपसी संवादहीनता, पारिवारिक कलह, पति-पत्नी में मतभेद, पीढ़ियों का अंतर (generation gap) एवं आत्मीय सुलह के सूत्र।', 'Communication breakdown, household disputes, marital differences, generation gap, and peaceful resolution.')) ?>
-                    </p>
-                </div>
-
-                <!-- 3. Social Issues -->
-                <div class="flex flex-col bg-pure-white p-6 rounded-2xl shadow-xs hover:shadow-md transition-all border border-border-warm group">
-                    <div class="w-12 h-12 rounded-xl bg-surface-container-high flex items-center justify-center text-primary mb-4 group-hover:bg-primary group-hover:text-on-primary transition-colors">
-                        <span class="material-symbols-outlined text-[28px]">groups</span>
-                    </div>
-                    <span class="font-label-sm text-xs text-secondary uppercase font-bold mb-1"><?= e(ps_text('०३ • जन-सहभागिता', '03 • Community Harmony')) ?></span>
-                    <h3 class="font-title-md text-xl text-deep-forest font-bold mb-2"><?= e(ps_text('सामाजिक एवं सामुदायिक समस्याएँ', 'Community & Social Disputes')) ?></h3>
-                    <p class="font-body-sm text-sm text-on-surface-variant leading-relaxed">
-                        <?= e(ps_text('गाँव व टोला स्तर के विवाद, सामाजिक न्याय, पंचायती मध्यस्थता तथा सामुदायिक सहयोग द्वारा जटिल विवादों का शांतिपूर्ण निवारण।', 'Village disputes, social justice issues, panchayat mediation, and constructive community consensus building.')) ?>
-                    </p>
-                </div>
-
-                <!-- 4. Youth Mentorship -->
-                <div class="flex flex-col bg-pure-white p-6 rounded-2xl shadow-xs hover:shadow-md transition-all border border-border-warm group">
-                    <div class="w-12 h-12 rounded-xl bg-surface-container-high flex items-center justify-center text-primary mb-4 group-hover:bg-primary group-hover:text-on-primary transition-colors">
-                        <span class="material-symbols-outlined text-[28px]">school</span>
-                    </div>
-                    <span class="font-label-sm text-xs text-secondary uppercase font-bold mb-1"><?= e(ps_text('०४ • युवा मार्गदर्शन', '04 • Youth Mentorship')) ?></span>
-                    <h3 class="font-title-md text-xl text-deep-forest font-bold mb-2"><?= e(ps_text('युवा प्रेरणा व आत्मबल संवर्धन', 'Youth Inspiration & Self-Reliance')) ?></h3>
-                    <p class="font-body-sm text-sm text-on-surface-variant leading-relaxed">
-                        <?= e(ps_text('ग्रामीण व कस्बाई युवाओं में हीनभावना दूर कर आत्मविश्वास जगाना, लक्ष्य निर्धारण, समाज सेवा, कृषि-उद्यमिता व स्वावलंबन हेतु प्रेरक मार्गदर्शन।', 'Building confidence and self-worth among rural youth, fostering leadership, social service, self-reliance, and sustainable agricultural initiatives.')) ?>
-                    </p>
-                </div>
-
-                <!-- 5. Emotional Solitude -->
-                <div class="flex flex-col bg-pure-white p-6 rounded-2xl shadow-xs hover:shadow-md transition-all border border-border-warm group">
-                    <div class="w-12 h-12 rounded-xl bg-surface-container-high flex items-center justify-center text-primary mb-4 group-hover:bg-primary group-hover:text-on-primary transition-colors">
-                        <span class="material-symbols-outlined text-[28px]">healing</span>
-                    </div>
-                    <span class="font-label-sm text-xs text-secondary uppercase font-bold mb-1"><?= e(ps_text('०५ • भावनात्मक सहारा', '05 • Emotional Healing')) ?></span>
-                    <h3 class="font-title-md text-xl text-deep-forest font-bold mb-2"><?= e(ps_text('भावनात्मक आघात व अकेलापन', 'Emotional Trauma & Solitude')) ?></h3>
-                    <p class="font-body-sm text-sm text-on-surface-variant leading-relaxed">
-                        <?= e(ps_text('जीवन में असफलता, निराशा, अवसाद, विक्षोभ अथवा किसी आत्मीय जन को खो देने के उपरांत उपजे गहरे खालीपन से उबरना।', 'Coping with grief, loneliness, trauma, loss of loved ones, or recovery from personal failures.')) ?>
-                    </p>
-                </div>
-
-                <!-- 6. Work Integrity & Moral Values -->
-                <div class="flex flex-col bg-pure-white p-6 rounded-2xl shadow-xs hover:shadow-md transition-all border border-border-warm group">
-                    <div class="w-12 h-12 rounded-xl bg-surface-container-high flex items-center justify-center text-primary mb-4 group-hover:bg-primary group-hover:text-on-primary transition-colors">
-                        <span class="material-symbols-outlined text-[28px]">balance</span>
-                    </div>
-                    <span class="font-label-sm text-xs text-secondary uppercase font-bold mb-1"><?= e(ps_text('०६ • कार्य-सदाचार व जीवन-मूल्य', '06 • Work Integrity & Values')) ?></span>
-                    <h3 class="font-title-md text-xl text-deep-forest font-bold mb-2"><?= e(ps_text('आजीविका में ईमानदारी व नीति-संतुलन', 'Ethical Work & Living')) ?></h3>
-                    <p class="font-body-sm text-sm text-on-surface-variant leading-relaxed">
-                        <?= e(ps_text('आजीविका कमाते समय सत्य, ईमानदारी और नैतिक मूल्यों की रक्षा, कार्यक्षेत्र में मानसिक शांति एवं कठिन परिस्थितियों में नीतिगत संतुलन।', 'Upholding truth, ethics, and moral dignity in daily work, maintaining inner peace, and managing difficult life dilemmas with wisdom.')) ?>
-                    </p>
-                </div>
-
-                <!-- 7. Wholesome Living / Ayurveda -->
-                <div class="flex flex-col bg-pure-white p-6 rounded-2xl shadow-xs hover:shadow-md transition-all border border-border-warm group">
-                    <div class="w-12 h-12 rounded-xl bg-surface-container-high flex items-center justify-center text-primary mb-4 group-hover:bg-primary group-hover:text-on-primary transition-colors">
-                        <span class="material-symbols-outlined text-[28px]">spa</span>
-                    </div>
-                    <span class="font-label-sm text-xs text-secondary uppercase font-bold mb-1"><?= e(ps_text('०७ • प्राकृतिक दिनचर्या', '07 • Holistic Wellness')) ?></span>
-                    <h3 class="font-title-md text-xl text-deep-forest font-bold mb-2"><?= e(ps_text('शारीरिक व प्राकृतिक स्वास्थ्य', 'Natural Lifestyle & Ayurveda')) ?></h3>
-                    <p class="font-body-sm text-sm text-on-surface-variant leading-relaxed">
-                        <?= e(ps_text('आयुर्वेद रत्न (1997) ज्ञान परंपरा पर आधारित सात्विक आहार-विहार, ऋतुचर्या, रोग-प्रतिरोधक क्षमता व प्राकृतिक संतुलन।', 'Ayurveda Ratna wisdom (1997) for holistic health, seasonal regimen, immunity, and natural lifestyle balance.')) ?>
-                    </p>
-                </div>
-
-                <!-- 8. Spiritual / Kabirian Philosophy -->
-                <div class="flex flex-col bg-pure-white p-6 rounded-2xl shadow-xs hover:shadow-md transition-all border border-border-warm group">
-                    <div class="w-12 h-12 rounded-xl bg-surface-container-high flex items-center justify-center text-primary mb-4 group-hover:bg-primary group-hover:text-on-primary transition-colors">
-                        <span class="material-symbols-outlined text-[28px]">menu_book</span>
-                    </div>
-                    <span class="font-label-sm text-xs text-secondary uppercase font-bold mb-1"><?= e(ps_text('०८ • सहज दर्शन', '08 • Practical Living')) ?></span>
-                    <h3 class="font-title-md text-xl text-deep-forest font-bold mb-2"><?= e(ps_text('नैतिक व आध्यात्मिक जिज्ञासा', 'Ethical & Spiritual Queries')) ?></h3>
-                    <p class="font-body-sm text-sm text-on-surface-variant leading-relaxed">
-                        <?= e(ps_text('कबीर, तुलसी और महात्मा गांधी के सिद्धांतों पर आधारित व्यावहारिक जीवन-दर्शन, आंतरिक संतोष और सहज आचरण का पथ।', 'Living by the timeless wisdom of Kabir, Tulsi, and Gandhi for peace of mind, integrity, and spiritual contentment.')) ?>
-                    </p>
                 </div>
             </div>
         </div>
@@ -555,95 +558,6 @@ $whatsappUrl = "https://api.whatsapp.com/send?phone=" . urlencode($phoneClean) .
                                 <span class="material-symbols-outlined text-[16px]">chat</span>
                                 <span><?= e(ps_text('व्हाट्सएप पर सूचित करें', 'Notify via WhatsApp')) ?></span>
                             </a>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- Frequently Asked Questions (FAQ Accordion) -->
-    <section class="w-full bg-soft-meadow py-14 md:py-20 border-b border-border-warm/60">
-        <div class="max-w-container-editorial mx-auto px-4 sm:px-8">
-            <div class="text-center mb-12">
-                <span class="font-label-md text-xs text-secondary uppercase font-bold tracking-wider"><?= e(ps_text('जिज्ञासा व समाधान', 'Common Queries & Answers')) ?></span>
-                <h2 class="font-headline-lg text-3xl sm:text-4xl text-deep-forest mt-1 font-bold">
-                    <?= e(ps_text('मार्गदर्शन से संबंधित अक्सर पूछे जाने वाले प्रश्न', 'Frequently Asked Questions')) ?>
-                </h2>
-                <p class="font-body-md text-base text-text-muted mt-2">
-                    <?= e(ps_text('परामर्श सत्र में भाग लेने से पूर्व आपके मन में उठने वाले स्वाभाविक प्रश्नों के स्पष्ट उत्तर', 'Clear answers to questions you may have before reaching out for guidance.')) ?>
-                </p>
-            </div>
-
-            <div class="flex flex-col gap-4">
-                <!-- FAQ 1 -->
-                <div class="bg-pure-white rounded-2xl p-6 shadow-xs border border-border-warm">
-                    <div class="flex items-start gap-3 sm:gap-4">
-                        <span class="w-8 h-8 rounded-full bg-surface-container flex items-center justify-center text-primary font-bold shrink-0 text-sm">प्र</span>
-                        <div class="flex flex-col">
-                            <h3 class="font-title-md text-lg text-deep-forest font-bold mb-2">
-                                <?= e(ps_text('क्या इस मार्गदर्शन अथवा परामर्श का कोई शुल्क या दक्षिणा है?', 'Is there any fee or donation charged for this guidance?')) ?>
-                            </h3>
-                            <div class="flex items-start gap-2 mt-1 text-on-surface-variant">
-                                <span class="font-bold text-secondary text-sm shrink-0"><?= e(ps_text('उत्तर:', 'Answer:')) ?></span>
-                                <p class="font-body-md text-sm leading-relaxed">
-                                    <strong><?= e(ps_text('कदापि नहीं।', 'Absolutely NOT.')) ?></strong> <?= e(ps_text('यह पूर्णतः नि:स्वार्थ समाजसेवा, मानवीय सरोकार और जनकल्याण का संकल्प है। डॉ. प्रदीप सारंग जी किसी भी प्रकार का परामर्श शुल्क, दक्षिणा अथवा अप्रत्यक्ष भेंट स्वीकार नहीं करते हैं।', 'This is purely a non-commercial public service initiative. Pradeep Sarang accepts no consultation fees, donations, or hidden charges.')) ?>
-                                </p>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-
-                <!-- FAQ 2 -->
-                <div class="bg-pure-white rounded-2xl p-6 shadow-xs border border-border-warm">
-                    <div class="flex items-start gap-3 sm:gap-4">
-                        <span class="w-8 h-8 rounded-full bg-surface-container flex items-center justify-center text-primary font-bold shrink-0 text-sm">प्र</span>
-                        <div class="flex flex-col">
-                            <h3 class="font-title-md text-lg text-deep-forest font-bold mb-2">
-                                <?= e(ps_text('क्या श्री सारंग जी जन्मपत्री, हस्तरेखा या ज्योतिषीय उपाय बताते हैं?', 'Does Shri Sarang prescribe astrological remedies or horoscopes?')) ?>
-                            </h3>
-                            <div class="flex items-start gap-2 mt-1 text-on-surface-variant">
-                                <span class="font-bold text-secondary text-sm shrink-0"><?= e(ps_text('उत्तर:', 'Answer:')) ?></span>
-                                <p class="font-body-md text-sm leading-relaxed">
-                                    <strong><?= e(ps_text('बिल्कुल नहीं।', 'Not at all.')) ?></strong> <?= e(ps_text('श्री सारंग जी ज्योतिषी या तांत्रिक नहीं हैं। वे किसी चमत्कार अथवा टोटके का दावा नहीं करते। वे तार्किक, व्यावहारिक, सामाजिक और मनोवैज्ञानिक चिंतन के माध्यम से वास्तविक समस्या का मूल कारण पहचान कर समाधान प्रस्तुत करते हैं।', 'Shri Sarang is not an astrologer. He does not offer occult claims. Solutions are derived strictly through logical, practical, ethical, and psychological analysis.')) ?>
-                                </p>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-
-                <!-- FAQ 3 -->
-                <div class="bg-pure-white rounded-2xl p-6 shadow-xs border border-border-warm">
-                    <div class="flex items-start gap-3 sm:gap-4">
-                        <span class="w-8 h-8 rounded-full bg-surface-container flex items-center justify-center text-primary font-bold shrink-0 text-sm">प्र</span>
-                        <div class="flex flex-col">
-                            <h3 class="font-title-md text-lg text-deep-forest font-bold mb-2">
-                                <?= e(ps_text('क्या मेरी व्यक्तिगत बात या पहचान किसी तीसरे व्यक्ति को पता चलेगी?', 'Will my personal details or conversation be shared with anyone?')) ?>
-                            </h3>
-                            <div class="flex items-start gap-2 mt-1 text-on-surface-variant">
-                                <span class="font-bold text-secondary text-sm shrink-0"><?= e(ps_text('उत्तर:', 'Answer:')) ?></span>
-                                <p class="font-body-md text-sm leading-relaxed">
-                                    <strong><?= e(ps_text('कतई नहीं।', 'Never.')) ?></strong> <?= e(ps_text('आपका फोन या व्हाट्सएप संदेश सीधे श्री सारंग जी के निजी फोन पर आता है। कोई सहायक अथवा मध्यस्थ इसे नहीं देखता। आपकी हर बात सौ प्रतिशत गोपनीय और मर्यादित रहती है।', 'Your call or message goes straight to Shri Sarang’s personal phone. No assistants or third parties access it. Complete privacy is guaranteed.')) ?>
-                                </p>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-
-                <!-- FAQ 4 -->
-                <div class="bg-pure-white rounded-2xl p-6 shadow-xs border border-border-warm">
-                    <div class="flex items-start gap-3 sm:gap-4">
-                        <span class="w-8 h-8 rounded-full bg-surface-container flex items-center justify-center text-primary font-bold shrink-0 text-sm">प्र</span>
-                        <div class="flex flex-col">
-                            <h3 class="font-title-md text-lg text-deep-forest font-bold mb-2">
-                                <?= e(ps_text('क्या व्यक्तिगत रूप से मिलकर बातचीत की जा सकती है?', 'Is an in-person meeting possible at Sarang Seva Sadan?')) ?>
-                            </h3>
-                            <div class="flex items-start gap-2 mt-1 text-on-surface-variant">
-                                <span class="font-bold text-secondary text-sm shrink-0"><?= e(ps_text('उत्तर:', 'Answer:')) ?></span>
-                                <p class="font-body-md text-sm leading-relaxed">
-                                    <?= e(ps_text('हाँ, बाराबंकी स्थित \'सारंग सेवा सदन\' में पूर्व अनुमति व समय निर्धारित करके आत्मीय भेंट संभव है। पहले व्हाट्सएप अथवा फोन पर प्राथमिक चर्चा कर समय निश्चित कर लें।', 'Yes, personal meetings can be arranged at Sarang Seva Sadan in Barabanki after prior phone appointment.')) ?>
-                                </p>
-                            </div>
                         </div>
                     </div>
                 </div>

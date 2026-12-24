@@ -425,6 +425,7 @@ $isVinoba = preg_match('/vinoba|bhave|bhoodan|sarvodaya|विनोबा|भ�
     <div class="bg-pure-white rounded-3xl p-6 sm:p-10 shadow-md border border-border-warm">
       <form id="pledgeForm" method="post" action="<?= e(base_url('/contact')) ?>" class="space-y-5">
         <?= csrf_field() ?>
+        <?= captcha_field() ?>
         <input type="hidden" name="form_type" value="contact">
         <input type="hidden" name="subject" value="<?= e($title) ?>">
 

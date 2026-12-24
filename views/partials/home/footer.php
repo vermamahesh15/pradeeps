@@ -29,8 +29,9 @@ $hasLogo = !empty($siteLogo) && (file_exists($rootDir . '/' . ltrim($siteLogo, '
                 </div>
 
                 <div class="lg:col-span-7 flex flex-col">
-                    <form method="post" action="<?= e(base_url('/')) ?>" class="flex flex-col sm:flex-row gap-3">
+                    <form method="post" action="<?= e(base_url('/')) ?>" class="flex flex-col sm:flex-row flex-wrap gap-3">
                         <?= csrf_field() ?>
+                        <?= captcha_field() ?>
                         <input type="hidden" name="form_type" value="newsletter">
                         <label for="footer-newsletter-email" class="sr-only"><?= e(ps_text('ईमेल पता दर्ज करें', 'Enter email address')) ?></label>
                         <div class="relative flex-1">

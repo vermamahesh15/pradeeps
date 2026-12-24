@@ -168,9 +168,11 @@ class PageController
         if ($slug === '/seminar-registration' || $slug === '/online-seminar' || $slug === '/seminar') {
             $seminarSuccess = $_SESSION['_seminar_success_popup'] ?? null;
             unset($_SESSION['_seminar_success_popup']);
+            $seminarId = filter_input(INPUT_GET, 'seminar_id', FILTER_VALIDATE_INT) ?: null;
             $this->render('seminar-registration', [
                 'title' => ps_text('ऑनलाइन संगोष्ठी पंजीकरण', 'Online Seminar Registration'),
-                'seminar' => $this->content->getSeminarSettings(),
+                'seminar' => $this->content->getPublicSeminar($seminarId),
+                'seminars' => $this->content->allSeminars(true),
                 'donation_settings' => $this->content->getDonationSettings(),
                 'seminarSuccess' => $seminarSuccess,
             ]);
@@ -243,8 +245,15 @@ class PageController
         }
 
         if ($slug === '/salahkaar' || $slug === '/counsellor' || $slug === '/counsellor-guidance') {
+            $seminarSuccess = $_SESSION['_seminar_success_popup'] ?? null;
+            unset($_SESSION['_seminar_success_popup']);
+            $seminarId = filter_input(INPUT_GET, 'seminar_id', FILTER_VALIDATE_INT) ?: null;
             $this->render('salahkaar', [
-                'title' => ps_text('सलाहकार', 'Counsellor & Guidance')
+                'title' => ps_text('सलाहकार', 'Counsellor & Guidance'),
+                'seminar' => $this->content->getPublicSeminar($seminarId),
+                'seminars' => $this->content->allSeminars(true),
+                'donation_settings' => $this->content->getDonationSettings(),
+                'seminarSuccess' => $seminarSuccess,
             ]);
             return;
         }
@@ -932,6 +941,14 @@ class PageController
         }
 
         verify_csrf();
+        if (!captcha_verify_post()) {
+            flash('error', ps_text('सुरक्षा जाँच का उत्तर सही नहीं है। कृपया फिर से प्रयास करें।', 'Security check failed. Please try again.'));
+            $returnPath = ($_POST['return_to'] ?? '') === 'salahkaar' ? '/salahkaar' : current_path();
+            if (($_POST['form_type'] ?? '') === 'seminar_registration') {
+                $returnPath .= '?seminar_id=' . max(1, (int)($_POST['seminar_id'] ?? 1)) . '#seminar-registration';
+            }
+            redirect($returnPath !== '' ? $returnPath : '/');
+        }
         $type = $_POST['form_type'] ?? '';
 
         switch ($type) {
@@ -1017,6 +1034,9 @@ class PageController
 
     private function saveSeminarRegistration(): void
     {
+        $returnPath = ($_POST['return_to'] ?? '') === 'salahkaar' ? '/salahkaar' : '/seminar-registration';
+        $seminarId = max(1, (int)($_POST['seminar_id'] ?? 1));
+        $returnUrl = $returnPath . '?seminar_id=' . $seminarId . '#seminar-registration';
         $fullName = trim($_POST['full_name'] ?? '');
         $phone = trim($_POST['phone'] ?? '');
         $email = is_string($_POST['email'] ?? null) ? trim($_POST['email']) : '';
@@ -1027,15 +1047,19 @@ class PageController
 
         if ($fullName === '' || $phone === '') {
             flash('error', ps_text('कृपया अपना नाम और मोबाइल नंबर अवश्य भरें।', 'Please fill in Full Name and Mobile Number.'));
-            redirect('/seminar-registration');
+            redirect($returnUrl);
         }
 
         if (filter_var($email, FILTER_VALIDATE_EMAIL) === false) {
             flash('error', ps_text('कृपया एक मान्य ईमेल पता दर्ज करें।', 'Please enter a valid email address.'));
-            redirect('/seminar-registration');
+            redirect($returnUrl);
         }
 
-        $seminar = $this->content->getSeminarSettings();
+        $seminar = $this->content->getSeminarById($seminarId);
+        if (!$seminar || (int)($seminar['is_active'] ?? 0) !== 1) {
+            flash('error', ps_text('यह संगोष्ठी पंजीकरण के लिए उपलब्ध नहीं है।', 'This seminar is not open for registration.'));
+            redirect($returnUrl);
+        }
         $amount = (float)($seminar['fee_amount'] ?? 0);
         $isPaid = $amount > 0;
 
@@ -1043,7 +1067,7 @@ class PageController
         if ($isPaid) {
             if ($transactionId === '') {
                 flash('error', ps_text('कृपया नाम, मोबाइल नंबर और UTR / ट्रांजेक्शन नंबर अवश्य भरें।', 'Please fill in Full Name, Mobile Number, and UTR / Transaction ID.'));
-                redirect('/seminar-registration');
+                redirect($returnPath . '#seminar-registration');
             }
 
             $uploadError = '';
@@ -1051,11 +1075,11 @@ class PageController
                 $paymentScreenshot = upload_file($_FILES['payment_screenshot'], $uploadError, 'seminars');
                 if ($paymentScreenshot === null && $uploadError !== '') {
                     flash('error', ps_text('स्क्रीनशॉट अपलोड विफल: ', 'Screenshot upload failed: ') . $uploadError);
-                    redirect('/seminar-registration');
+                    redirect($returnUrl);
                 }
             } else {
                 flash('error', ps_text('कृपया भुगतान का स्क्रीनशॉट अपलोड करें।', 'Please upload the payment screenshot.'));
-                redirect('/seminar-registration');
+                redirect($returnUrl);
             }
         } else {
             $transactionId = 'FREE';
@@ -1064,6 +1088,7 @@ class PageController
         $regCode = 'SEM-' . date('Y') . '-' . strtoupper(substr(bin2hex(random_bytes(3)), 0, 5));
 
         $saved = $this->content->saveSeminarRegistration([
+            'seminar_id' => $seminarId,
             'registration_code' => $regCode,
             'full_name' => $fullName,
             'phone' => $phone,
@@ -1079,7 +1104,7 @@ class PageController
 
         if (!$saved) {
             flash('error', ps_text('पंजीकरण सहेजने में त्रुटि हुई। कृपया पुनः प्रयास करें।', 'Could not save registration. Please try again.'));
-            redirect('/seminar-registration');
+            redirect($returnUrl);
         }
 
         $_SESSION['_seminar_success_popup'] = [
@@ -1092,7 +1117,7 @@ class PageController
             'seminar_time' => trim((string)($seminar['seminar_time'] ?? '')),
         ];
 
-        redirect('/seminar-registration');
+        redirect($returnUrl);
     }
 
     private function saveNewsletter(): void

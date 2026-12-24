@@ -176,7 +176,7 @@ $tulsiSlug = $tulsi['slug'] ?? 'tulsi-abhiyan-16-31-2026';
 </section>
 
 <?php
-$homeSeminar = (new ContentModel())->getSeminarSettings();
+$homeSeminar = (new ContentModel())->getPublicSeminar();
 $homeSeminarTitle = trim((string)($homeSeminar['title'] ?? '')) ?: ps_text('ऑनलाइन संगोष्ठी एवं विचार विमर्श (Online Seminar)', 'Online Seminar & Interactive Session');
 $homeSeminarSubtitle = trim((string)($homeSeminar['subtitle'] ?? '')) ?: ps_text('पर्यावरण संरक्षण, ग्रीन गैंग अभियान एवं सामाजिक चेतना पर विशेष संवादात्मक सत्र में जुड़ें।', 'Join our special interactive session on environmental conservation, Green Gang & social awareness.');
 $homeSeminarDate = trim((string)($homeSeminar['seminar_date'] ?? '')) ?: ps_text('आगामी रविवार', 'Upcoming Sunday');
@@ -1443,133 +1443,22 @@ $homeSeminarActive = (int)($homeSeminar['is_active'] ?? 1) === 1;
   </div>
 </section>
 
-<!-- 16. ACCESSIBLE CONTACT & DIALOGUE FORM (संपर्क एवं संवाद) -->
-<section class="w-full px-4 sm:px-8 py-8 lg:py-12 bg-soft-meadow" id="contact">
+<!-- 16. CONTACT PAGE CALL TO ACTION -->
+<section class="w-full px-4 sm:px-8 py-10 lg:py-14 bg-soft-meadow" id="contact">
   <div class="max-w-container-max mx-auto">
-    <div class="grid grid-cols-1 lg:grid-cols-12 gap-12">
-      <!-- Contact Info & Direct Access -->
-      <div class="lg:col-span-5 flex flex-col justify-between space-y-8">
-        <div>
-          <span class="font-label-sm text-label-sm uppercase tracking-widest text-secondary font-bold"><?= e(ps_text('सीधा संवाद', 'Direct Communication')) ?></span>
-          <h2 class="font-headline-lg text-headline-lg text-deep-forest font-bold mt-1">
-            <?= e(ps_text('संपर्क करें', 'Get in Touch')) ?>
-          </h2>
-          <p class="font-body-md text-body-md text-text-muted mt-3 leading-relaxed">
-            <?= e(ps_text('पर्यावरण, अवधी साहित्य या सामाजिक कार्य से जुड़े किसी भी विचार, आमंत्रण अथवा सहयोग हेतु डॉ. प्रदीप सारंग से सीधे संपर्क स्थापित करें।', 'Connect directly for collaborations, environmental campaigns, literary meets or community initiatives.')) ?>
-          </p>
-
-          <!-- Details List -->
-          <div class="mt-8 space-y-5">
-            <div class="flex items-start gap-4">
-              <div class="w-11 h-11 rounded-xl bg-pure-white text-primary flex items-center justify-center shrink-0 shadow-sm border border-border-warm">
-                <span class="material-symbols-outlined text-2xl">location_on</span>
-              </div>
-              <div>
-                <span class="font-label-sm text-label-sm text-text-muted font-bold"><?= e(ps_text('निवास एवं कार्यक्षेत्र', 'Address & Roots')) ?></span>
-                <p class="font-title-md text-title-md font-semibold text-deep-forest"><?= e($address) ?></p>
-              </div>
-            </div>
-
-            <div class="flex items-start gap-4">
-              <div class="w-11 h-11 rounded-xl bg-pure-white text-secondary flex items-center justify-center shrink-0 shadow-sm border border-border-warm">
-                <span class="material-symbols-outlined text-2xl">call</span>
-              </div>
-              <div>
-                <span class="font-label-sm text-label-sm text-text-muted font-bold"><?= e(ps_text('सीधा दूरभाष नंबर', 'Phone Contact')) ?></span>
-                <p class="font-title-md text-title-md font-semibold text-deep-forest">
-                  <a class="hover:text-primary transition-colors" href="tel:<?= e($phoneClean) ?>"><?= e($phone) ?></a>
-                </p>
-              </div>
-            </div>
-
-            <div class="flex items-start gap-4">
-              <div class="w-11 h-11 rounded-xl bg-pure-white text-tertiary flex items-center justify-center shrink-0 shadow-sm border border-border-warm">
-                <span class="material-symbols-outlined text-2xl">mail</span>
-              </div>
-              <div>
-                <span class="font-label-sm text-label-sm text-text-muted font-bold"><?= e(ps_text('ईमेल पत्र-व्यवहार', 'Email Address')) ?></span>
-                <p class="font-title-md text-title-md font-semibold text-deep-forest">
-                  <a class="hover:text-primary transition-colors" href="mailto:<?= e($email) ?>"><?= e($email) ?></a>
-                </p>
-              </div>
-            </div>
-          </div>
-        </div>
-      </div>
-
-      <!-- Interactive Form -->
-      <div class="lg:col-span-7">
-        <div class="bg-pure-white rounded-2xl p-8 lg:p-10 shadow-sm border border-border-warm">
-          <h3 class="font-headline-sm text-headline-sm font-bold text-deep-forest mb-2">
-            <?= e(ps_text('अपना संदेश या विचार साझा करें', 'Share Your Message or Proposal')) ?>
-          </h3>
-          <p class="font-body-sm text-body-sm text-text-muted mb-6">
-            <?= e(ps_text('हम आपके संदेश का 24–48 घंटों में यथोचित उत्तर देने का प्रयास करेंगे।', 'We endeavor to respond to all inquiries within 24 to 48 hours.')) ?>
-          </p>
-
-          <form id="home-contact-form" method="post" action="<?= e(base_url('/')) ?>" class="space-y-4" onsubmit="handleContactSubmit(event, this)">
-            <?= csrf_field() ?>
-            <input type="hidden" name="form_type" value="contact">
-
-            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
-              <div class="flex flex-col space-y-1">
-                <label for="home-contact-name" class="font-label-md text-label-md text-deep-forest font-semibold"><?= e(ps_text('आपका पूरा नाम *', 'Your Full Name *')) ?></label>
-                <input id="home-contact-name" class="w-full bg-soft-meadow border border-border-warm rounded-lg p-3 text-on-surface font-body-md text-body-md focus:outline-none focus:ring-2 focus:ring-primary-container" 
-                       name="name" 
-                       required type="text"/>
-              </div>
-              <div class="flex flex-col space-y-1">
-                <label for="home-contact-phone" class="font-label-md text-label-md text-deep-forest font-semibold"><?= e(ps_text('मोबाइल नंबर *', 'Mobile Number *')) ?></label>
-                <input id="home-contact-phone" class="w-full bg-soft-meadow border border-border-warm rounded-lg p-3 text-on-surface font-body-md text-body-md focus:outline-none focus:ring-2 focus:ring-primary-container" 
-                       name="phone" 
-                       required type="tel"/>
-              </div>
-            </div>
-
-            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
-              <div class="flex flex-col space-y-1">
-                <label for="home-contact-email" class="font-label-md text-label-md text-deep-forest font-semibold"><?= e(ps_text('ईमेल पता', 'Email Address')) ?></label>
-                <input id="home-contact-email" class="w-full bg-soft-meadow border border-border-warm rounded-lg p-3 text-on-surface font-body-md text-body-md focus:outline-none focus:ring-2 focus:ring-primary-container" 
-                       name="email" 
-                       type="email"/>
-              </div>
-              <div class="flex flex-col space-y-1">
-                <label for="home-contact-subject" class="font-label-md text-label-md text-deep-forest font-semibold"><?= e(ps_text('संपर्क का उद्देश्य *', 'Purpose of Contact *')) ?></label>
-                <select id="home-contact-subject" class="w-full bg-soft-meadow border border-border-warm rounded-lg p-3 text-on-surface font-body-md text-body-md focus:outline-none focus:ring-2 focus:ring-primary-container" 
-                        name="subject" required>
-                  <option value=""><?= e(ps_text('-- उद्देश्य चुनें --', '-- Select Purpose --')) ?></option>
-                  <option value="greengang"><?= e(ps_text('ग्रीन गैंग / पौधरोपण अभियान से जुड़ना', 'Join Green Gang / Tree Plantation')) ?></option>
-                  <option value="volunteer"><?= e(ps_text('स्वयंसेवक के रूप में योगदान', 'Volunteer Contribution')) ?></option>
-                  <option value="invite"><?= e(ps_text('कार्यक्रम / चौपाल में आमंत्रित करना', 'Invite for Event / Chaupal')) ?></option>
-                  <option value="literature"><?= e(ps_text('साहित्यिक कृति / कुंडलियाँ प्रति हेतु', 'Literary Work / Book Copy')) ?></option>
-                  <option value="bird_conservation"><?= e(ps_text('परिंदा संरक्षण व जल-सकोरा अभियान', 'Bird Conservation & Water Bowl Campaign')) ?></option>
-                  <option value="media"><?= e(ps_text('मीडिया व साक्षात्कार संवाद', 'Media & Interview Inquiries')) ?></option>
-                </select>
-              </div>
-            </div>
-
-            <div class="flex flex-col space-y-1">
-              <label for="home-contact-message" class="font-label-md text-label-md text-deep-forest font-semibold"><?= e(ps_text('संदेश अथवा प्रस्ताव विवरण *', 'Message or Proposal Details *')) ?></label>
-              <textarea id="home-contact-message" class="w-full bg-soft-meadow border border-border-warm rounded-lg p-3 text-on-surface font-body-md text-body-md focus:outline-none focus:ring-2 focus:ring-primary-container" 
-                        name="message" 
-                        required rows="4"></textarea>
-            </div>
-
-            <div class="pt-2">
-              <button class="w-full sm:w-auto inline-flex items-center justify-center gap-2 bg-primary-container hover:bg-deep-forest text-on-primary font-label-md text-label-md px-8 py-3.5 rounded-lg shadow-md transition-all font-semibold" type="submit">
-                <span class="material-symbols-outlined text-[18px]">send</span>
-                <span><?= e(ps_text('संदेश प्रेषित करें', 'Send Message')) ?></span>
-              </button>
-            </div>
-
-            <!-- Inline Success Feedback -->
-            <div class="hidden mt-4 p-4 rounded-xl bg-surface-container-low text-deep-forest font-body-sm text-body-sm flex items-center gap-2.5 border border-primary/20" id="form-feedback">
-              <span class="material-symbols-outlined text-primary text-xl">check_circle</span>
-              <span><?= e(ps_text('धन्यवाद! आपका संदेश सफलतापूर्वक प्राप्त हुआ। हम शीघ्र ही आपसे संवाद करेंगे।', 'Thank you! Your message has been received successfully. We will reach out to you shortly.')) ?></span>
-            </div>
-          </form>
-        </div>
-      </div>
+    <div class="rounded-3xl border border-border-warm bg-pure-white px-6 py-10 sm:px-10 lg:px-14 text-center shadow-sm">
+      <span class="font-label-sm text-label-sm uppercase tracking-widest text-secondary font-bold"><?= e(ps_text('सीधा संवाद', 'Direct Communication')) ?></span>
+      <h2 class="font-headline-lg text-headline-lg text-deep-forest font-bold mt-2">
+        <?= e(ps_text('अपना संदेश साझा करें', 'Share a message or idea')) ?>
+      </h2>
+      <p class="font-body-md text-body-md text-text-muted mt-3 mb-7 max-w-2xl mx-auto leading-relaxed">
+        <?= e(ps_text('पर्यावरण, अवधी साहित्य या सामाजिक कार्य से जुड़े विचार, आमंत्रण और सहयोग के लिए संपर्क पृष्ठ पर संदेश भेजें।', 'For ideas, invitations, and collaboration around the environment, Awadhi literature, or community work, send a message through the contact page.')) ?>
+      </p>
+      <a class="inline-flex items-center justify-center gap-2 bg-primary-container hover:bg-deep-forest text-on-primary font-label-md text-label-md px-7 py-3.5 rounded-xl shadow-md transition-all font-semibold" href="<?= e(base_url('/contact')) ?>#dialogue-form">
+        <span class="material-symbols-outlined text-[20px]">mail</span>
+        <span><?= e(ps_text('संपर्क फ़ॉर्म खोलें', 'Go to the contact form')) ?></span>
+        <span class="material-symbols-outlined text-[18px]">arrow_forward</span>
+      </a>
     </div>
   </div>
 </section>
@@ -1627,12 +1516,4 @@ document.addEventListener('DOMContentLoaded', function() {
     });
 });
 
-// Contact form submission handling
-function handleContactSubmit(event, form) {
-    // Normal browser POST or AJAX submission
-    const feedback = document.getElementById('form-feedback');
-    if (feedback) {
-        feedback.classList.remove('hidden');
-    }
-}
 </script>

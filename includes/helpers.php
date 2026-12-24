@@ -177,6 +177,63 @@ function verify_csrf(): void
     }
 }
 
+function captcha_field(): string
+{
+    if (session_status() !== PHP_SESSION_ACTIVE) {
+        return '';
+    }
+
+    $first = random_int(2, 9);
+    $second = random_int(1, 9);
+    $token = bin2hex(random_bytes(16));
+    $_SESSION['_captcha_challenges'] ??= [];
+    foreach ($_SESSION['_captcha_challenges'] as $key => $challenge) {
+        if ((int)($challenge['expires'] ?? 0) < time()) {
+            unset($_SESSION['_captcha_challenges'][$key]);
+        }
+    }
+    $_SESSION['_captcha_challenges'][$token] = [
+        'answer' => (string)($first + $second),
+        'expires' => time() + 1800,
+    ];
+
+    return '<fieldset class="mt-4 w-full rounded-xl border border-border-warm bg-surface-container-low p-3">'
+        . '<legend class="px-1 text-sm font-semibold text-deep-forest">' . e(ps_text('सुरक्षा जाँच', 'Security check')) . '</legend>'
+        . '<label class="block text-sm text-on-surface" for="captcha-' . e($token) . '">'
+        . e(ps_text('कृपया जोड़ें: ', 'Please add: ')) . '<strong>' . $first . ' + ' . $second . ' = ?</strong></label>'
+        . '<input id="captcha-' . e($token) . '" name="captcha_answer" type="number" inputmode="numeric" min="3" max="18" required autocomplete="off" '
+        . 'class="mt-2 w-full max-w-40 rounded-lg border border-border-warm bg-pure-white px-3 py-2 text-on-surface" '
+        . 'aria-label="' . e(ps_text('सुरक्षा जाँच का उत्तर', 'Security check answer')) . '">'
+        . '<input type="hidden" name="captcha_token" value="' . e($token) . '">'
+        . '</fieldset>';
+}
+
+function captcha_verify_post(): bool
+{
+    $token = is_string($_POST['captcha_token'] ?? null) ? $_POST['captcha_token'] : '';
+    $answer = is_string($_POST['captcha_answer'] ?? null) ? trim($_POST['captcha_answer']) : '';
+    $challenge = $_SESSION['_captcha_challenges'][$token] ?? null;
+    if (!is_array($challenge) || (int)($challenge['expires'] ?? 0) < time()) {
+        if ($token !== '') {
+            unset($_SESSION['_captcha_challenges'][$token]);
+        }
+        return false;
+    }
+
+    if (preg_match('/^\d{1,2}$/', $answer) !== 1 || !hash_equals((string)$challenge['answer'], $answer)) {
+        $challenge['attempts'] = (int)($challenge['attempts'] ?? 0) + 1;
+        if ($challenge['attempts'] >= 5) {
+            unset($_SESSION['_captcha_challenges'][$token]);
+        } else {
+            $_SESSION['_captcha_challenges'][$token] = $challenge;
+        }
+        return false;
+    }
+
+    unset($_SESSION['_captcha_challenges'][$token]);
+    return true;
+}
+
 function is_post(): bool
 {
     return ($_SERVER['REQUEST_METHOD'] ?? 'GET') === 'POST';

@@ -4,6 +4,8 @@ declare(strict_types=1);
 $seminar = $seminar ?? [];
 $donation_settings = $donation_settings ?? [];
 $seminarSuccess = $seminarSuccess ?? null;
+$seminars = $seminars ?? [];
+$seminarId = (int)($seminar['id'] ?? 1);
 
 $seminarTitle = trim((string)($seminar['title'] ?? '')) ?: ps_text('ऑनलाइन संगोष्ठी एवं विचार विमर्श (Online Seminar)', 'Online Seminar & Interactive Session');
 $seminarSubtitle = trim((string)($seminar['subtitle'] ?? '')) ?: ps_text('पर्यावरण संरक्षण, ग्रीन गैंग अभियान एवं सामाजिक चेतना पर विशेष संवादात्मक सत्र', 'Special interactive session on environmental conservation, Green Gang & social awareness');
@@ -24,7 +26,7 @@ $flashSuccess = flash('success');
 
 <div class="flex flex-col w-full min-h-screen bg-cream-canvas">
   <!-- HEADER BANNER -->
-  <section class="relative w-full bg-soft-meadow py-8 sm:py-10 border-b border-border-warm">
+  <section class="relative w-full bg-soft-meadow py-5 sm:py-6 border-b border-border-warm">
     <div class="max-w-container-max mx-auto px-4 sm:px-8">
       <nav class="flex items-center gap-2 font-label-md text-label-md text-text-muted mb-3" aria-label="Breadcrumb">
         <a href="<?= e(base_url('/')) ?>" class="hover:text-primary transition-colors flex items-center gap-1">
@@ -41,7 +43,7 @@ $flashSuccess = flash('success');
             <span class="material-symbols-outlined text-[16px] text-primary">videocam</span>
             <span><?= e($meetingPlatform) ?> • <?= e(ps_text('लाइव ऑनलाइन सत्र', 'Live Online Session')) ?></span>
           </div>
-          <h1 class="font-display-hero text-headline-lg md:text-display-hero text-deep-forest leading-tight font-bold">
+          <h1 class="font-display-hero text-headline-lg md:text-headline-lg text-deep-forest leading-tight font-bold">
             <?= e($seminarTitle) ?>
           </h1>
           <p class="font-body-md text-body-md text-text-muted mt-2">
@@ -60,7 +62,7 @@ $flashSuccess = flash('success');
       </div>
 
       <!-- Seminar Schedule Pills -->
-      <div class="flex flex-wrap gap-3 mt-5">
+      <div class="flex flex-wrap gap-2 mt-3">
         <div class="inline-flex items-center gap-2 bg-pure-white px-4 py-2 rounded-xl border border-border-warm text-sm text-deep-forest font-semibold shadow-xs">
           <span class="material-symbols-outlined text-[18px] text-primary">calendar_month</span>
           <span><?= e($seminarDate) ?></span>
@@ -74,11 +76,21 @@ $flashSuccess = flash('success');
           <span><?= e(ps_text('डॉ. प्रदीप सारंग के साथ सीधा संवाद', 'Live Interaction with Dr. Pradeep Sarang')) ?></span>
         </div>
       </div>
+      <?php if (count($seminars) > 1): ?>
+        <form method="get" action="<?= e(base_url('/seminar-registration')) ?>" class="mt-3 max-w-md">
+          <label for="seminar-choice" class="sr-only"><?= e(ps_text('संगोष्ठी चुनें', 'Choose a seminar')) ?></label>
+          <select id="seminar-choice" name="seminar_id" onchange="this.form.submit()" class="w-full rounded-xl border border-border-warm bg-pure-white px-4 py-2.5 text-deep-forest">
+            <?php foreach ($seminars as $availableSeminar): ?>
+              <option value="<?= (int)$availableSeminar['id'] ?>" <?= (int)$availableSeminar['id'] === $seminarId ? 'selected' : '' ?>><?= e($availableSeminar['title']) ?> — <?= e($availableSeminar['seminar_date'] ?? '') ?></option>
+            <?php endforeach; ?>
+          </select>
+        </form>
+      <?php endif; ?>
     </div>
   </section>
 
   <!-- MAIN CONTENT -->
-  <section class="w-full py-10 md:py-14">
+  <section class="w-full py-5 md:py-8">
     <div class="max-w-container-max mx-auto px-4 sm:px-8">
 
       <?php if ($flashError): ?>
@@ -104,20 +116,20 @@ $flashSuccess = flash('success');
         </div>
       <?php else: ?>
 
-      <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-start">
 
         <!-- LEFT COLUMN: UPI QR PAYMENT BOX & INSTRUCTIONS (5 COLS) -->
-        <div class="lg:col-span-5 flex flex-col space-y-6">
+        <div class="lg:col-span-5 flex flex-col space-y-4">
           <?php if ($isPaid): ?>
-          <div class="bg-surface-container-lowest rounded-2xl p-6 sm:p-8 shadow-sm border border-border-warm text-center relative overflow-hidden">
+          <div class="bg-surface-container-lowest rounded-2xl p-4 sm:p-5 shadow-sm border border-border-warm text-center relative overflow-hidden">
             <div class="inline-flex items-center gap-1.5 bg-primary-fixed/40 text-deep-forest px-3 py-1 rounded-full font-label-sm text-label-sm font-bold mb-4 border border-border-warm">
               <span class="material-symbols-outlined text-[16px]">qr_code_scanner</span>
               <span><?= e(ps_text('चरण 1: UPI QR से भुगतान करें', 'Step 1: Pay via UPI QR')) ?></span>
             </div>
 
-            <div class="bg-soft-meadow p-4 sm:p-6 rounded-2xl border border-border-warm inline-flex items-center justify-center mb-4 shadow-inner max-w-full">
+            <div class="bg-soft-meadow p-3 sm:p-4 rounded-2xl border border-border-warm inline-flex items-center justify-center mb-3 shadow-inner max-w-full">
               <?php if (!empty($qrCode)): ?>
-                <img src="<?= e(base_url($qrCode)) ?>" alt="<?= e(ps_text('आधिकारिक UPI QR कोड', 'Official UPI QR Code')) ?>" class="w-52 h-52 sm:w-60 sm:h-60 object-contain mx-auto rounded-xl shadow-xs bg-white p-2">
+                <img src="<?= e(base_url($qrCode)) ?>" alt="<?= e(ps_text('आधिकारिक UPI QR कोड', 'Official UPI QR Code')) ?>" class="w-44 h-44 sm:w-48 sm:h-48 object-contain mx-auto rounded-xl shadow-xs bg-white p-2">
               <?php else:
                 $upiParams = [
                     'pa' => $upiId,
@@ -128,7 +140,7 @@ $flashSuccess = flash('success');
                 ];
                 $dynamicQr = 'https://api.qrserver.com/v1/create-qr-code/?size=260x260&data=' . urlencode('upi://pay?' . http_build_query($upiParams));
               ?>
-                <img src="<?= e($dynamicQr) ?>" alt="<?= e(ps_text('आधिकारिक UPI QR कोड', 'Official UPI QR Code')) ?>" class="w-52 h-52 sm:w-60 sm:h-60 object-contain mx-auto rounded-xl shadow-xs bg-white p-2">
+                <img src="<?= e($dynamicQr) ?>" alt="<?= e(ps_text('आधिकारिक UPI QR कोड', 'Official UPI QR Code')) ?>" class="w-44 h-44 sm:w-48 sm:h-48 object-contain mx-auto rounded-xl shadow-xs bg-white p-2">
               <?php endif; ?>
             </div>
 
@@ -136,7 +148,7 @@ $flashSuccess = flash('success');
               <?= e(ps_text('शुल्क राशि:', 'Fee Amount:')) ?>
               <span class="text-primary">₹<?= number_format($feeAmount, 0) ?></span>
             </h3>
-            <p class="font-body-sm text-body-sm text-text-muted mb-4">
+            <p class="font-body-sm text-body-sm text-text-muted mb-3">
               <?= e(ps_text('GPay, PhonePe, Paytm, BHIM या किसी भी UPI ऐप से स्कैन कर भुगतान करें।', 'Scan & pay using GPay, PhonePe, Paytm, BHIM or any UPI app.')) ?>
             </p>
 
@@ -155,12 +167,12 @@ $flashSuccess = flash('success');
           <?php endif; ?>
 
           <!-- Instructions Card -->
-          <div class="bg-surface-container-lowest rounded-2xl p-6 shadow-sm border border-border-warm space-y-3">
-            <h3 class="font-title-md text-title-md text-deep-forest font-bold flex items-center gap-2 border-b border-border-warm pb-2.5">
+          <div class="bg-surface-container-lowest rounded-2xl p-4 shadow-sm border border-border-warm space-y-2">
+            <h3 class="font-title-md text-title-md text-deep-forest font-bold flex items-center gap-2 border-b border-border-warm pb-2">
               <span class="material-symbols-outlined text-primary">info</span>
               <span><?= e(ps_text('पंजीकरण प्रक्रिया', 'Registration Steps')) ?></span>
             </h3>
-            <ul class="space-y-2.5 text-sm text-on-surface-variant">
+            <ul class="space-y-2 text-sm text-on-surface-variant">
               <?php if ($isPaid): ?>
               <li class="flex items-start gap-2.5">
                 <span class="w-5 h-5 rounded-full bg-primary/15 text-primary font-bold text-xs flex items-center justify-center shrink-0 mt-0.5">1</span>
@@ -194,8 +206,8 @@ $flashSuccess = flash('success');
 
         <!-- RIGHT COLUMN: REGISTRATION FORM (7 COLS) -->
         <div class="lg:col-span-7">
-          <div class="bg-surface-container-lowest rounded-2xl p-6 sm:p-8 shadow-sm border border-border-warm">
-            <div class="flex items-center justify-between gap-3 border-b border-border-warm pb-4 mb-6">
+          <div class="bg-surface-container-lowest rounded-2xl p-4 sm:p-6 shadow-sm border border-border-warm">
+            <div class="flex items-center justify-between gap-3 border-b border-border-warm pb-3 mb-4">
               <div>
                 <span class="inline-block text-xs font-bold uppercase tracking-wider text-primary mb-1">
                   <?= e($isPaid ? ps_text('चरण 2: विवरण एवं भुगतान प्रमाण', 'Step 2: Details & Payment Proof') : ps_text('निःशुल्क पंजीकरण विवरण', 'Free Registration Details')) ?>
@@ -207,9 +219,11 @@ $flashSuccess = flash('success');
               <span class="material-symbols-outlined text-3xl text-primary/70">how_to_reg</span>
             </div>
 
-            <form method="post" action="<?= e(base_url('/seminar-registration')) ?>" enctype="multipart/form-data" class="space-y-5">
+            <form method="post" action="<?= e(base_url('/seminar-registration')) ?>" enctype="multipart/form-data" class="space-y-4">
               <?= csrf_field() ?>
+              <?= captcha_field() ?>
               <input type="hidden" name="form_type" value="seminar_registration">
+              <input type="hidden" name="seminar_id" value="<?= $seminarId ?>">
 
               <!-- Name & Phone -->
               <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">

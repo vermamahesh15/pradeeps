@@ -1487,6 +1487,22 @@ class ContentModel extends BaseModel
         $checked = true;
 
         try {
+            $this->db->exec("CREATE TABLE IF NOT EXISTS seminars (
+                id INT AUTO_INCREMENT PRIMARY KEY,
+                title VARCHAR(255) NOT NULL,
+                subtitle VARCHAR(500) NULL,
+                seminar_date VARCHAR(120) NULL,
+                seminar_time VARCHAR(120) NULL,
+                fee_amount DECIMAL(10,2) NOT NULL DEFAULT 100.00,
+                meeting_link VARCHAR(500) NULL,
+                meeting_platform VARCHAR(100) DEFAULT 'Google Meet / Zoom',
+                upi_id VARCHAR(150) NULL,
+                qr_code VARCHAR(255) NULL,
+                is_active TINYINT(1) NOT NULL DEFAULT 1,
+                created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+                updated_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP
+            ) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci");
+
             $this->db->exec("CREATE TABLE IF NOT EXISTS seminar_settings (
                 id INT PRIMARY KEY,
                 title VARCHAR(255) NOT NULL,
@@ -1504,6 +1520,7 @@ class ContentModel extends BaseModel
 
             $this->db->exec("CREATE TABLE IF NOT EXISTS seminar_registrations (
                 id INT AUTO_INCREMENT PRIMARY KEY,
+                seminar_id INT NOT NULL DEFAULT 1,
                 registration_code VARCHAR(40) NOT NULL,
                 full_name VARCHAR(180) NOT NULL,
                 phone VARCHAR(40) NOT NULL,
@@ -1517,6 +1534,11 @@ class ContentModel extends BaseModel
                 notes TEXT NULL,
                 created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
             ) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci");
+
+            $registrationColumns = $this->db->query('SHOW COLUMNS FROM seminar_registrations')->fetchAll(PDO::FETCH_COLUMN);
+            if (!in_array('seminar_id', $registrationColumns, true)) {
+                $this->db->exec('ALTER TABLE seminar_registrations ADD COLUMN seminar_id INT NOT NULL DEFAULT 1 AFTER id');
+            }
 
             $count = (int)$this->db->query("SELECT COUNT(*) FROM seminar_settings WHERE id = 1")->fetchColumn();
             if ($count === 0) {
@@ -1532,7 +1554,99 @@ class ContentModel extends BaseModel
                     ':upi_id' => 'pradeepsarang@upi',
                 ]);
             }
+
+            $seminarCount = (int)$this->db->query('SELECT COUNT(*) FROM seminars')->fetchColumn();
+            if ($seminarCount === 0) {
+                $this->db->exec("INSERT INTO seminars (id, title, subtitle, seminar_date, seminar_time, fee_amount, meeting_link, meeting_platform, upi_id, qr_code, is_active)
+                    SELECT id, title, subtitle, seminar_date, seminar_time, fee_amount, meeting_link, meeting_platform, upi_id, qr_code, is_active FROM seminar_settings WHERE id = 1");
+            }
         } catch (Throwable $e) {}
+    }
+
+    public function allSeminars(bool $activeOnly = false): array
+    {
+        $this->ensureSeminarTables();
+        if (!$this->db) {
+            $rows = $_SESSION['_demo_seminars'] ?? [array_merge($this->getSeminarSettings(), ['id' => 1])];
+            return $activeOnly ? array_values(array_filter($rows, fn($row) => (int)($row['is_active'] ?? 0) === 1)) : $rows;
+        }
+
+        try {
+            $sql = 'SELECT * FROM seminars' . ($activeOnly ? ' WHERE is_active = 1' : '') . ' ORDER BY id DESC';
+            return $this->db->query($sql)->fetchAll() ?: [];
+        } catch (Throwable $e) {
+            return [];
+        }
+    }
+
+    public function getSeminarById(int $id): array
+    {
+        $this->ensureSeminarTables();
+        if (!$this->db) {
+            foreach ($this->allSeminars() as $row) {
+                if ((int)($row['id'] ?? 0) === $id) return $row;
+            }
+            return [];
+        }
+
+        try {
+            $stmt = $this->db->prepare('SELECT * FROM seminars WHERE id = :id LIMIT 1');
+            $stmt->execute([':id' => $id]);
+            return $stmt->fetch() ?: [];
+        } catch (Throwable $e) {
+            return [];
+        }
+    }
+
+    public function getPublicSeminar(?int $id = null): array
+    {
+        if ($id !== null && $id > 0) return $this->getSeminarById($id);
+        $active = $this->allSeminars(true);
+        return $active[0] ?? ($this->allSeminars()[0] ?? $this->getSeminarSettings());
+    }
+
+    public function saveSeminar(array $data, ?int $id = null)
+    {
+        $this->ensureSeminarTables();
+        $values = [
+            ':title' => trim((string)($data['title'] ?? '')),
+            ':subtitle' => trim((string)($data['subtitle'] ?? '')),
+            ':seminar_date' => trim((string)($data['seminar_date'] ?? '')),
+            ':seminar_time' => trim((string)($data['seminar_time'] ?? '')),
+            ':fee_amount' => max(0, (float)($data['fee_amount'] ?? 0)),
+            ':meeting_link' => trim((string)($data['meeting_link'] ?? '')),
+            ':meeting_platform' => trim((string)($data['meeting_platform'] ?? 'Google Meet / Zoom')),
+            ':upi_id' => trim((string)($data['upi_id'] ?? '')),
+            ':qr_code' => trim((string)($data['qr_code'] ?? '')),
+            ':is_active' => (int)($data['is_active'] ?? 0),
+        ];
+
+        if (!$this->db) {
+            $rows = $_SESSION['_demo_seminars'] ?? [array_merge($this->getSeminarSettings(), ['id' => 1])];
+            $targetId = $id ?: (max(array_map(fn($row) => (int)($row['id'] ?? 0), $rows)) + 1);
+            $entry = array_merge(array_combine(['title','subtitle','seminar_date','seminar_time','fee_amount','meeting_link','meeting_platform','upi_id','qr_code','is_active'], array_values($values)), ['id' => $targetId]);
+            $found = false;
+            foreach ($rows as &$row) {
+                if ((int)($row['id'] ?? 0) === $targetId) { $row = array_merge($row, $entry); $found = true; break; }
+            }
+            unset($row);
+            if (!$found) $rows[] = $entry;
+            $_SESSION['_demo_seminars'] = $rows;
+            return $targetId;
+        }
+
+        try {
+            if ($id && $id > 0) {
+                $values[':id'] = $id;
+                $stmt = $this->db->prepare('UPDATE seminars SET title=:title, subtitle=:subtitle, seminar_date=:seminar_date, seminar_time=:seminar_time, fee_amount=:fee_amount, meeting_link=:meeting_link, meeting_platform=:meeting_platform, upi_id=:upi_id, qr_code=:qr_code, is_active=:is_active WHERE id=:id');
+                return $stmt->execute($values) ? $id : false;
+            }
+            $stmt = $this->db->prepare('INSERT INTO seminars (title, subtitle, seminar_date, seminar_time, fee_amount, meeting_link, meeting_platform, upi_id, qr_code, is_active) VALUES (:title,:subtitle,:seminar_date,:seminar_time,:fee_amount,:meeting_link,:meeting_platform,:upi_id,:qr_code,:is_active)');
+            if (!$stmt->execute($values)) return false;
+            return (int)$this->db->lastInsertId();
+        } catch (Throwable $e) {
+            return false;
+        }
     }
 
     public function getSeminarSettings(): array
@@ -1620,10 +1734,11 @@ class ContentModel extends BaseModel
 
         try {
             $stmt = $this->db->prepare("INSERT INTO seminar_registrations
-                (registration_code, full_name, phone, email, city_state, occupation, amount, transaction_id, payment_screenshot, status, notes)
-                VALUES (:registration_code, :full_name, :phone, :email, :city_state, :occupation, :amount, :transaction_id, :payment_screenshot, :status, :notes)");
+                (seminar_id, registration_code, full_name, phone, email, city_state, occupation, amount, transaction_id, payment_screenshot, status, notes)
+                VALUES (:seminar_id, :registration_code, :full_name, :phone, :email, :city_state, :occupation, :amount, :transaction_id, :payment_screenshot, :status, :notes)");
 
             return $stmt->execute([
+                ':seminar_id' => max(1, (int)($data['seminar_id'] ?? 1)),
                 ':registration_code' => (string)($data['registration_code'] ?? ''),
                 ':full_name' => (string)($data['full_name'] ?? ''),
                 ':phone' => (string)($data['phone'] ?? ''),
@@ -1641,15 +1756,21 @@ class ContentModel extends BaseModel
         }
     }
 
-    public function allSeminarRegistrations(): array
+    public function allSeminarRegistrations(?int $seminarId = null): array
     {
         $this->ensureSeminarTables();
         if (!$this->db) {
-            return $_SESSION['_demo_seminar_registrations'] ?? [];
+            $list = $_SESSION['_demo_seminar_registrations'] ?? [];
+            return $seminarId === null ? $list : array_values(array_filter($list, fn($row) => (int)($row['seminar_id'] ?? 1) === $seminarId));
         }
 
         try {
-            $stmt = $this->db->query('SELECT * FROM seminar_registrations ORDER BY id DESC');
+            if ($seminarId !== null && $seminarId > 0) {
+                $stmt = $this->db->prepare('SELECT * FROM seminar_registrations WHERE seminar_id = :seminar_id ORDER BY id DESC');
+                $stmt->execute([':seminar_id' => $seminarId]);
+            } else {
+                $stmt = $this->db->query('SELECT * FROM seminar_registrations ORDER BY id DESC');
+            }
             return $stmt->fetchAll() ?: [];
         } catch (Throwable $e) {
             return [];

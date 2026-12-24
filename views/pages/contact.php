@@ -400,6 +400,7 @@ $contactAddress = $settings['address'] ?? 'ग्राम कमरावां
 
         <form id="contact-inquiry-form" method="post" action="<?= e(base_url('/contact')) ?>" class="space-y-5">
           <?= csrf_field() ?>
+          <?= captcha_field() ?>
           <input type="hidden" name="form_type" value="contact">
 
           <!-- Row 1: Name & Phone -->

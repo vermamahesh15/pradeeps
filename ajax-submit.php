@@ -1,7 +1,19 @@
 <?php
 require_once 'db.php';
+require_once __DIR__ . '/includes/helpers.php';
+
+if (session_status() === PHP_SESSION_NONE) {
+    session_start();
+}
 
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
+    if (!captcha_verify_post()) {
+        header('Content-Type: application/json; charset=utf-8');
+        http_response_code(422);
+        echo json_encode(['status' => 'error', 'message' => 'Security check failed. Please try again.']);
+        exit;
+    }
+
     $full_name = mysqli_real_escape_string($conn, $_POST['full_name']);
     $mobile = mysqli_real_escape_string($conn, $_POST['mobile']);
     $email = mysqli_real_escape_string($conn, $_POST['email']);
