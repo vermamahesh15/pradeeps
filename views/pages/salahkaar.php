@@ -7,7 +7,86 @@ $phoneClean = preg_replace('/[^+0-9]/', '', $phone);
 $whatsappUrl = "https://api.whatsapp.com/send?phone=" . urlencode($phoneClean) . "&text=" . urlencode(ps_text('नमस्ते श्री सारंग जी, मुझे मार्गदर्शन व सलाह की आवश्यकता है।', 'Hello Shri Sarang ji, I need guidance and counselling.'));
 ?>
 
-<div class="flex flex-col w-full">
+<style>
+    .salahkaar-page {
+        --sk-ink: #193c34;
+        --sk-green: #176b50;
+        --sk-orange: #c76b43;
+        --sk-paper: #fbf8f1;
+        color: var(--sk-ink);
+        background: var(--sk-paper);
+    }
+    .salahkaar-page > section { position: relative; }
+    .salahkaar-page > section:first-child {
+        background: radial-gradient(ellipse at 84% 8%, #dcebe0 0, transparent 35%), linear-gradient(135deg, #fbf8f1 0%, #f2f5ed 100%);
+        border-bottom: 0;
+    }
+    .salahkaar-page > section:first-child > div.relative { padding-top: 2rem; padding-bottom: 5rem; }
+    .salahkaar-page nav { margin-bottom: 2.5rem; }
+    .salahkaar-page h1 { font-family: 'Fraunces', 'Noto Serif Devanagari', serif; font-size: clamp(2.1rem, 3.1vw, 3.25rem); line-height: 1.3; letter-spacing: -.02em; max-width: none; }
+    .salahkaar-page h2, .salahkaar-page h3 { font-family: 'Fraunces', 'Noto Serif Devanagari', serif; }
+    .salahkaar-page > section:first-child .grid.grid-cols-1.lg\:grid-cols-12 { gap: clamp(2rem, 5vw, 5rem); }
+    .salahkaar-page > section:first-child p { max-width: none; line-height: 1.8; }
+    .salahkaar-page > section:first-child .grid-cols-2.sm\:grid-cols-4 { max-width: none; }
+    .salahkaar-page > section:first-child .grid-cols-2.sm\:grid-cols-4 > div { background: rgba(255,255,255,.74); border-color: #dce5d9; border-radius: 15px; }
+    .salahkaar-page > section:first-child .lg\:col-span-5 > div {
+        padding: 0; border: 0; border-radius: 28px; background: #fff; box-shadow: 0 28px 70px rgba(30,61,49,.17); transform: rotate(1.2deg);
+    }
+    .salahkaar-page > section:first-child .lg\:col-span-5 > div > div:first-child {
+        height: auto; aspect-ratio: 1.7 / 1; border-radius: 22px 22px 0 0; background: #dce9df; overflow: hidden;
+    }
+    .salahkaar-page > section:first-child .lg\:col-span-5 img { object-fit: cover; object-position: center; }
+    .salahkaar-page > section:first-child .lg\:col-span-5 > div > div:nth-child(2) { padding: 1.35rem 1.5rem 1.2rem; }
+    /* Full-width community image leads the hero; the guidance copy follows below. */
+    .salahkaar-page > section:first-child .grid.grid-cols-1.lg\:grid-cols-12 { display: flex; flex-direction: column; gap: 0; }
+    .salahkaar-page > section:first-child .lg\:col-span-5 { order: -1; width: 100%; }
+    .salahkaar-page > section:first-child .lg\:col-span-5 > div {
+        position: relative; width: 100%; max-width: 100%; margin: 0 auto; padding: 0; border: 0; border-radius: 18px;
+        box-shadow: 0 18px 45px rgba(30,61,49,.12); transform: none; background: transparent; overflow: hidden;
+    }
+    .salahkaar-page > section:first-child .lg\:col-span-5 > div > div:first-child {
+        width: 100%; height: auto !important; aspect-ratio: auto;
+        border-radius: 18px; background: #dce9df;
+    }
+    .salahkaar-page > section:first-child .lg\:col-span-5 > div > div:first-child img {
+        display: block; width: 100%; max-width: 100%; height: auto !important;
+        margin: 0; object-fit: contain !important;
+    }
+    .salahkaar-page > section:first-child .lg\:col-span-5 > div > div:nth-child(2) { display: none; }
+    .salahkaar-page > section:first-child .lg\:col-span-7 { width: 100%; max-width: 100%; margin: 0 auto; padding-block: 3rem 4rem; }
+    .salahkaar-page > section:first-child .lg\:col-span-7 h1 { max-width: none; }
+    .salahkaar-page a[href*="api.whatsapp.com"] { background: var(--sk-green); color: #fff; border-color: var(--sk-green); border-radius: 999px; box-shadow: 0 10px 25px rgba(23,107,80,.2); }
+    .salahkaar-page a[href*="api.whatsapp.com"]:hover { background: #10573f; }
+    .salahkaar-page a[href="#consultation-form"] { border-radius: 999px; padding-inline: 1.5rem; }
+    .salahkaar-page > section:nth-child(2) { background: #eaf0e8; }
+    .salahkaar-page > section:nth-child(2) > div > div { border: 1px solid #d9e3d7; border-radius: 24px; box-shadow: 0 18px 45px rgba(34,55,42,.06); }
+    .salahkaar-page > section:nth-child(2) > div > div > div:first-child { background: linear-gradient(180deg,#d08059,#bd6240); }
+    .salahkaar-page > section:nth-child(3) { background: #fbf8f1; }
+    .salahkaar-page > section:nth-child(3) .grid > div,
+    .salahkaar-page > section:nth-child(4) .grid > div,
+    .salahkaar-page > section:nth-child(5) .grid > div { border-color: #e6e5dc; border-radius: 20px; box-shadow: 0 10px 26px rgba(34,55,42,.045); transition: transform .2s ease, box-shadow .2s ease; }
+    .salahkaar-page > section:nth-child(3) .grid > div:hover,
+    .salahkaar-page > section:nth-child(4) .grid > div:hover { transform: translateY(-4px); box-shadow: 0 17px 34px rgba(34,55,42,.09); }
+    .salahkaar-page > section:nth-child(4) { background: #eaf0e8; }
+    .salahkaar-page > section:nth-child(5) { background: #fbf8f1; }
+    .salahkaar-page input, .salahkaar-page select, .salahkaar-page textarea { border-radius: 12px; }
+    .salahkaar-page #guidanceForm { box-shadow: 0 18px 50px rgba(34,55,42,.08); }
+    .salahkaar-page > section:last-child { background: #193c34; color: #fff; }
+    .salahkaar-page > section:last-child h3, .salahkaar-page > section:last-child p { color: #fff; }
+    .salahkaar-page > section:last-child a:last-child { color: var(--sk-ink); }
+    @media (min-width: 1024px) {
+        .salahkaar-page > section:first-child .lg\:col-span-7 { padding-block: 3.5rem 4.5rem; }
+    }
+    @media (max-width: 767px) {
+        .salahkaar-page > section:first-child > div.relative { padding-bottom: 3rem; }
+        .salahkaar-page h1 { font-size: clamp(2.15rem, 8.5vw, 2.8rem); line-height: 1.28; }
+        .salahkaar-page > section:first-child .grid-cols-2.sm\:grid-cols-4 { gap: .65rem; }
+        .salahkaar-page > section:first-child .lg\:col-span-5 > div { transform: none; }
+        .salahkaar-page > section:first-child .lg\:col-span-7 { padding: 2rem 0 0; }
+    }
+</style>
+
+<div class="salahkaar-page flex flex-col w-full">
     <!-- Top Ambient Scrim & Hero Banner Section -->
     <section class="relative w-full overflow-hidden bg-surface-container-lowest border-b border-border-warm/50">
         <div class="absolute inset-0 bg-gradient-to-b from-surface-container-low/60 via-cream-canvas to-pure-white pointer-events-none"></div>
@@ -83,7 +162,7 @@ $whatsappUrl = "https://api.whatsapp.com/send?phone=" . urlencode($phoneClean) .
                 <div class="lg:col-span-5 relative">
                     <div class="relative rounded-2xl overflow-hidden bg-pure-white shadow-xl border border-border-warm p-3.5">
                         <div class="relative w-full h-[400px] sm:h-[440px] rounded-xl overflow-hidden bg-gradient-to-b from-[#1b8da0]/15 to-[#0e6070]/10 flex items-center justify-center">
-                            <?= ps_responsive_img('uploads/slider_final_1.webp', ps_text('डॉ. प्रदीप सारंग - सामाजिक कार्यकर्ता व साहित्यकार', 'Pradeep Sarang - Social Worker & Scholar'), 'w-full h-full object-contain', '(max-width: 1024px) 100vw, 40vw', 'eager') ?>
+                            <?= ps_responsive_img('assets/images/salahkaar-community-2x.jpg', ps_text('डॉ. प्रदीप सारंग युवाओं और समुदाय को संबोधित करते हुए', 'Pradeep Sarang speaking with a large community gathering'), 'w-full', '100vw', 'eager') ?>
                         </div>
                         <div class="pt-4 pb-1 px-2 flex flex-col items-center text-center">
                             <h2 class="font-headline-sm text-headline-sm font-bold text-deep-forest mb-1"><?= e(ps_text('डॉ. प्रदीप सारंग', 'Pradeep Sarang')) ?></h2>
