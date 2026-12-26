@@ -340,6 +340,12 @@ $siteVerification = trim((string)(getenv('GOOGLE_SITE_VERIFICATION') ?: app_conf
         header a[class*="bg-[#C05632]"] * {
             color: #ffffff !important;
         }
+        .captcha-panel { box-sizing: border-box; width: 100%; min-width: 0; margin-inline: 0; }
+        .captcha-content { width: 100%; min-width: 0; }
+        .captcha-answer { box-sizing: border-box; width: min(100%, 12rem); min-height: 3rem; }
+        .captcha-image { display: block; width: 220px; max-width: 100%; height: 64px; overflow: hidden; border: 1px solid #d8d5ce; border-radius: 10px; background: #e9e6df; }
+        .captcha-image svg { display: block; width: 100%; height: 100%; }
+        .captcha-widget { max-width: 100%; overflow: hidden; }
     </style>
     <?php if (!$isHomePage): ?>
         <link href="<?= e(asset('css/site/home.css')) ?>" rel="stylesheet">

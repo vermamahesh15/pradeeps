@@ -183,8 +183,25 @@ function captcha_field(): string
         return '';
     }
 
-    $first = random_int(2, 9);
-    $second = random_int(1, 9);
+    $siteKey = trim((string)(getenv('CLOUDFLARE_TURNSTILE_SITE_KEY') ?: app_config('turnstile_site_key', '')));
+    $secret = trim((string)(getenv('CLOUDFLARE_TURNSTILE_SECRET_KEY') ?: ''));
+    if ($siteKey !== '' && $secret !== '') {
+        static $turnstileScriptRendered = false;
+        $script = $turnstileScriptRendered ? '' : '<script src="https://challenges.cloudflare.com/turnstile/v0/api.js" async defer></script>';
+        $turnstileScriptRendered = true;
+
+        return $script
+            . '<fieldset class="captcha-panel mt-4 w-full min-w-0 rounded-xl border border-border-warm bg-surface-container-low p-4">'
+            . '<legend class="px-1 text-sm font-semibold text-deep-forest">' . e(ps_text('सुरक्षा जाँच', 'Security check')) . '</legend>'
+            . '<div class="cf-turnstile captcha-widget w-full max-w-full" data-sitekey="' . e($siteKey) . '" data-theme="light" data-size="normal"></div>'
+            . '</fieldset>';
+    }
+
+    $characters = '23456789ABCDEFGHJKLMNPQRSTUVWXYZ';
+    $answer = '';
+    for ($index = 0; $index < 6; $index++) {
+        $answer .= $characters[random_int(0, strlen($characters) - 1)];
+    }
     $token = bin2hex(random_bytes(16));
     $_SESSION['_captcha_challenges'] ??= [];
     foreach ($_SESSION['_captcha_challenges'] as $key => $challenge) {
@@ -193,25 +210,80 @@ function captcha_field(): string
         }
     }
     $_SESSION['_captcha_challenges'][$token] = [
-        'answer' => (string)($first + $second),
+        'answer' => $answer,
         'expires' => time() + 1800,
     ];
 
-    return '<fieldset class="mt-4 w-full rounded-xl border border-border-warm bg-surface-container-low p-3">'
+    return '<fieldset class="captcha-panel mt-4 w-full min-w-0 rounded-xl border border-border-warm bg-surface-container-low p-4">'
         . '<legend class="px-1 text-sm font-semibold text-deep-forest">' . e(ps_text('सुरक्षा जाँच', 'Security check')) . '</legend>'
+        . '<div class="captcha-content flex w-full min-w-0 flex-col items-start gap-2">'
         . '<label class="block text-sm text-on-surface" for="captcha-' . e($token) . '">'
-        . e(ps_text('कृपया जोड़ें: ', 'Please add: ')) . '<strong>' . $first . ' + ' . $second . ' = ?</strong></label>'
-        . '<input id="captcha-' . e($token) . '" name="captcha_answer" type="number" inputmode="numeric" min="3" max="18" required autocomplete="off" '
-        . 'class="mt-2 w-full max-w-40 rounded-lg border border-border-warm bg-pure-white px-3 py-2 text-on-surface" '
-        . 'aria-label="' . e(ps_text('सुरक्षा जाँच का उत्तर', 'Security check answer')) . '">'
+        . e(ps_text('चित्र में दिख रहे 6 अक्षर दर्ज करें:', 'Enter the 6 characters shown:')) . '</label>'
+        . '<div class="captcha-image" aria-hidden="true">' . captcha_image($answer) . '</div>'
+        . '<input id="captcha-' . e($token) . '" name="captcha_answer" type="text" inputmode="text" minlength="6" maxlength="6" pattern="[A-Za-z0-9]{6}" required autocomplete="off" '
+        . 'class="captcha-answer mt-1 block w-full max-w-48 rounded-lg border border-border-warm bg-pure-white px-3 py-2 text-on-surface" '
+        . 'aria-label="' . e(ps_text('सुरक्षा जाँच के 6 अक्षर', 'Six security check characters')) . '">'
+        . '</div>'
         . '<input type="hidden" name="captcha_token" value="' . e($token) . '">'
         . '</fieldset>';
 }
 
+function captcha_image(string $answer): string
+{
+    $svg = '<svg xmlns="http://www.w3.org/2000/svg" width="220" height="64" viewBox="0 0 220 64">'
+        . '<rect width="220" height="64" rx="10" fill="#e9e6df"/>';
+    for ($i = 0; $i < 7; $i++) {
+        $y1 = random_int(5, 59);
+        $y2 = random_int(5, 59);
+        $color = ['#14532d', '#c05632', '#3f6f9f'][random_int(0, 2)];
+        $svg .= '<path d="M' . random_int(0, 220) . ' ' . $y1 . ' Q' . random_int(0, 220) . ' ' . random_int(0, 64) . ' ' . random_int(0, 220) . ' ' . $y2 . '" fill="none" stroke="' . $color . '" stroke-opacity=".24" stroke-width="' . random_int(1, 3) . '"/>';
+    }
+    foreach (str_split($answer) as $index => $character) {
+        $x = 20 + ($index * 31);
+        $rotation = random_int(-16, 16);
+        $color = ['#14532d', '#c05632', '#18392b'][random_int(0, 2)];
+        $svg .= '<text x="' . $x . '" y="' . random_int(41, 49) . '" transform="rotate(' . $rotation . ' ' . $x . ' 34)" font-family="Arial,sans-serif" font-size="' . random_int(25, 31) . '" font-weight="700" fill="' . $color . '">' . e($character) . '</text>';
+    }
+    return $svg . '</svg>';
+}
+
 function captcha_verify_post(): bool
 {
+    $siteKey = trim((string)(getenv('CLOUDFLARE_TURNSTILE_SITE_KEY') ?: app_config('turnstile_site_key', '')));
+    $secret = trim((string)(getenv('CLOUDFLARE_TURNSTILE_SECRET_KEY') ?: ''));
+    if ($siteKey !== '' && $secret !== '') {
+        $token = is_string($_POST['cf-turnstile-response'] ?? null) ? trim($_POST['cf-turnstile-response']) : '';
+        if ($token === '' || strlen($token) > 2048) {
+            return false;
+        }
+
+        $payload = http_build_query([
+            'secret' => $secret,
+            'response' => $token,
+        ]);
+        $context = stream_context_create([
+            'http' => [
+                'method' => 'POST',
+                'header' => "Content-Type: application/x-www-form-urlencoded\r\n",
+                'content' => $payload,
+                'timeout' => 8,
+                'ignore_errors' => true,
+            ],
+        ]);
+        $response = @file_get_contents('https://challenges.cloudflare.com/turnstile/v0/siteverify', false, $context);
+        if (!is_string($response) || $response === '') {
+            return false;
+        }
+        $result = json_decode($response, true);
+        $expectedHost = strtolower((string)parse_url((string)app_config('base_url', ''), PHP_URL_HOST));
+        $verifiedHost = strtolower((string)($result['hostname'] ?? ''));
+        return is_array($result)
+            && ($result['success'] ?? false) === true
+            && ($expectedHost === '' || hash_equals($expectedHost, $verifiedHost));
+    }
+
     $token = is_string($_POST['captcha_token'] ?? null) ? $_POST['captcha_token'] : '';
-    $answer = is_string($_POST['captcha_answer'] ?? null) ? trim($_POST['captcha_answer']) : '';
+    $answer = is_string($_POST['captcha_answer'] ?? null) ? strtoupper(trim($_POST['captcha_answer'])) : '';
     $challenge = $_SESSION['_captcha_challenges'][$token] ?? null;
     if (!is_array($challenge) || (int)($challenge['expires'] ?? 0) < time()) {
         if ($token !== '') {
