@@ -37,6 +37,15 @@ function mobile_fail(string $message, int $status = 400): never
     mobile_json(['ok' => false, 'message' => $message], $status);
 }
 
+function mobile_delete_upload(?string $relativePath): void
+{
+    $relativePath = trim((string)$relativePath);
+    if ($relativePath === '' || preg_match('#^(?:https?:)?//#i', $relativePath)) return;
+    $root = realpath(__DIR__ . '/../uploads');
+    $file = realpath(__DIR__ . '/../' . ltrim($relativePath, '/'));
+    if ($root && $file && str_starts_with($file, $root . DIRECTORY_SEPARATOR) && is_file($file)) @unlink($file);
+}
+
 try {
     if (session_status() === PHP_SESSION_NONE) session_start();
     $content = new ContentModel();
@@ -58,7 +67,7 @@ try {
 
     $method = strtoupper($_SERVER['REQUEST_METHOD'] ?? 'GET');
     $body = $method === 'POST' ? mobile_body() : [];
-    $action = (string)($_GET['action'] ?? $body['action'] ?? '');
+    $action = (string)($_GET['action'] ?? $_POST['action'] ?? $body['action'] ?? '');
 
     if ($method === 'POST' && $action === 'login') {
         $email = trim((string)($body['email'] ?? ''));
@@ -93,6 +102,25 @@ try {
     $_SESSION['user_role'] = $admin['role'];
     $_SESSION['admin_logged_in'] = true;
 
+    if ($method === 'POST' && $action === 'upload_blog_image') {
+        if (empty($_FILES['image'])) mobile_fail('Choose a featured image to upload.');
+        $uploadError = '';
+        $path = upload_file($_FILES['image'], $uploadError, 'blogs', 1200, 630);
+        if (!$path) mobile_fail($uploadError ?: 'Featured image upload failed.');
+        mobile_json(['ok' => true, 'path' => $path, 'url' => base_url($path)]);
+    }
+
+    if ($method === 'POST' && $action === 'upload_admin_media') {
+        if (empty($_FILES['image'])) mobile_fail('Choose an image to upload.');
+        $mediaTarget = (string)($_POST['target'] ?? '');
+        $subfolder = ['gallery' => 'gallery', 'newspaper' => 'newspaper', 'stickers' => 'stickers'][$mediaTarget] ?? null;
+        if (!$subfolder) mobile_fail('Choose a valid media collection.');
+        $uploadError = '';
+        $path = upload_file($_FILES['image'], $uploadError, $subfolder, 1800, 1800);
+        if (!$path) mobile_fail($uploadError ?: 'Image upload failed.');
+        mobile_json(['ok' => true, 'path' => $path, 'url' => base_url($path)]);
+    }
+
     if ($method === 'POST' && $action === 'logout') {
         $del = $db->prepare('DELETE FROM admin_mobile_tokens WHERE id = :id');
         $del->execute([':id' => (int)$admin['token_id']]);
@@ -114,7 +142,19 @@ try {
                 foreach ($rows as &$row) unset($row['password']);
                 unset($row);
                 mobile_json(['ok' => true, 'items' => $rows]);
-            case 'blogs': mobile_json(['ok' => true, 'items' => $blogs->all(100, 0)]);
+            case 'blogs':
+                $blogItems = $blogs->all(100, 0);
+                $blogSettings = $content->getSettings();
+                $disabledBlogIds = array_values(array_filter(array_map('intval', explode(',', (string)($blogSettings['ads_article_disabled_ids'] ?? '')))));
+                $blogLanguageMap = json_decode((string)($blogSettings['ads_article_languages'] ?? '{}'), true);
+                if (!is_array($blogLanguageMap)) $blogLanguageMap = [];
+                foreach ($blogItems as &$blogItem) {
+                    $blogId = (int)($blogItem['id'] ?? 0);
+                    $blogItem['article_ads_enabled'] = in_array($blogId, $disabledBlogIds, true) ? '0' : '1';
+                    $blogItem['ad_content_language'] = $blogLanguageMap[(string)$blogId] ?? (!empty($blogItem['is_doha_book']) ? 'Awadhi' : 'Hindi');
+                }
+                unset($blogItem);
+                mobile_json(['ok' => true, 'items' => $blogItems]);
             case 'categories': mobile_json(['ok' => true, 'items' => $categories->all()]);
             case 'donations': mobile_json(['ok' => true, 'items' => $content->allDonations(), 'settings' => $content->getDonationSettings()]);
             case 'gallery': mobile_json(['ok' => true, 'items' => $content->allGallery(200)]);
@@ -170,20 +210,68 @@ try {
         case 'delete_category': $ok = $categories->delete($id); break;
         case 'save_blog':
             $title = trim((string)($body['title'] ?? ''));
-            if ($title === '') mobile_fail('Blog title is required.');
+            $articleContent = trim((string)($body['content'] ?? ''));
+            $categoryId = trim((string)($body['category_id'] ?? ''));
+            if ($title === '' || $articleContent === '' || $categoryId === '') mobile_fail('Title, category and full content are required.');
+            $requestedStatus = (string)($body['status'] ?? 'draft');
+            $allowedStatuses = ['draft', 'pending', 'published', 'rejected', 'archived'];
+            if (!in_array($requestedStatus, $allowedStatuses, true)) mobile_fail('Choose a valid blog status.');
+            if ($admin['role'] !== 'admin' && $admin['role'] !== 'super_admin') mobile_fail('This account cannot publish blog posts.', 403);
+            $imagePath = trim((string)($body['featured_image'] ?? '')) ?: trim((string)($body['banner_image'] ?? ''));
+            if ($requestedStatus === 'published' && $imagePath === '') mobile_fail('Upload a featured image before publishing this blog.');
+            $slugInput = trim((string)($body['slug'] ?? ''));
+            $slugSource = $slugInput !== '' ? $slugInput : (trim((string)($body['en_title'] ?? '')) ?: $title);
+            $blogStatus = $requestedStatus;
+            $publishedAt = $blogStatus === 'published' ? (trim((string)($body['published_at'] ?? '')) ?: date('Y-m-d H:i:s')) : null;
+            $existingBlog = $id > 0 ? $blogs->find($id) : null;
+            if ($id > 0 && !$existingBlog) mobile_fail('Blog post not found.', 404);
+            $defaultAuthor = $admin['name'] === 'Super Admin' ? 'डॉ. प्रदीप सारंग' : (string)$admin['name'];
             $record = [
                 'title' => $title, 'en_title' => (string)($body['en_title'] ?? ''),
-                'slug' => mobile_slug(trim((string)($body['slug'] ?? '')) ?: $title), 'category_id' => (int)($body['category_id'] ?? 0),
+                'slug' => $blogs->normalizeSlug($slugSource, $id > 0 ? $id : null), 'category_id' => (int)$categoryId,
                 'excerpt' => (string)($body['excerpt'] ?? ''), 'content' => (string)($body['content'] ?? ''),
-                'featured_image' => (string)($body['featured_image'] ?? ''), 'banner_image' => (string)($body['banner_image'] ?? ''),
-                'status' => in_array(($body['status'] ?? 'draft'), ['draft', 'pending', 'published', 'rejected'], true) ? $body['status'] : 'draft',
-                'author_id' => (int)$admin['id'], 'author' => (string)$admin['name'], 'created_by' => (int)$admin['id'], 'updated_by' => (int)$admin['id'],
+                'featured_image' => $imagePath, 'banner_image' => $imagePath,
+                'status' => $blogStatus, 'published_at' => $publishedAt,
+                'author_id' => (int)($existingBlog['author_id'] ?? $admin['id']), 'author' => trim((string)($body['author'] ?? '')) ?: $defaultAuthor, 'created_by' => (int)($existingBlog['created_by'] ?? $admin['id']), 'updated_by' => (int)$admin['id'],
                 'seo_title' => (string)($body['seo_title'] ?? ''), 'meta_description' => (string)($body['meta_description'] ?? ''),
                 'meta_keywords' => (string)($body['meta_keywords'] ?? ''), 'canonical_url' => (string)($body['canonical_url'] ?? ''),
-                'og_image' => (string)($body['og_image'] ?? ''), 'published_at' => (string)($body['published_at'] ?? '') ?: null,
+                'og_image' => trim((string)($body['og_image'] ?? '')) ?: $imagePath,
                 'is_doha_book' => !empty($body['is_doha_book']) ? 1 : 0,
             ];
-            $ok = $id > 0 ? $blogs->update($id, $record) : $blogs->create($record) > 0;
+            $record = $blogs->autoGenerateSeoMeta($record, $categories);
+            if ($id > 0) {
+                $ok = $blogs->update($id, $record);
+                $savedBlogId = $id;
+            } else {
+                $savedBlogId = $blogs->create($record);
+                $ok = $savedBlogId > 0;
+            }
+            if ($ok) {
+                // Ad controls are reserved for super admins. Regular admins get site defaults
+                // on new posts and cannot change ad settings on existing posts from the app.
+                if ($admin['role'] === 'super_admin' || !$existingBlog || !empty($record['is_doha_book'])) {
+                    $settings = $content->getSettings();
+                    $disabledIds = array_values(array_filter(array_map('intval', explode(',', (string)($settings['ads_article_disabled_ids'] ?? '')))));
+                    $adLanguageMap = json_decode((string)($settings['ads_article_languages'] ?? '{}'), true);
+                    if (!is_array($adLanguageMap)) $adLanguageMap = [];
+                    if ($admin['role'] === 'super_admin') {
+                        $adLanguage = in_array(($body['ad_content_language'] ?? ''), ['Hindi', 'Awadhi', 'Other'], true) ? $body['ad_content_language'] : (!empty($record['is_doha_book']) ? 'Awadhi' : 'Hindi');
+                        $adEnabled = !empty($body['article_ads_enabled']) && $adLanguage !== 'Awadhi';
+                    } else {
+                        $adLanguage = !empty($record['is_doha_book']) ? 'Awadhi' : 'Hindi';
+                        $adEnabled = !$existingBlog && empty($record['is_doha_book']);
+                    }
+                    $disabledIds = $adEnabled ? array_values(array_diff($disabledIds, [$savedBlogId])) : array_values(array_unique(array_merge($disabledIds, [$savedBlogId])));
+                    $adLanguageMap[(string)$savedBlogId] = $adLanguage;
+                    $content->updateSettings(['ads_article_disabled_ids' => implode(',', $disabledIds), 'ads_article_languages' => json_encode($adLanguageMap, JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES)]);
+                }
+                if ($blogStatus === 'pending' && ($existingBlog['status'] ?? '') !== 'pending') {
+                    foreach ($users->all(100, 0) as $recipient) {
+                        if (($recipient['role'] ?? '') === 'admin') $users->addNotification((int)$recipient['id'], 'Blog Submission', 'Blog "' . $title . '" was submitted from the mobile app by ' . $admin['name'] . ' for admin review.');
+                    }
+                }
+                ps_generate_sitemap($blogs, $content);
+            }
             break;
         case 'delete_blog': $ok = $blogs->delete($id); break;
         case 'update_donation_status':
@@ -200,19 +288,42 @@ try {
             break;
         case 'save_gallery':
         case 'save_newspaper':
-            $title = trim((string)($body['title'] ?? ''));
             $image = trim((string)($body['image'] ?? ''));
-            if ($title === '' || $image === '') mobile_fail('Title and image path are required.');
+            $title = trim((string)($body['title'] ?? ''));
+            if ($image === '') mobile_fail('Upload an image first.');
+            if ($title === '') {
+                $title = pathinfo(basename(parse_url($image, PHP_URL_PATH) ?: $image), PATHINFO_FILENAME);
+                $title = trim(str_replace(['-', '_'], ' ', $title)) ?: 'Untitled image';
+            }
             $ok = $action === 'save_gallery' ? $content->createGallery(['title' => $title, 'image' => $image]) : $content->createNewspaperCutting(['title' => $title, 'image' => $image]);
             break;
-        case 'delete_gallery': $ok = $content->deleteGallery($id); break;
-        case 'delete_newspaper': $ok = $content->deleteNewspaperCutting($id); break;
+        case 'delete_gallery':
+            $item = $content->findGallery($id);
+            if ($item) mobile_delete_upload($item['image'] ?? '');
+            $ok = $content->deleteGallery($id);
+            break;
+        case 'delete_newspaper':
+            $item = $content->findNewspaperCutting($id);
+            if ($item) mobile_delete_upload($item['image'] ?? '');
+            $ok = $content->deleteNewspaperCutting($id);
+            break;
         case 'save_sticker':
             $record = ['title' => trim((string)($body['title'] ?? '')), 'tagline' => (string)($body['tagline'] ?? ''), 'image' => trim((string)($body['image'] ?? '')), 'sort_order' => (int)($body['sort_order'] ?? 0), 'status' => (string)($body['status'] ?? 'active')];
-            if ($record['title'] === '' || $record['image'] === '') mobile_fail('Title and image path are required.');
+            if ($record['image'] === '') mobile_fail('Upload a sticker image first.');
+            if (!in_array($record['status'], ['active', 'hidden'], true)) mobile_fail('Choose a valid sticker status.');
+            if ($record['title'] === '') {
+                $record['title'] = pathinfo(basename(parse_url($record['image'], PHP_URL_PATH) ?: $record['image']), PATHINFO_FILENAME);
+                $record['title'] = trim(str_replace(['-', '_'], ' ', $record['title'])) ?: 'Green Gang sticker';
+            }
+            $previousSticker = $id > 0 ? $content->findGreenGangSticker($id) : null;
             $ok = $id > 0 ? $content->updateGreenGangSticker($id, $record) : $content->createGreenGangSticker($record);
+            if ($ok && $previousSticker && ($previousSticker['image'] ?? '') !== $record['image']) mobile_delete_upload($previousSticker['image'] ?? '');
             break;
-        case 'delete_sticker': $ok = $content->deleteGreenGangSticker($id); break;
+        case 'delete_sticker':
+            $item = $content->findGreenGangSticker($id);
+            if ($item) mobile_delete_upload($item['image'] ?? '');
+            $ok = $content->deleteGreenGangSticker($id);
+            break;
         case 'update_volunteer':
             $status = (string)($body['status'] ?? 'Pending');
             if (!in_array($status, ['Active', 'Inactive', 'Pending'], true)) mobile_fail('Invalid volunteer status.');

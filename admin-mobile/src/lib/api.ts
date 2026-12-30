@@ -53,3 +53,36 @@ export function getModule<T>(token: string, module: string, query = ''): Promise
 export function postAction<T = { ok: true }>(token: string, action: string, body: Record<string, unknown> = {}): Promise<T> {
   return request<T>('', { method: 'POST', token, body: { ...body, action } });
 }
+
+export async function uploadBlogImage(token: string, uri: string, fileName?: string | null, mimeType?: string | null): Promise<{ ok: true; path: string; url: string }> {
+  const form = new FormData();
+  form.append('action', 'upload_blog_image');
+  form.append('image', {
+    uri,
+    name: fileName || `featured-${Date.now()}.jpg`,
+    type: mimeType || 'image/jpeg',
+  } as unknown as Blob);
+  const response = await fetch(API_URL, { method: 'POST', headers: { Accept: 'application/json', Authorization: `Bearer ${token}` }, body: form });
+  let result: Record<string, unknown>;
+  try { result = await response.json() as Record<string, unknown>; }
+  catch { throw new Error('The image upload returned an unreadable response.'); }
+  if (!response.ok || result.ok !== true) throw new Error(typeof result.message === 'string' ? result.message : `Image upload failed (${response.status}).`);
+  return result as unknown as { ok: true; path: string; url: string };
+}
+
+export async function uploadAdminMedia(token: string, target: 'gallery' | 'newspaper' | 'stickers', uri: string, fileName?: string | null, mimeType?: string | null): Promise<{ ok: true; path: string; url: string }> {
+  const form = new FormData();
+  form.append('action', 'upload_admin_media');
+  form.append('target', target);
+  form.append('image', {
+    uri,
+    name: fileName || `${target}-${Date.now()}.jpg`,
+    type: mimeType || 'image/jpeg',
+  } as unknown as Blob);
+  const response = await fetch(API_URL, { method: 'POST', headers: { Accept: 'application/json', Authorization: `Bearer ${token}` }, body: form });
+  let result: Record<string, unknown>;
+  try { result = await response.json() as Record<string, unknown>; }
+  catch { throw new Error('The image upload returned an unreadable response.'); }
+  if (!response.ok || result.ok !== true) throw new Error(typeof result.message === 'string' ? result.message : `Image upload failed (${response.status}).`);
+  return result as unknown as { ok: true; path: string; url: string };
+}

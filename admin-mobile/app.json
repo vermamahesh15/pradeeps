@@ -36,7 +36,13 @@
           "backgroundColor": "#ffffff"
         }
       ],
-      "expo-secure-store"
+      "expo-secure-store",
+      [
+        "expo-image-picker",
+        {
+          "photosPermission": "Pradeep Admin needs access to your photos so you can upload blog featured images."
+        }
+      ]
     ],
     "experiments": {
       "typedRoutes": true

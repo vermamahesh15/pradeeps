@@ -24,7 +24,7 @@ The app accepts active `admin` and `super_admin` accounts only. Login tokens are
 
 The first API request creates the `admin_mobile_tokens` table in the configured MySQL database. The database account must be allowed to create that table. Existing blog, user, donation, volunteer, gallery, newspaper and sticker data is reused.
 
-Image fields accept an existing uploaded path (for example `uploads/gallery/example.webp`) or an HTTPS image URL. Native image picking and upload are not included yet; existing content can be edited and referenced by path.
+The blog editor can pick a featured image from the device and uploads it through the PHP API. Other image fields accept an existing uploaded path (for example `uploads/gallery/example.webp`) or an HTTPS image URL.
 
 ## API overview
 
