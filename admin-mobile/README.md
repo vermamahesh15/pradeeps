@@ -24,7 +24,7 @@ The app accepts active `admin` and `super_admin` accounts only. Login tokens are
 
 The first API request creates the `admin_mobile_tokens` table in the configured MySQL database. The database account must be allowed to create that table. Existing blog, user, donation, volunteer, gallery, newspaper and sticker data is reused.
 
-The blog editor can pick a featured image from the device and uploads it through the PHP API. Other image fields accept an existing uploaded path (for example `uploads/gallery/example.webp`) or an HTTPS image URL.
+The blog editor includes an HTML rich text editor for article content, with formatting, headings, lists and links. It can pick a featured image and an optional custom social image from the device; when no custom social image is set, the featured image is used. Gallery Bank, Newspaper Cuttings and Green Gang stickers support multi-image uploads from the device.
 
 ## API overview
 

@@ -139,6 +139,18 @@ if ($patel) {
 } elseif ($green) {
     $campaigns = array_merge([$green], array_values(array_filter($campaigns, fn($c) => $c['slug'] !== $green['slug'])));
 }
+$acharyakul = [
+    'title' => ps_text('◆◆आचार्यकुल◆◆', '◆◆Acharyakul◆◆'),
+    'slug' => 'acharyakul',
+    'canonical_key' => 'acharyakul',
+    'excerpt' => ps_text("संत विनोबा भावे द्वारा संस्थापित निर्वैर, निर्भय, निप्पक्ष, असाम्प्रदायिक, अहिंसक अराजनैतिक विचारों का व्यासपीठ है आचार्यकुल।\n\n◆आचार्यकुल का उद्घोष◆\nहमारा मंत्र- जय जगत!\nहमारा तंत्र- ग्राम सुराज!!\nहमारा लक्ष्य- विश्व शांति!!!\n\n(संत विनोबा भावे के विचारों को अपनाकर स्वस्थ सुखी समृध्द समाज बनाने का अभियान है आचार्यकुल)", "Acharyakul is a platform for the nonviolent, nonpartisan, nonsectarian and fearless ideas established by Sant Vinoba Bhave.\n\n◆Acharyakul’s call◆\nOur mantra: Jai Jagat!\nOur system: Gram Swaraj!!\nOur goal: World Peace!!!\n\n(Acharyakul is a movement to build a healthy, happy and prosperous society by embracing Sant Vinoba Bhave’s ideas.)"),
+    'image' => base_url('assets/images/acharyakul-poster.png'),
+    'category_name' => ps_text('आचार्यकुल', 'Acharyakul'),
+    'category' => 'sarvodaya',
+    'dedicated_page' => false,
+];
+$campaigns = array_values(array_filter($campaigns, fn($campaign) => ($campaign['slug'] ?? '') !== 'acharyakul'));
+$campaigns[] = $acharyakul;
 $literature = $awadhi ?: ($campaigns[0] ?? null);
 
 $defaults = (require __DIR__ . '/../../../includes/data.php')['settings'];

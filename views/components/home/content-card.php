@@ -1,10 +1,10 @@
 <article class="ps-card <?= $featured ? 'ps-card-feature' : '' ?> <?= ($kind === 'blog' || !ps_image_path($image)) ? 'ps-card-text' : '' ?>">
-    <?php if ($kind !== 'blog' && ps_image_path($image)): ?><a class="ps-card-image" href="<?= e($url) ?>" tabindex="-1" aria-hidden="true"><?php ps_image($image, ''); ?></a><?php endif; ?>
+    <?php if ($kind !== 'blog' && ps_image_path($image)): ?><?php if (($item['canonical_key'] ?? '') === 'acharyakul'): ?><div class="ps-card-image"><?php ps_image($image, $title); ?></div><?php else: ?><a class="ps-card-image" href="<?= e($url) ?>" tabindex="-1" aria-hidden="true"><?php ps_image($image, ''); ?></a><?php endif; ?><?php endif; ?>
     <div class="ps-card-body">
         <span class="ps-eyebrow"><?= e($item['category_name'] ?? ($kind === 'campaigns' ? ps_text('जन-अभियान','COMMUNITY INITIATIVE') : ps_text('साहित्य संकलन','FROM THE JOURNAL'))) ?></span>
-        <h3 lang="<?= ps_content_lang($title) ?>"><a href="<?= e($url) ?>"><?= e($title) ?></a></h3>
-        <?php if ($excerpt): ?><p lang="<?= ps_content_lang($excerpt) ?>"><?= e($excerpt) ?></p><?php endif; ?>
+        <h3 lang="<?= ps_content_lang($title) ?>"><?php if (($item['canonical_key'] ?? '') === 'acharyakul'): ?><?= e($title) ?><?php else: ?><a href="<?= e($url) ?>"><?= e($title) ?></a><?php endif; ?></h3>
+        <?php if ($excerpt): ?><p lang="<?= ps_content_lang($excerpt) ?>" <?= !empty($item['dedicated_page']) ? '' : (($item['canonical_key'] ?? '') === 'acharyakul' ? 'style="white-space: pre-line"' : '') ?>><?= e(($item['canonical_key'] ?? '') === 'acharyakul' ? $item['excerpt'] : $excerpt) ?></p><?php endif; ?>
         <?php if ($kind === 'blog' && !empty($item['published_at'])): ?><p class="ps-meta"><time datetime="<?= e(date('Y-m-d', strtotime($item['published_at']))) ?>"><?= e(format_date($item['published_at'])) ?></time> · <span lang="<?= ps_content_lang($item['author'] ?? '') ?>"><?= e($item['author'] ?? '') ?></span></p><?php endif; ?>
-        <a class="ps-link" href="<?= e($url) ?>"><?= e($kind === 'blog' ? ps_text('रचना पढ़ें','Read the story') : ps_text('अभियान जानें','Explore initiative')) ?> <span aria-hidden="true">↗</span><span class="ps-sr-only"> — <?= e($title) ?></span></a>
+        <?php if (($item['canonical_key'] ?? '') === 'acharyakul'): ?><span class="ps-link" aria-disabled="true" style="opacity:.55; cursor:not-allowed"><?= e(ps_text('समर्पित पृष्ठ शीघ्र उपलब्ध होगा','Dedicated page coming soon')) ?></span><?php else: ?><a class="ps-link" href="<?= e($url) ?>"><?= e($kind === 'blog' ? ps_text('रचना पढ़ें','Read the story') : ps_text('अभियान जानें','Explore initiative')) ?> <span aria-hidden="true">↗</span><span class="ps-sr-only"> — <?= e($title) ?></span></a><?php endif; ?>
     </div>
 </article>

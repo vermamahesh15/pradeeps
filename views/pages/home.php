@@ -49,6 +49,7 @@ $address = !empty($contact['address']) ? $contact['address'] : ps_text('ग्�
 // Green Gang campaign
 $greenImg = ps_resolve_img($green['image'] ?? '', 'assets/images/hariyali_abhiyan.webp');
 $greenSlug = $green['slug'] ?? 'hariyali-campaign';
+$acharyakulImg = base_url('assets/images/acharyakul-poster.png');
 
 // Parinda campaign
 $parindaImg = ps_resolve_img($parinda['image'] ?? '', 'assets/images/slider_final_2.webp');
@@ -446,6 +447,40 @@ $homeSeminarActive = (int)($homeSeminar['is_active'] ?? 1) === 1;
         </div>
         <div class="lg:col-span-6 order-1 lg:order-2 rounded-xl overflow-hidden shadow-sm h-72 lg:h-96 bg-surface-variant flex items-center justify-center p-2">
           <?= ps_responsive_img($greenImg, ps_text('हरियाली-अभियान (ग्रीन गैंग) पौधरोपण', 'Hariyali Abhiyan Green Gang Plantation'), 'w-full h-full object-contain rounded-lg', '(max-width: 1024px) 100vw, 50vw', 'lazy') ?>
+        </div>
+      </div>
+
+      <!-- Feature 3: Acharyakul Abhiyan -->
+      <div class="mt-8 bg-pure-white rounded-2xl p-6 lg:p-10 shadow-sm border border-border-warm grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+        <div class="lg:col-span-6 order-2 lg:order-1 flex flex-col space-y-4">
+          <div class="inline-flex items-center gap-2 self-start bg-soft-meadow px-3 py-1 rounded-full text-deep-forest font-label-sm text-label-sm border border-primary/10">
+            <span class="material-symbols-outlined text-[16px] text-primary">diversity_3</span>
+            <span><?= e(ps_text('संत विनोबा भावे के विचारों का व्यासपीठ', 'A platform for Sant Vinoba Bhave’s ideas')) ?></span>
+          </div>
+          <h3 class="font-headline-md text-headline-md font-bold text-deep-forest"><?= e(ps_text('◆◆आचार्यकुल◆◆', '◆◆Acharyakul◆◆')) ?></h3>
+          <p class="font-body-md text-body-md text-on-surface-variant leading-relaxed">
+            <?= e(ps_text('संत विनोबा भावे द्वारा संस्थापित निर्वैर, निर्भय, निप्पक्ष, असाम्प्रदायिक, अहिंसक अराजनैतिक विचारों का व्यासपीठ है आचार्यकुल।', 'Acharyakul is a platform for the nonviolent, nonpartisan, nonsectarian and fearless ideas established by Sant Vinoba Bhave.')) ?>
+          </p>
+          <div class="flex flex-wrap items-center gap-x-6 gap-y-2 text-deep-forest font-body-sm text-body-sm py-2">
+            <div class="flex items-center gap-1.5"><span class="material-symbols-outlined text-primary text-[18px]">check_circle</span><?= e(ps_text('हमारा मंत्र- जय जगत!', 'Our mantra: Jai Jagat!')) ?></div>
+            <div class="flex items-center gap-1.5"><span class="material-symbols-outlined text-primary text-[18px]">check_circle</span><?= e(ps_text('हमारा तंत्र- ग्राम सुराज!!', 'Our system: Gram Swaraj!!')) ?></div>
+            <div class="flex items-center gap-1.5"><span class="material-symbols-outlined text-primary text-[18px]">check_circle</span><?= e(ps_text('हमारा लक्ष्य- विश्व शांति!!!', 'Our goal: World Peace!!!')) ?></div>
+          </div>
+          <p class="font-body-sm text-body-sm text-on-surface-variant leading-relaxed !my-0">
+            <?= e(ps_text('(संत विनोबा भावे के विचारों को अपनाकर स्वस्थ सुखी समृध्द समाज बनाने का अभियान है आचार्यकुल)', '(Acharyakul is a movement to build a healthy, happy and prosperous society by embracing Sant Vinoba Bhave’s ideas.)')) ?>
+          </p>
+          <div class="flex flex-wrap items-center gap-3 pt-2">
+            <span aria-disabled="true" class="inline-flex items-center gap-2 bg-surface-variant text-on-surface-variant px-5 py-2.5 rounded-lg font-label-md text-label-md shadow cursor-not-allowed">
+              <span><?= e(ps_text('समर्पित पृष्ठ शीघ्र उपलब्ध होगा', 'Dedicated page coming soon')) ?></span>
+            </span>
+            <span aria-disabled="true" class="inline-flex items-center gap-2 bg-white text-on-surface-variant px-4 py-2.5 rounded-xl font-label-md text-label-md font-bold border border-border-warm shadow-sm cursor-not-allowed">
+              <span class="material-symbols-outlined text-[18px]">volunteer_activism</span>
+              <span><?= e(ps_text('आचार्यकुल से जुड़ें', 'Join Acharyakul')) ?></span>
+            </span>
+          </div>
+        </div>
+        <div class="lg:col-span-6 order-1 lg:order-2 rounded-xl overflow-hidden shadow-sm h-72 lg:h-96 bg-surface-variant flex items-center justify-center p-2">
+          <?= ps_responsive_img($acharyakulImg, ps_text('आचार्यकुल अभियान का पोस्टर', 'Acharyakul campaign poster'), 'w-full h-full object-contain rounded-lg', '(max-width: 1024px) 100vw, 50vw', 'lazy') ?>
         </div>
       </div>
     </div>

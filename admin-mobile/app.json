@@ -3,6 +3,7 @@
     "name": "Pradeep Admin",
     "slug": "pradeep-admin",
     "version": "1.0.0",
+    "platforms": ["android", "ios"],
     "orientation": "portrait",
     "icon": "./assets/images/icon.png",
     "scheme": "pradeepadmin",
@@ -14,10 +15,8 @@
     "android": {
       "package": "in.pradeepsarang.admin",
       "adaptiveIcon": {
-        "backgroundColor": "#E6F4FE",
-        "foregroundImage": "./assets/images/android-icon-foreground.png",
-        "backgroundImage": "./assets/images/android-icon-background.png",
-        "monochromeImage": "./assets/images/android-icon-monochrome.png"
+        "backgroundColor": "#176B50",
+        "foregroundImage": "./assets/images/android-icon-foreground.png"
       },
       "predictiveBackGestureEnabled": false
     },
@@ -40,7 +39,7 @@
       [
         "expo-image-picker",
         {
-          "photosPermission": "Pradeep Admin needs access to your photos so you can upload blog featured images."
+          "photosPermission": "Pradeep Admin needs access to your photos so you can upload blog images, gallery photos, newspaper cuttings and Green Gang stickers."
         }
       ]
     ],
