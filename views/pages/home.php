@@ -489,7 +489,7 @@ $homeSeminarActive = (int)($homeSeminar['is_active'] ?? 1) === 1;
     <!-- Campaign Grid (Key Community Initiatives) -->
     <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
       <!-- Awadhi Abhiyan (Card 1) -->
-      <a href="<?= e(base_url('/campaigns/' . $awadhiSlug)) ?>" class="group block bg-pure-white rounded-xl p-6 shadow-sm border border-border-warm flex flex-col justify-between hover:shadow-md transition-shadow">
+      <a href="<?= e(base_url('/campaigns/language-campaign')) ?>" class="group block bg-pure-white rounded-xl p-6 shadow-sm border border-border-warm flex flex-col justify-between hover:shadow-md transition-shadow">
         <div>
           <div class="w-12 h-12 rounded-xl bg-tertiary-fixed flex items-center justify-center text-tertiary mb-4 group-hover:scale-105 transition-transform">
             <span class="material-symbols-outlined text-2xl">auto_stories</span>
