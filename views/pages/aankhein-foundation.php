@@ -368,25 +368,20 @@ $initiatives = [
             <div class="h-2 w-full bg-gradient-to-r from-emerald-600 via-emerald-400 to-teal-500 absolute top-0 left-0 right-0"></div>
 
             <!-- Portrait / Movement Photo Frame -->
-            <div class="relative rounded-2xl overflow-hidden bg-emerald-950 mb-5 group border border-stone-200 shadow-inner">
+            <div class="rounded-2xl overflow-hidden bg-[#fffdf5] mb-4 group border border-stone-200 shadow-inner">
               <img 
-                src="<?= e(base_url('assets/images/hariyali_abhiyan.webp')) ?>" 
+                src="<?= e(base_url('assets/images/aankhein-foundation-river-restoration.png')) ?>" 
                 alt="आँखें फाउंडेशन एवं ग्रीन गैंग पर्यावरण सेना - बाराबंकी" 
-                class="w-full h-80 sm:h-96 object-cover object-center filter brightness-[1.02] contrast-[1.02] transition-transform duration-500 group-hover:scale-105"
-                onerror="this.src='<?= e(base_url('uploads/69eddd34de768_pradeepsarang.webp')) ?>'"
+                class="w-full h-auto max-h-[520px] object-contain transition-transform duration-500 group-hover:scale-[1.02]"
               >
-              <div class="absolute inset-0 bg-gradient-to-t from-stone-950 via-stone-950/40 to-transparent flex flex-col justify-end p-5 text-white">
-                <span class="text-xs font-bold uppercase tracking-wider flex items-center gap-1 mb-1" style="color: #6ee7b7 !important;">
-                  <span class="material-symbols-outlined text-[15px]" style="color: #6ee7b7 !important;">nature_people</span>
-                  <span style="color: #6ee7b7 !important;">संस्थापक: डॉ. प्रदीप सारंग</span>
-                </span>
-                <h3 class="font-serif text-2xl font-bold leading-tight" style="color: #ffffff !important;">
-                  आँखें फाउंडेशन
-                </h3>
-                <p class="text-xs mt-1 font-medium" style="color: #d1fae5 !important;">
-                  पंजीकरण सं: <?= e($regNumber) ?> • उप रजिस्ट्रार अयोध्या मंडल
-                </p>
-              </div>
+            </div>
+            <div class="mb-5 px-1 text-center">
+              <span class="inline-flex items-center gap-1.5 text-xs font-bold text-emerald-800">
+                <span class="material-symbols-outlined text-[16px]">nature_people</span>
+                संस्थापक: डॉ. प्रदीप सारंग
+              </span>
+              <p class="!my-1 text-sm font-semibold text-stone-700">आँखें फाउंडेशन</p>
+              <p class="!my-0 text-xs text-stone-600">पंजीकरण सं: <?= e($regNumber) ?> • उप रजिस्ट्रार अयोध्या मंडल</p>
             </div>
 
             <!-- 3 Quick Live Fact Highlights -->

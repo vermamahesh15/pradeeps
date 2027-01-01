@@ -59,7 +59,7 @@ $defaultCatalog = [
         'category' => 'eco',
         'is_primary' => 0,
         'excerpt' => ps_text('पंजीकरण सं. BAB/02650/2018-19 • उप रजिस्ट्रार अयोध्या मंडल से पंजीकृत। बाराबंकी की 4 नदियों (गोमती, घाघरा, रेठ, कल्याणी) का संरक्षण, ऐतिहासिक जमुरिया नाला (जम्बू-नद) पुनरुद्धार, जिला गंगा समिति सहभागिता, ग्रीन गैंग पर्यावरण सेना व "ग्रीन मॉर्निंग" शिष्टाचार क्रांति।', 'Registered NGO BAB/02650/2018-19 • Dedicated to water & forest conservation, 4 rivers of Barabanki, historic Jamuriya river revival, District Ganga Committee representation, Green Gang environmental army and Green Morning movement.'),
-        'image' => 'uploads/69eddd34de768_pradeepsarang.webp',
+        'image' => 'assets/images/aankhein-foundation-river-restoration.png',
         'highlights' => [ps_text('पंजीकृत संस्था (BAB/02650/2018-19)', 'Reg. Society BAB/02650/2018-19'), ps_text('4 नदियाँ व जमुरिया पुनरुद्धार', '4 Rivers & Jamuriya Revival'), ps_text('ग्रीन गैंग व "ग्रीन मॉर्निंग" क्रांति', 'Green Gang & Green Morning')]
     ],
     'hariyali' => [
@@ -152,6 +152,9 @@ foreach ($rawDbItems as $item) {
     }
 
     $imageRaw = !empty($item['image']) ? $item['image'] : (!empty($item['banner_image']) ? $item['banner_image'] : ($catDefaults['image'] ?? 'assets/images/slider_final_1.webp'));
+    if ($canKey === 'aankhen') {
+        $imageRaw = $catDefaults['image'];
+    }
     $image = ps_resolve_img($imageRaw, $catDefaults['image'] ?? 'uploads/slider_final_1.webp');
 
     $category = $catDefaults['category'] ?? (!empty($item['category']) ? strtolower($item['category']) : 'unity');
@@ -554,7 +557,9 @@ if ($primaryCampaign === null && !empty($regularCampaigns)) {
 
           $campaignLink = base_url('/campaigns/' . ($c['slug'] ?? ''));
           $isAcharyakul = $cKey === 'acharyakul';
-          if ($cKey === 'aankhen' || str_contains($cSlugLower, 'aankh')) {
+          if ($isAcharyakul) {
+              $campaignLink = base_url('/acharyakul');
+          } elseif ($cKey === 'aankhen' || str_contains($cSlugLower, 'aankh')) {
               $campaignLink = base_url('/aankhein-foundation');
           } elseif ($cKey === 'hariyali' || str_contains($cSlugLower, 'green') || str_contains($cSlugLower, 'hariyali')) {
               $campaignLink = base_url('/green-gang');
@@ -570,9 +575,9 @@ if ($primaryCampaign === null && !empty($regularCampaigns)) {
           <div>
             <!-- Full Edge-to-Edge Image Header (Uniform Dimensions across all cards) -->
             <div class="relative w-full h-64 sm:h-72 bg-[#18392B] overflow-hidden border-b border-[#E5E7EB] group">
-              <?php if (!$isAcharyakul): ?><a href="<?= e($campaignLink) ?>" class="block w-full h-full"><?php else: ?><div class="block w-full h-full"><?php endif; ?>
+              <a href="<?= e($campaignLink) ?>" class="block w-full h-full">
                 <img src="<?= e($c['image']) ?>" alt="<?= e($c['title']) ?>" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
-              <?php if (!$isAcharyakul): ?></a><?php else: ?></div><?php endif; ?>
+              </a>
 
               <!-- Top Floating Category Badge -->
               <div class="absolute top-4 left-4 z-10 pointer-events-none">
@@ -593,14 +598,14 @@ if ($primaryCampaign === null && !empty($regularCampaigns)) {
             <!-- Content Area -->
             <div class="p-6 sm:p-8">
               <h3 class="text-xl sm:text-2xl font-extrabold text-[#14532D] mb-3 leading-snug">
-                <?php if (!$isAcharyakul): ?><a href="<?= e($campaignLink) ?>" class="hover:text-[#C05632] transition-colors"><?php else: ?><span><?php endif; ?>
+                <a href="<?= e($campaignLink) ?>" class="hover:text-[#C05632] transition-colors">
                   <?php if ($cKey === 'bird'): ?>
                     <span><?= e(ps_text('गौरैया बचाओ अभियान', 'Save Sparrows Campaign')) ?></span>
                     <span class="block text-sm sm:text-base font-semibold text-[#475467] mt-1"><?= e(ps_text('(परिंदा संरक्षण)', '(Bird Conservation)')) ?></span>
                   <?php else: ?>
                     <?= e($c['title']) ?>
                   <?php endif; ?>
-                <?php if (!$isAcharyakul): ?></a><?php else: ?></span><?php endif; ?>
+                </a>
               </h3>
 
               <p class="text-sm text-[#475467] leading-relaxed mb-5" <?= $isAcharyakul ? 'style="white-space: pre-line"' : '' ?>>
@@ -637,19 +642,19 @@ if ($primaryCampaign === null && !empty($regularCampaigns)) {
           <!-- Card Footer Actions -->
           <div class="px-6 sm:px-8 pb-6 pt-4 border-t border-[#F1F5F9] flex flex-wrap items-center justify-between gap-3 bg-[#FAFAFA]">
             <div class="flex flex-wrap items-center gap-2">
-              <?php if (!$isAcharyakul): ?><a href="<?= e($campaignLink) ?>" class="inline-flex items-center gap-1.5 bg-[#14532D] hover:bg-[#0F3D21] text-white px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold transition-all shadow-xs"><?php else: ?><span aria-disabled="true" class="inline-flex items-center gap-1.5 bg-[#94A3B8] text-white px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold cursor-not-allowed"><?php endif; ?>
+              <a href="<?= e($campaignLink) ?>" class="inline-flex items-center gap-1.5 bg-[#14532D] hover:bg-[#0F3D21] text-white px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold transition-all shadow-xs">
                 <span><?= e(ps_text('अभियान विवरण देखें', 'View Campaign')) ?></span>
                 <span class="material-symbols-outlined text-[16px]">arrow_forward</span>
-              <?php if (!$isAcharyakul): ?></a><?php else: ?></span><?php endif; ?>
-              <?php if (!$isAcharyakul): ?><a href="<?= e(base_url('/volunteer')) ?>" class="inline-flex items-center gap-1.5 bg-white hover:bg-[#F1F7F2] text-[#14532D] px-3.5 py-2.5 rounded-xl text-xs sm:text-sm font-bold transition-all border border-[#CBD5E1]"><?php else: ?><span aria-disabled="true" class="inline-flex items-center gap-1.5 bg-white text-[#94A3B8] px-3.5 py-2.5 rounded-xl text-xs sm:text-sm font-bold cursor-not-allowed border border-[#CBD5E1]"><?php endif; ?>
+              </a>
+              <a href="<?= e(base_url('/volunteer')) ?>" class="inline-flex items-center gap-1.5 bg-white hover:bg-[#F1F7F2] text-[#14532D] px-3.5 py-2.5 rounded-xl text-xs sm:text-sm font-bold transition-all border border-[#CBD5E1]">
                 <span class="material-symbols-outlined text-[16px] text-[#15803D]">handshake</span>
                 <span><?= e(ps_text('सहभागिता करें', 'Participate')) ?></span>
-              <?php if (!$isAcharyakul): ?></a><?php else: ?></span><?php endif; ?>
+              </a>
             </div>
-            <?php if (!$isAcharyakul): ?><a href="<?= e(base_url('/donation')) ?>" class="inline-flex items-center gap-1.5 bg-[#C05632] hover:bg-[#A9472B] text-white px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold transition-all shadow-xs"><?php else: ?><span aria-disabled="true" class="inline-flex items-center gap-1.5 bg-[#94A3B8] text-white px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold cursor-not-allowed"><?php endif; ?>
+            <a href="<?= e(base_url('/donation')) ?>" class="inline-flex items-center gap-1.5 bg-[#C05632] hover:bg-[#A9472B] text-white px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold transition-all shadow-xs">
               <span class="material-symbols-outlined text-[16px]">volunteer_activism</span>
               <span><?= e(ps_text('सहयोग करें (Donate)', 'Donate Now')) ?></span>
-            <?php if (!$isAcharyakul): ?></a><?php else: ?></span><?php endif; ?>
+            </a>
           </div>
         </article>
         <?php endforeach; ?>

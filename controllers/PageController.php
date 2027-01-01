@@ -117,6 +117,15 @@ class PageController
             return;
         }
 
+        if ($slug === '/acharyakul') {
+            $this->render('acharyakul', [
+                'title' => ps_text('आचार्यकुल का मोनोग्राम और वैचारिकी', 'Acharyakul Monogram and Philosophy'),
+                'metaDescription' => 'डॉ. प्रदीप सारंग द्वारा आचार्यकुल, संत विनोबा भावे के विचार और आचार्यकुल के मोनोग्राम की वैचारिकी पर लेख।',
+                'canonicalUrl' => base_url('/acharyakul'),
+            ]);
+            return;
+        }
+
         if ($slug === '/videos' || $slug === '/video-gallery' || $slug === '/youtube-videos') {
             require_once __DIR__ . '/../models/VideoModel.php';
             $videoModel = new VideoModel();

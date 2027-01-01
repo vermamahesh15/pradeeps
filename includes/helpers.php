@@ -880,6 +880,7 @@ if (!function_exists('ps_generate_sitemap')) {
             $urls = [
                 '',
                 '/about',
+                '/acharyakul',
                 '/campaigns',
                 '/events',
                 '/portfolio',

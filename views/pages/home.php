@@ -470,13 +470,14 @@ $homeSeminarActive = (int)($homeSeminar['is_active'] ?? 1) === 1;
             <?= e(ps_text('(संत विनोबा भावे के विचारों को अपनाकर स्वस्थ सुखी समृध्द समाज बनाने का अभियान है आचार्यकुल)', '(Acharyakul is a movement to build a healthy, happy and prosperous society by embracing Sant Vinoba Bhave’s ideas.)')) ?>
           </p>
           <div class="flex flex-wrap items-center gap-3 pt-2">
-            <span aria-disabled="true" class="inline-flex items-center gap-2 bg-surface-variant text-on-surface-variant px-5 py-2.5 rounded-lg font-label-md text-label-md shadow cursor-not-allowed">
-              <span><?= e(ps_text('समर्पित पृष्ठ शीघ्र उपलब्ध होगा', 'Dedicated page coming soon')) ?></span>
-            </span>
-            <span aria-disabled="true" class="inline-flex items-center gap-2 bg-white text-on-surface-variant px-4 py-2.5 rounded-xl font-label-md text-label-md font-bold border border-border-warm shadow-sm cursor-not-allowed">
+            <a href="<?= e(base_url('/acharyakul')) ?>" class="inline-flex items-center gap-2 bg-secondary hover:bg-deep-forest text-white px-5 py-2.5 rounded-lg font-label-md text-label-md shadow transition-colors">
+              <span><?= e(ps_text('आचार्यकुल का परिचय पढ़ें', 'Read about Acharyakul')) ?></span>
+              <span class="material-symbols-outlined text-[16px]">arrow_forward</span>
+            </a>
+            <a href="<?= e(base_url('/volunteer')) ?>" class="inline-flex items-center gap-2 bg-white hover:bg-soft-meadow text-deep-forest px-4 py-2.5 rounded-xl font-label-md text-label-md font-bold border border-border-warm shadow-sm transition-colors">
               <span class="material-symbols-outlined text-[18px]">volunteer_activism</span>
               <span><?= e(ps_text('आचार्यकुल से जुड़ें', 'Join Acharyakul')) ?></span>
-            </span>
+            </a>
           </div>
         </div>
         <div class="lg:col-span-6 order-1 lg:order-2 rounded-xl overflow-hidden shadow-sm h-72 lg:h-96 bg-surface-variant flex items-center justify-center p-2">
